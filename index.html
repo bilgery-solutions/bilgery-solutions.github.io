@@ -2677,6 +2677,58 @@ dialog:focus{outline:none}
   }
 }
 
+
+/* =========================================================
+   INTERACTIVE DEMOS — homepage showcase
+   ========================================================= */
+.section-demos{padding:clamp(2.5rem,4.2vw,4.1rem) 0 clamp(5rem,7vw,7rem);background:var(--surface-white,#fff)}
+.section-demos .section-head{max-width:940px;margin-bottom:clamp(2.2rem,4vw,3.8rem)}
+.section-demos .section-head h2{max-width:16ch}
+.section-demos .section-head p{max-width:47rem}
+.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.35rem,3vw,2.4rem)}
+.demo-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease}
+.demo-card:hover{border-color:#aab1b8;box-shadow:0 12px 32px rgba(17,26,36,.075);transform:translateY(-3px)}
+.demo-card:focus-visible{outline:2px solid #111a24;outline-offset:4px}
+.demo-visual{padding:clamp(.65rem,1.55vw,1.2rem);background:var(--surface-neutral,#f2f2ef);border-bottom:1px solid var(--line);overflow:hidden}
+.demo-browser{overflow:hidden;background:#fff;border:1px solid rgba(17,26,36,.15);border-radius:10px;box-shadow:0 9px 23px rgba(17,26,36,.09);pointer-events:none}
+.demo-browser-bar{height:clamp(27px,2.65vw,34px);display:flex;align-items:center;gap:7px;padding:0 12px;border-bottom:1px solid #e6e7e5;background:#fafaf9}
+.demo-browser-dots{display:flex;gap:4px;flex-shrink:0}
+.demo-browser-dots i{width:5px;height:5px;border-radius:50%;background:#c9ccc9}
+.demo-browser-url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:auto;color:#68717a;font-size:clamp(.51rem,.65vw,.65rem);padding-right:17px}
+.demo-preview{display:grid;grid-template-columns:1.04fr .96fr;min-height:0;aspect-ratio:1.92;overflow:hidden;--preview-bg:#f7f5ef;--preview-ink:#202a23;--preview-accent:#2f5948}
+.demo-preview--property{--preview-bg:#e8eff2;--preview-ink:#172b3b;--preview-accent:#24536f}
+.demo-preview-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;padding:clamp(.8rem,2.7vw,1.75rem);background:var(--preview-bg);color:var(--preview-ink)}
+.demo-preview-brand{font-size:clamp(.58rem,.9vw,.85rem);line-height:1.25;font-weight:650;margin-bottom:clamp(.5rem,1.25vw,1.1rem)}
+.demo-preview-headline{font-size:clamp(.89rem,1.8vw,1.65rem);line-height:1.04;letter-spacing:-.043em;font-weight:650;max-width:15ch;text-wrap:pretty}
+.demo-preview--paint .demo-preview-headline{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+.demo-preview-cta{margin-top:clamp(.65rem,1.3vw,1.05rem);padding:.45em .7em;background:var(--preview-accent);color:#fff;font-size:clamp(.48rem,.63vw,.68rem);border-radius:3px;white-space:nowrap;font-weight:620;max-width:100%}
+.demo-preview img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center}
+.demo-card-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:clamp(1.3rem,2.45vw,2.1rem)}
+.demo-card-category{color:#697580;font-size:.73rem;line-height:1.3;font-weight:650;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.65rem}
+.demo-card-body h3{margin:0;color:var(--ink);font-size:clamp(1.33rem,2.02vw,1.85rem);line-height:1.12;letter-spacing:-.025em;font-weight:650}
+.demo-card-body p{margin:.85rem 0 1.4rem;color:var(--text);font-size:.98rem;line-height:1.62;max-width:39ch}
+.demo-card-cta{margin-top:auto;padding-bottom:.18rem;border-bottom:1px solid #9faab3;display:inline-flex;align-items:center;gap:.8rem;color:var(--ink);font-size:.91rem;line-height:1.4;font-weight:650}
+.demo-card:hover .demo-card-cta{border-bottom-color:var(--ink)}
+.demo-card-cta span{transition:transform .22s ease}
+.demo-card:hover .demo-card-cta span{transform:translate(2px,-2px)}
+.demo-disclosure{margin:1rem 0 0;color:#697580;font-size:.77rem;line-height:1.6}
+.section-demos+.section-process{border-top:1px solid var(--line);padding-top:clamp(5rem,7vw,7rem)}
+@media(max-width:780px){
+  .section-demos{padding:2rem 0 4.5rem}
+  .section-demos .section-head h2{max-width:13ch}
+  .demo-grid{grid-template-columns:1fr;gap:1.4rem}
+  .demo-preview{aspect-ratio:1.9}
+  .demo-preview-copy{padding:1rem}
+  .demo-preview-brand{font-size:clamp(.61rem,2.15vw,.91rem);margin-bottom:.55rem}
+  .demo-preview-headline{font-size:clamp(1rem,3.8vw,1.9rem)}
+  .demo-preview-cta{font-size:clamp(.57rem,1.8vw,.74rem);margin-top:.7rem}
+  .demo-browser-url{font-size:.6rem}
+  .demo-card-body p{font-size:.94rem}
+  .section-demos+.section-process{padding-top:4.5rem}
+}
+@media(max-width:360px){.demo-preview-copy{padding:.65rem}.demo-preview-headline{font-size:.93rem}.demo-preview-cta{font-size:.51rem}}
+@media(prefers-reduced-motion:reduce){.demo-card,.demo-card-cta span{transition:none}.demo-card:hover,.demo-card:hover .demo-card-cta span{transform:none}}
+
 </style>
 <script type="application/ld+json">
 {
@@ -2735,10 +2787,69 @@ dialog:focus{outline:none}
 <main id="top">
   <span id="main-content" tabindex="-1"></span>
 <section class="hero"><div class="hero-shell"><div class="hero-stage reveal"><header class="hero-nav"><a class="brand" href="#top" aria-label="Bilgery Solutions"><strong>BILGERY</strong><span>SOLUTIONS</span></a><nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#demos">Demos</a>
       <a href="#ablauf">Ablauf & Leistungen</a>
       <a href="#angebot">Angebot</a>
       <a class="nav-cta" href="#kontakt">Projekt starten ↗</a>
-    </nav></header><div class="hero-content"><div class="hero-copy"><div class="hero-kicker">Professionelle Websites · Stuttgart</div><h1><span class="hero-line">Websites, die</span><span class="hero-line">neue Kunden</span><span class="hero-line">gewinnen.</span></h1><p>Wir entwickeln hochwertige Unternehmenswebsites, die Ihr Unternehmen überzeugend präsentieren, Ihr Angebot klar vermitteln und Interessenten gezielt zur Kontaktaufnahme führen.</p><div class="hero-actions"><a class="hero-btn" href="#kontakt">Projekt besprechen <span>→</span></a><a class="hero-link" href="#leistungen">Leistungen ansehen <span>↗</span></a></div></div></div></div></div></section>
+    </nav></header><div class="hero-content"><div class="hero-copy"><div class="hero-kicker">Professionelle Websites · Stuttgart</div><h1><span class="hero-line">Websites, die</span><span class="hero-line">neue Kunden</span><span class="hero-line">gewinnen.</span></h1><p>Wir entwickeln hochwertige Unternehmenswebsites, die Ihr Unternehmen überzeugend präsentieren, Ihr Angebot klar vermitteln und Interessenten gezielt zur Kontaktaufnahme führen.</p><div class="hero-actions"><a class="hero-btn" href="#kontakt">Projekt besprechen <span>→</span></a><a class="hero-link" href="#demos">Demos ausprobieren <span>↗</span></a></div></div></div></div></div></section>
+
+<section class="section section-demos" id="demos" aria-labelledby="demos-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Interaktive Demos</span>
+      <h2 id="demos-title">Websites, die mehr können.</h2>
+      <p>Erleben Sie selbst, wie eine Website Kundenanfragen vorbereiten, Angebote kalkulieren und den Kundenservice vereinfachen kann. Probieren Sie beide Anwendungen direkt aus.</p>
+    </div>
+
+    <div class="demo-grid">
+      <a class="demo-card" href="/demos/malerwerk/" aria-labelledby="demo-maler-title">
+        <div class="demo-visual" aria-hidden="true">
+          <div class="demo-browser">
+            <div class="demo-browser-bar"><span class="demo-browser-dots"><i></i><i></i><i></i></span><span class="demo-browser-url">Malerwerk am Park · Website</span></div>
+            <div class="demo-preview demo-preview--paint">
+              <div class="demo-preview-copy">
+                <span class="demo-preview-brand">Malerwerk am Park</span>
+                <span class="demo-preview-headline">Räume, in denen man gerne lebt.</span>
+                <span class="demo-preview-cta">Preis in 60 Sekunden →</span>
+              </div>
+              <img src="/demos/assets/malerwerk.jpg" width="768" height="1024" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="demo-card-body">
+          <span class="demo-card-category">Handwerk</span>
+          <h3 id="demo-maler-title">Intelligente Angebotserstellung</h3>
+          <p>Ein Kunde plant sein Projekt und erhält eine Kosteneinschätzung. Der Betrieb bekommt eine vollständige Anfrage mit vorbereitetem Angebotsentwurf.</p>
+          <span class="demo-card-cta">Demo ausprobieren <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+
+      <a class="demo-card" href="/demos/hausverwaltung/" aria-labelledby="demo-verwaltung-title">
+        <div class="demo-visual" aria-hidden="true">
+          <div class="demo-browser">
+            <div class="demo-browser-bar"><span class="demo-browser-dots"><i></i><i></i><i></i></span><span class="demo-browser-url">Quartier am Park · Website</span></div>
+            <div class="demo-preview demo-preview--property">
+              <div class="demo-preview-copy">
+                <span class="demo-preview-brand">Quartier am Park</span>
+                <span class="demo-preview-headline">Ein gutes Zuhause beginnt mit gutem Service.</span>
+                <span class="demo-preview-cta">Schaden melden →</span>
+              </div>
+              <img src="/demos/assets/hausverwaltung.jpg" width="768" height="1024" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="demo-card-body">
+          <span class="demo-card-category">Immobilienverwaltung</span>
+          <h3 id="demo-verwaltung-title">Digitaler Kundenservice</h3>
+          <p>Ein Mieter meldet einen Schaden online. Die Verwaltung erhält einen strukturierten Vorgang und kann den Bearbeitungsstatus direkt aktualisieren.</p>
+          <span class="demo-card-cta">Demo ausprobieren <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+    </div>
+    <p class="demo-disclosure">Fiktive Unternehmen und Beispieldaten. Die Demos senden keine echten Anfragen.</p>
+  </div>
+</section>
+
 <section class="section section-process" id="ablauf">
   <span id="leistungen" class="anchor-target" aria-hidden="true"></span>
   <div class="wrap">
@@ -3071,6 +3182,7 @@ dialog:focus{outline:none}
 
       <div class="footer-column">
         <span class="footer-title">Navigation</span>
+        <a href="#demos">Interaktive Demos</a>
         <a href="#ablauf">Ablauf & Leistungen</a>
         <a href="#angebot">Angebot</a>
         <a href="#kontakt">Kontakt</a>
@@ -3444,3 +3556,4 @@ E-Mail: <a href="mailto:info@bilgery-solutions.de">info@bilgery-solutions.de</a>
 
 </body>
 </html>
+
