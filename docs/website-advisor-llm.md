@@ -25,3 +25,12 @@
 
 ## Automatisierte Tests
 `node --test tests/advisor.test.mjs`: Tests mit gemocktem Modell und Quoten-Endpoint; nicht als echter LLM-Test interpretieren.
+
+## UX-Iteration V4
+- Drei sichtbare Schritte: Vorhaben, persönlicher Vorschlag, Anfrage.
+- KI-Rückfragen erscheinen als kompakter Dialog; Antwortoptionen starten die nächste Auswertung direkt. Nach abgeschlossener Analyse gelangt der Besucher direkt zur Empfehlung, ohne Pflicht-Konfigurator.
+- Empfehlung, kalkulierte Kosten und projektspezifische Leistungen stehen im Vordergrund. Aufschlüsselung und Anpassung des Umfangs bleiben als aufklappbare Bereiche verfügbar. Änderungen wirken unmittelbar auf dieselben deterministischen Preisregeln.
+- Kontakt mit nur Name und E-Mail verpflichtend, weitere Angaben optional. Keine Kontaktfelder an das Modell.
+- Sieben Controller-Integrationstests gegen die tatsächlichen HTML-IDs mittels DOM-Adapter (kein echter Browser) und neun bestehende Backend-Tests bestanden. Kein Kontaktversand und keine zusätzlichen Modellaufrufe für die UX-Iteration.
+- Eine separate lokale HTML-Vorschau verwendet ausschließlich simulierte Modellantworten und unterbindet jeden externen API- sowie Anfrageversand. Sie ist nicht Teil der öffentlich indexierbaren Website.
+- Unverändert: öffentliche KI-Aktivierung und Merge erst nach Datenschutzprüfung und abschließendem echten Browser-/Mobiltest.
