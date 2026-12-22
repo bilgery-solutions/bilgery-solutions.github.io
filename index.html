@@ -2729,6 +2729,55 @@ dialog:focus{outline:none}
 @media(max-width:360px){.demo-preview-copy{padding:.65rem}.demo-preview-headline{font-size:.93rem}.demo-preview-cta{font-size:.51rem}}
 @media(prefers-reduced-motion:reduce){.demo-card,.demo-card-cta span{transition:none}.demo-card:hover,.demo-card:hover .demo-card-cta span{transform:none}}
 
+
+/* Zwei transparente Website-Angebote – nur im bestehenden Angebotsbereich */
+.offer-plans-head{max-width:740px;margin-bottom:clamp(2rem,4vw,3.3rem)}
+.offer-plans-head h2{color:#fff;margin:0;font-size:clamp(2.75rem,4vw,4.2rem);line-height:1.01;letter-spacing:-.034em;font-weight:640;max-width:17ch;text-wrap:balance}
+.offer-plans-head p{margin:1rem 0 0;color:#b9c3cf;font-size:1.02rem;line-height:1.65;max-width:40rem}
+.offer-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem);align-items:stretch}
+.offer-plan{display:flex;flex-direction:column;min-width:0;padding:clamp(1.5rem,3.3vw,2.8rem);border:1px solid #54606d;border-radius:16px;background:transparent;color:#fff}
+.offer-plan-intelligent{background:#fff;color:var(--ink);border-color:#fff}
+.offer-plan h3{margin:0;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.15;letter-spacing:-.025em;font-weight:660}
+.offer-plan-description{margin:.65rem 0 0;color:#b9c3cf;font-size:1rem;line-height:1.55;min-height:3.1em}
+.offer-plan-intelligent .offer-plan-description{color:var(--text)}
+.offer-plan-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.45rem;margin-top:clamp(1.4rem,3vw,2rem);padding-top:1.4rem;border-top:1px solid #46515e}
+.offer-plan-intelligent .offer-plan-price{border-color:var(--line)}
+.offer-price-amount{font-size:clamp(2.65rem,4.2vw,4rem);font-weight:680;letter-spacing:-.048em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.offer-price-unit{color:#bbc5cf;font-size:.86rem}
+.offer-plan-intelligent .offer-price-unit{color:var(--text)}
+.offer-plan-monthly{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 1.5rem;font-size:1rem;color:#c7cfd8}
+.offer-plan-monthly strong{font-size:1.3rem;font-weight:650;color:#fff;white-space:nowrap}
+.offer-plan-intelligent .offer-plan-monthly{color:var(--text)}
+.offer-plan-intelligent .offer-plan-monthly strong{color:var(--ink)}
+.offer-plan-features{list-style:none;padding:1.4rem 0 1.5rem;margin:0;display:grid;align-content:start;gap:.85rem;flex:1;border-top:1px solid #46515e;font-size:.96rem;line-height:1.48}
+.offer-plan-intelligent .offer-plan-features{border-color:var(--line)}
+.offer-plan-features li{display:grid;grid-template-columns:1.15rem minmax(0,1fr);gap:.6rem;align-items:baseline}
+.offer-plan-features li::before{content:"✓";font-size:.92em;font-weight:700;color:#e3eaf0}
+.offer-plan-intelligent .offer-plan-features li::before{color:var(--ink)}
+.offer-plan-features strong{font-weight:650}
+.offer-plan .offer-plan-cta{appearance:none;display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;margin-top:auto;border-radius:9px;border:1px solid #b7c2ce;background:transparent;color:#fff;padding:1rem 1.1rem;cursor:pointer;font:inherit;font-weight:650;line-height:1.3;text-align:left;transition:background .22s var(--ease),color .22s var(--ease),border-color .22s var(--ease)}
+.offer-plan .offer-plan-cta:hover{background:#fff;color:var(--ink);border-color:#fff}
+.offer-plan-intelligent .offer-plan-cta{background:var(--ink);color:#fff;border-color:var(--ink)}
+.offer-plan-intelligent .offer-plan-cta:hover{background:#32445b;color:#fff;border-color:#32445b}
+.offer-plan-link{display:block;color:inherit;font-size:.9rem;font-weight:600;line-height:1.5;text-decoration:underline;text-underline-offset:4px;margin-top:1rem}
+.offer-plan-link:hover{text-decoration-thickness:2px}
+.offer-plan-link-slot{min-height:1.5em;margin-top:1rem}
+.offer-plan-link-slot .offer-plan-link{margin:0}
+.offer-plans-terms{margin:1.25rem 0 0;color:#b8c2cd;font-size:.83rem;line-height:1.65;max-width:66rem}
+.offer-plans-direct{margin:1.15rem 0 0;font-size:.95rem;color:#cbd4df;line-height:1.6}
+.offer-plans-direct a{font-weight:650;color:#fff;text-decoration:underline;text-underline-offset:4px}
+.wizard-package-note{padding:.8rem 1rem;margin:0 0 1.25rem;border-radius:8px;background:#f3f5f6;color:var(--ink);font-weight:600;font-size:.87rem;line-height:1.4}
+.wizard-flow-field{margin:1.2rem 0 0}
+.wizard-flow-field[hidden],.wizard-package-note[hidden]{display:none!important}
+@media(max-width:780px){
+  .offer-plans-head h2{font-size:clamp(2.65rem,11.8vw,3.75rem);line-height:1;text-wrap:initial}
+  .offer-plans{grid-template-columns:1fr}
+  .offer-plan-description{min-height:0}
+  .offer-plan-link-slot:empty{display:none}
+  .offer-plan .offer-plan-cta{padding:.95rem 1rem;font-size:.96rem}
+}
+@media(prefers-reduced-motion:reduce){.offer-plan .offer-plan-cta{transition:none}}
+
 </style>
 <script type="application/ld+json">
 {
@@ -2934,21 +2983,49 @@ dialog:focus{outline:none}
   </div>
 </section>
 
-<section class="section offer-section-light" id="angebot">
+<section class="section offer-section-light" id="angebot" aria-labelledby="offerHeading">
   <div class="wrap">
-    <span class="eyebrow reveal">Angebot</span>
-    <div class="offer-compact-light">
-      <div class="reveal">
-        <h2>Ein Angebot, das zu Ihrem Projekt passt.</h2>
-        <p>Im ersten Gespräch klären wir Ziele, Ausgangslage und Anforderungen. Anschließend erhalten Sie ein konkretes Angebot für genau die Leistungen, die Ihr Projekt tatsächlich braucht.</p>
-      </div>
-      <div class="offer-actions reveal">
-        <button class="offer-button" type="button" data-open-wizard>
-          <span>Individuelles Angebot anfragen</span><span>→</span>
-        </button>
-        <a class="offer-direct-link" href="#kontakt">Oder lieber direkt schreiben? <strong>Kontaktformular →</strong></a>
-      </div>
+    <span class="eyebrow reveal">Angebote</span>
+    <div class="offer-plans-head reveal">
+      <h2 id="offerHeading">Die passende Website für Ihr Unternehmen.</h2>
+      <p>Zwei klare Angebote. Individuell gestaltet und auf Ihr Unternehmen zugeschnitten – mit oder ohne automatisierte Geschäftsprozesse.</p>
     </div>
+
+    <div class="offer-plans">
+      <article class="offer-plan reveal" aria-labelledby="offerProfessional">
+        <h3 id="offerProfessional">Professionelle Website</h3>
+        <p class="offer-plan-description">Ein überzeugender Auftritt, der Ihre Leistungen klar vermittelt und neue Anfragen ermöglicht.</p>
+        <div class="offer-plan-price"><span class="offer-price-amount">1.290 €</span><span class="offer-price-unit">einmalig</span></div>
+        <div class="offer-plan-monthly"><strong>19 €</strong><span>pro Monat für den Betrieb</span></div>
+        <ul class="offer-plan-features">
+          <li><span>Individuell gestalteter, kompakter Unternehmensauftritt (Onepager)</span></li>
+          <li><span>Optimiert für Smartphone, Tablet und Desktop</span></li>
+          <li><span>SEO-Grundlagen und schnelle Ladezeiten</span></li>
+          <li><span>Kontaktformular für neue Kundenanfragen</span></li>
+          <li><span>Hosting und technische Wartung</span></li>
+        </ul>
+        <button class="offer-plan-cta" type="button" data-open-wizard data-package="professional"><span>Professionelle Website anfragen</span><span aria-hidden="true">→</span></button>
+        <div class="offer-plan-link-slot" aria-hidden="true"></div>
+      </article>
+
+      <article class="offer-plan offer-plan-intelligent reveal" aria-labelledby="offerIntelligent">
+        <h3 id="offerIntelligent">Intelligente Website</h3>
+        <p class="offer-plan-description">Eine Website, die zusätzlich Routineaufgaben vereinfacht und Ihnen Büroarbeit abnimmt.</p>
+        <div class="offer-plan-price"><span class="offer-price-amount">2.490 €</span><span class="offer-price-unit">einmalig</span></div>
+        <div class="offer-plan-monthly"><strong>34 €</strong><span>pro Monat für den Betrieb</span></div>
+        <ul class="offer-plan-features">
+          <li><strong>Alles aus der professionellen Website</strong></li>
+          <li><span>Ein digitaler Geschäftsprozess, individuell für Ihren Betrieb eingerichtet</span></li>
+          <li><span>Zum Beispiel geführte Kundenanfragen, Kostenschätzungen und Angebotsentwürfe oder digitale Schadensmeldungen</span></li>
+          <li><span>Strukturierte Übergabe zur weiteren Bearbeitung</span></li>
+          <li><span>Technischer Betrieb der vereinbarten Funktion</span></li>
+        </ul>
+        <button class="offer-plan-cta" type="button" data-open-wizard data-package="intelligent"><span>Intelligente Website anfragen</span><span aria-hidden="true">→</span></button>
+        <div class="offer-plan-link-slot"><a class="offer-plan-link" href="#demos">Intelligente Funktionen ausprobieren ↗</a></div>
+      </article>
+    </div>
+    <p class="offer-plans-terms">Angebote für Unternehmen. Alle Preise netto zzgl. gesetzlicher Umsatzsteuer. Die monatlichen Kosten gelten ab Veröffentlichung für den vereinbarten technischen Betrieb. Zusätzliche Seiten, Funktionen, externe Dienste und individuelle Änderungen außerhalb des Standardumfangs werden vorab separat vereinbart.</p>
+    <p class="offer-plans-direct">Sie sind noch unsicher oder haben besondere Anforderungen? <a href="#kontakt">Lassen Sie uns unverbindlich sprechen.</a></p>
   </div>
 </section>
 
@@ -2956,6 +3033,7 @@ dialog:focus{outline:none}
   <form class="wizard" id="wizardForm" novalidate>
     <input type="hidden" name="access_key" value="731b88a9-2d42-4e65-94da-00b0ab3ab10d">
     <input type="hidden" name="subject" value="Website-Projektbriefing über bilgery-solutions.de">
+    <input type="hidden" name="Gewähltes Angebot" id="wizardPackage" value="">
     <input type="hidden" name="from_name" value="Bilgery Solutions Website">
     <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off">
 
@@ -2963,7 +3041,7 @@ dialog:focus{outline:none}
       <div class="wizard-brand-wrap">
         <span class="wizard-brand">Individuelles Angebot anfragen</span>
         <span class="wizard-brand-separator">·</span>
-        <span class="wizard-brand-sub">Für Ihre professionelle Unternehmenswebsite</span>
+        <span class="wizard-brand-sub" id="wizardPackageTitle">Für Ihre professionelle Unternehmenswebsite</span>
       </div>
       <button class="wizard-close" type="button" data-close-wizard aria-label="Schließen">×</button>
     </div>
@@ -2974,6 +3052,7 @@ dialog:focus{outline:none}
         <span class="wizard-step-label">Schritt 1 von 4</span>
         <h3 id="wizardTitle">Was planen Sie?</h3>
         <p>Eine grobe Einordnung reicht. Details klären wir anschließend gemeinsam.</p>
+        <p id="wizardPackageNote" class="wizard-package-note" hidden></p>
         <div class="choice-grid">
           <div class="choice"><input id="type-new" type="radio" name="Projektart" value="Neue Unternehmenswebsite"><label for="type-new">Neue Unternehmenswebsite</label></div>
           <div class="choice"><input id="type-relaunch" type="radio" name="Projektart" value="Relaunch bestehender Website"><label for="type-relaunch">Relaunch bestehender Website</label></div>
@@ -2993,6 +3072,16 @@ dialog:focus{outline:none}
           <div class="choice"><input id="goal-search" type="checkbox" name="Ziel" value="Besser gefunden werden"><label for="goal-search">Besser gefunden werden</label></div>
           <div class="choice"><input id="goal-maintain" type="checkbox" name="Ziel" value="Inhalte einfacher pflegen"><label for="goal-maintain">Inhalte einfacher pflegen</label></div>
           <div class="choice"><input id="goal-open" type="checkbox" name="Ziel" value="Noch offen"><label for="goal-open">Noch offen</label></div>
+        </div>
+        <div class="field wizard-flow-field" id="wizardFlowField" hidden>
+          <label for="wizardFlow">Welchen Ablauf möchten Sie vereinfachen? <span>optional</span></label>
+          <select id="wizardFlow" name="Gewünschter digitaler Prozess" disabled>
+            <option value="">Noch offen – gemeinsam besprechen</option>
+            <option>Geführte Kunden- und Projektanfragen</option>
+            <option>Kostenschätzungen und Angebotsvorbereitung</option>
+            <option>Kundenanliegen und Schadensmeldungen</option>
+            <option>Ein anderer Ablauf</option>
+          </select>
         </div>
       </section>
 
@@ -3084,7 +3173,12 @@ dialog:focus{outline:none}
     <div class="faq">
       <details class="reveal">
         <summary>Was kostet eine professionelle Unternehmenswebsite?<span>+</span></summary>
-        <p>Das hängt vor allem von Umfang, Inhalten und benötigten Funktionen ab. Nach einem kurzen Erstgespräch erhalten Sie ein konkretes Angebot, das zu den Anforderungen Ihres Projekts passt.</p>
+        <p>Die professionelle Website kostet im beschriebenen Standardumfang 1.290 € einmalig und 19 € monatlich, die intelligente Website 2.490 € einmalig und 34 € monatlich (jeweils netto zzgl. Umsatzsteuer). Zusätzliche Anforderungen stimmen wir vor Projektbeginn ab. Die Anfrage ist unverbindlich.</p>
+      </details>
+
+      <details class="reveal">
+        <summary>Was unterscheidet die intelligente von der professionellen Website?<span>+</span></summary>
+        <p>Die intelligente Website übernimmt zusätzlich einen vereinbarten digitalen Geschäftsprozess: Sie kann beispielsweise gezielt Projektinformationen abfragen, daraus eine Kostenschätzung oder einen Angebotsentwurf vorbereiten oder Kundenanliegen strukturiert erfassen. Welche Funktionen sinnvoll sind, klären wir gemeinsam. Entscheidungen und verbindliche Angebote bleiben bei Ihrem Unternehmen.</p>
       </details>
 
       <details class="reveal">
@@ -3109,7 +3203,7 @@ dialog:focus{outline:none}
 
       <details class="reveal">
         <summary>Betreuen Sie die Website auch nach dem Launch?<span>+</span></summary>
-        <p>Ja. Auf Wunsch begleiten wir den Webauftritt auch nach Veröffentlichung bei Anpassungen, neuen Inhalten und der weiteren technischen oder inhaltlichen Entwicklung.</p>
+        <p>Ja. Die monatlichen Kosten decken Hosting und technische Wartung im vereinbarten Umfang ab. Bei der intelligenten Website kommt der technische Betrieb des vereinbarten Geschäftsprozesses hinzu. Zusätzliche Inhalte, individuelle Änderungen und externe Dienste vereinbaren wir separat.</p>
       </details>
     </div>
   </div>
@@ -3256,7 +3350,29 @@ async function submitWeb3Forms(form){
   const progress = document.getElementById("wizardProgress");
   const summary = document.getElementById("wizardSummary");
   const error = document.getElementById("wizardError");
+  const packageInput = document.getElementById("wizardPackage");
+  const packageTitle = document.getElementById("wizardPackageTitle");
+  const packageNote = document.getElementById("wizardPackageNote");
+  const flowField = document.getElementById("wizardFlowField");
+  const flowSelect = document.getElementById("wizardFlow");
+  const packages = {
+    professional: { title: "Professionelle Website", pricing: "1.290 € einmalig + 19 € / Monat", intelligent: false },
+    intelligent: { title: "Intelligente Website", pricing: "2.490 € einmalig + 34 € / Monat", intelligent: true }
+  };
+  let activePackage = null;
   let current = 0;
+
+  function selectPackage(key){
+    activePackage = Object.hasOwn(packages, key) ? packages[key] : null;
+    const label = activePackage ? activePackage.title + " – " + activePackage.pricing + " (netto)" : "";
+    packageInput.value = label;
+    packageTitle.textContent = activePackage?.title || "Für Ihre Unternehmenswebsite";
+    packageNote.textContent = label;
+    packageNote.hidden = !activePackage;
+    flowField.hidden = !activePackage?.intelligent;
+    flowSelect.disabled = !activePackage?.intelligent;
+    if(flowSelect.disabled) flowSelect.value = "";
+  }
 
   function selectedRadio(name){
     return form.querySelector(`[name="${name}"]:checked`)?.value || "Noch offen";
@@ -3280,9 +3396,11 @@ async function submitWeb3Forms(form){
       const content = selectedRadio("Inhalte");
       summary.innerHTML =
         `<strong>Ihr Projekt auf einen Blick</strong><br>` +
+        `${activePackage ? activePackage.title + " · " + activePackage.pricing + " (netto)<br>" : ""}` +
         `${selectedRadio("Projektart")}<br>` +
         `${goals.length ? goals.join(" · ") : "Ziel noch offen"}<br>` +
-        `${content}`;
+        `${content}` +
+        `${!flowSelect.disabled && flowSelect.value ? "<br>Digitaler Prozess: " + flowSelect.value : ""}`;
     }
   }
 
@@ -3326,6 +3444,8 @@ async function submitWeb3Forms(form){
     btn.addEventListener("click", () => {
       current = 0;
       form.reset();
+      clearInlineErrors();
+      selectPackage(btn.dataset.package);
       render();
       dialog.showModal();
     });
