@@ -2860,7 +2860,110 @@ dialog:focus{outline:none}
       <a href="#ablauf">Ablauf & Leistungen</a>
       <a href="#angebot">Angebot</a>
       <a class="nav-cta" href="#kontakt">Projekt starten ↗</a>
-    </nav></header><div class="hero-content"><div class="hero-copy"><div class="hero-kicker">Professionelle Websites · Stuttgart</div><h1><span class="hero-line">Websites, die</span><span class="hero-line">neue Kunden</span><span class="hero-line">gewinnen.</span></h1><p>Wir entwickeln hochwertige Unternehmenswebsites, die Ihr Unternehmen überzeugend präsentieren, Ihr Angebot klar vermitteln und Interessenten gezielt zur Kontaktaufnahme führen.</p><div class="hero-actions"><a class="hero-btn" href="#kontakt" data-open-wizard>Website planen <span aria-hidden="true">→</span></a><a class="hero-link" href="#demos">Demos ausprobieren <span aria-hidden="true">↗</span></a></div><p class="hero-advisor-note">In wenigen Schritten zur persönlichen Empfehlung und zum Preis. Unverbindlich, ohne Kontaktdaten.</p></div></div></div></div></section>
+    </nav></header><div class="hero-content"><div class="hero-copy"><div class="hero-kicker">Professionelle Websites · Stuttgart</div><h1><span class="hero-line">Websites, die</span><span class="hero-line">neue Kunden</span><span class="hero-line">gewinnen.</span></h1><p>Wir entwickeln hochwertige Unternehmenswebsites, die Ihr Unternehmen überzeugend präsentieren, Ihr Angebot klar vermitteln und Interessenten gezielt zur Kontaktaufnahme führen.</p><div class="hero-actions"><a class="hero-btn" href="#website-berater">Website planen <span aria-hidden="true">→</span></a><a class="hero-link" href="#demos">Demos ausprobieren <span aria-hidden="true">↗</span></a></div><p class="hero-advisor-note">Individuelle Website-Empfehlung und Kosteneinschätzung – unverbindlich, ohne Kontaktdaten.</p></div></div></div></div></section>
+
+<section id="website-berater" class="section advisor-section" aria-labelledby="advisorTitle">
+  <div class="wrap advisor-layout">
+    <div class="advisor-intro">
+      <span class="eyebrow">Digitaler Website-Berater</span>
+      <h2 id="advisorTitle">Aus Ihrer Idee wird ein konkretes Angebot.</h2>
+      <p>Beschreiben Sie Ihr Unternehmen und was Ihre Website leisten soll. Unser Berater stellt passende Leistungen zusammen und bereitet eine individuelle Kosteneinschätzung vor.</p>
+      <div class="advisor-intro-benefits"><span><span aria-hidden="true">✓</span> Auf Ihr Vorhaben abgestimmt</span><span><span aria-hidden="true">✓</span> Kosten transparent aufgeschlüsselt</span><span><span aria-hidden="true">✓</span> Unverbindlich und ohne Kontaktdaten</span></div>
+      <a class="advisor-direct" href="#kontakt">Lieber persönlich sprechen? <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="advisor-card" id="advisorCard">
+      <noscript><p style="padding:1rem 1.25rem">Für die interaktive Projektplanung wird JavaScript benötigt. <a href="#kontakt">Nehmen Sie direkt Kontakt auf.</a></p></noscript>
+      <form id="advisorForm" novalidate>
+        <input type="hidden" name="access_key" value="731b88a9-2d42-4e65-94da-00b0ab3ab10d">
+        <input type="hidden" name="subject" value="Website-Berater – individuelle Projektanfrage">
+        <input type="hidden" name="from_name" value="Bilgery Solutions Website">
+        <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off">
+        <div class="advisor-top">
+          <div class="advisor-stage"><span id="advisorStageLabel">Ihr Vorhaben</span><span id="advisorStageCount">1 / 4</span></div>
+          <div class="advisor-progress" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" id="advisorProgress"><span id="advisorProgressBar"></span></div>
+        </div>
+        <div class="advisor-body">
+          <section class="advisor-step" data-advisor-step="1" aria-labelledby="advisorStep1">
+            <h3 id="advisorStep1" tabindex="-1">Was haben Sie vor?</h3>
+            <p>Erzählen Sie uns in Ihren eigenen Worten von Ihrem Unternehmen, Ihrer aktuellen Website und Ihren Zielen.</p>
+            <div class="advisor-field"><label for="advisorDescription">Beschreiben Sie Ihr Vorhaben</label><textarea id="advisorDescription" rows="5" maxlength="1500" placeholder="Wir sind ein Malerbetrieb und möchten unsere bestehende Website modernisieren. Kunden sollen ihre Projekte online beschreiben und eine erste Kostenschätzung erhalten." required></textarea><div class="advisor-field-bottom"><span>Bitte keine vertraulichen oder persönlichen Daten eingeben.</span><span id="advisorCharCount">0 / 1500</span></div></div>
+            <div class="advisor-examples">
+              <span class="advisor-small-label">Oder mit einem Beispiel starten</span>
+              <div><button type="button" class="advisor-example" data-example="craft">Handwerksbetrieb</button><button type="button" class="advisor-example" data-example="property">Immobilienmakler</button><button type="button" class="advisor-example" data-example="service">Dienstleister</button></div>
+            </div>
+            <p class="advisor-footnote">Die regelbasierte Auswertung findet im Browser statt. Ihre Angaben werden erst beim Absenden der Anfrage übermittelt.</p>
+          </section>
+
+          <section class="advisor-step" data-advisor-step="2" aria-labelledby="advisorStep2" hidden>
+            <h3 id="advisorStep2" tabindex="-1">So verstehen wir Ihr Projekt.</h3>
+            <p>Prüfen und ergänzen Sie die erkannten Anforderungen. Daraus erstellen wir Ihren individuellen Leistungsumfang.</p>
+            <div class="advisor-insight" id="advisorInsight" aria-live="polite">
+              <div class="advisor-insight-header"><span class="advisor-insight-icon" aria-hidden="true">✓</span><strong>Aus Ihrer Beschreibung erkannt</strong></div>
+              <p id="advisorInsightText"></p><div class="advisor-tags" id="advisorDetectedTags"></div>
+            </div>
+            <div class="advisor-field-grid">
+              <div class="advisor-field"><label for="advisorIndustry">Ihre Branche</label><select id="advisorIndustry"><option value="undecided">Noch offen</option><option value="craft">Handwerk und Bau</option><option value="property">Immobilienvermittlung</option><option value="services">Dienstleistung</option><option value="other">Andere Branche</option></select></div>
+              <div class="advisor-field"><label for="advisorProject">Projektart</label><select id="advisorProject"><option value="undecided">Noch offen</option><option value="new">Neue Website</option><option value="relaunch">Bestehende Website überarbeiten</option></select></div>
+              <div class="advisor-field advisor-field-wide"><label for="advisorPages">Geplanter Seitenumfang</label><select id="advisorPages"><option value="1">Onepager / eine Inhaltsseite</option><option value="2">2 Inhaltsseiten insgesamt</option><option value="3">3 Inhaltsseiten insgesamt</option><option value="4">4 Inhaltsseiten insgesamt</option><option value="5">5 Inhaltsseiten insgesamt</option><option value="custom">Mehr als 5 Seiten oder individuelles Portal</option></select><small id="advisorPagesHint">Wenn Sie noch unsicher sind, können wir mit einer Seite starten.</small></div>
+            </div>
+            <div class="advisor-module-heading"><strong>Welche Aufgaben soll die Website übernehmen?</strong><span>Optional · mehrere möglich</span></div>
+            <p class="advisor-relevant" id="advisorRelevant"></p>
+            <div class="advisor-modules">
+              <label class="advisor-module"><input type="checkbox" value="qualify" data-advisor-feature><span><strong id="advisorFeatureQualify">Qualifizierte Projektanfragen</strong><small data-description="qualify"></small></span><i aria-hidden="true"></i></label>
+              <label class="advisor-module"><input type="checkbox" value="quote" data-advisor-feature><span><strong id="advisorFeatureQuote">Kostenschätzung &amp; Angebotsentwurf</strong><small data-description="quote"></small></span><i aria-hidden="true"></i></label>
+              <label class="advisor-module"><input type="checkbox" value="service" data-advisor-feature><span><strong>Digitaler Kundenservice</strong><small data-description="service"></small></span><i aria-hidden="true"></i></label>
+              <label class="advisor-module"><input type="checkbox" value="appointment" data-advisor-feature><span><strong>Terminwünsche erfassen</strong><small data-description="appointment"></small></span><i aria-hidden="true"></i></label>
+            </div>
+            <label class="advisor-custom"><input type="checkbox" id="advisorCustom"><span>Weitere individuelle Funktionen, Schnittstellen oder Software-Anbindungen</span></label>
+            <p class="advisor-footnote" id="advisorCustomHint" hidden></p>
+          </section>
+
+          <section class="advisor-step" data-advisor-step="3" aria-labelledby="advisorStep3" hidden>
+            <div class="advisor-result-kicker"><span aria-hidden="true">✓</span> Individuell zusammengestellt</div>
+            <h3 id="advisorStep3" tabindex="-1">Ihr persönlicher Website-Vorschlag.</h3>
+            <p id="advisorResultIntro"></p>
+            <div class="advisor-result-summary"><div class="advisor-result-project"><span>Ihr Projekt</span><strong id="advisorResultProject"></strong></div><div><span>Empfohlene Lösung</span><strong id="advisorResultPlan"></strong></div></div>
+            <div class="advisor-quote">
+              <div class="advisor-quote-head"><strong>Ihr Leistungsumfang</strong><span>Einmalig netto</span></div>
+              <div id="advisorQuoteRows"></div>
+              <div class="advisor-quote-total">
+                <div><span id="advisorTotalTitle">Kalkulierte Einmalkosten</span><strong id="advisorTotalSetup"></strong></div>
+                <div><span id="advisorMonthlyTitle">Monatlicher technischer Betrieb</span><strong id="advisorTotalMonthly"></strong></div>
+              </div>
+            </div>
+            <div class="advisor-notice" id="advisorReviewNotice" hidden></div>
+            <p class="advisor-price-note">Unverbindliche Kosteneinschätzung für Unternehmen, alle Preise netto zzgl. gesetzlicher Umsatzsteuer. Den genauen Umfang, Sonderwünsche und mögliche externe Kosten klären wir vor einem verbindlichen Angebot persönlich.</p>
+          </section>
+
+          <section class="advisor-step" data-advisor-step="4" aria-labelledby="advisorStep4" hidden>
+            <h3 id="advisorStep4" tabindex="-1">Ihr individuelles Angebot anfragen.</h3>
+            <p>Wir haben Ihre Projektangaben und die erste Kalkulation vorbereitet. Senden Sie uns Ihre Anfrage – wir ergänzen offene Details und melden uns persönlich bei Ihnen.</p>
+            <div class="advisor-request-summary" id="advisorRequestSummary"></div>
+            <div class="advisor-field-grid">
+              <div class="advisor-field"><label for="advisorName">Name *</label><input id="advisorName" name="Name" autocomplete="name" maxlength="100" required></div>
+              <div class="advisor-field"><label for="advisorCompany">Unternehmen <span>optional</span></label><input id="advisorCompany" name="Unternehmen" autocomplete="organization" maxlength="150"></div>
+              <div class="advisor-field advisor-field-wide"><label for="advisorEmail">E-Mail *</label><input id="advisorEmail" name="email" type="email" autocomplete="email" maxlength="150" required></div>
+              <div class="advisor-field advisor-field-wide"><label for="advisorWebsite">Bestehende Website <span>optional</span></label><input id="advisorWebsite" name="Bestehende Website" type="text" inputmode="url" autocomplete="url" maxlength="250" placeholder="www.ihr-unternehmen.de"></div>
+              <div class="advisor-field advisor-field-wide"><label for="advisorMessage">Weitere Wünsche <span>optional</span></label><textarea rows="3" id="advisorMessage" name="Weitere Informationen" maxlength="1500" placeholder="Zum Beispiel gewünschter Start oder spezielle Anforderungen"></textarea></div>
+            </div>
+            <p class="advisor-footnote">Mit dem Absenden übermitteln Sie uns Ihre Angaben zur Bearbeitung Ihrer Anfrage. Weitere Informationen in unserer <a href="/datenschutz/" data-legal-open="datenschutz">Datenschutzerklärung</a>. Es wird kein Auftrag erteilt.</p>
+          </section>
+
+          <section class="advisor-step advisor-success" data-advisor-success hidden aria-labelledby="advisorSuccessTitle">
+            <div class="advisor-success-icon" aria-hidden="true">✓</div><h3 id="advisorSuccessTitle" tabindex="-1">Vielen Dank für Ihre Anfrage.</h3><p>Ihre Projektangaben sind bei uns angekommen. Wir prüfen die Kalkulation und melden uns persönlich bei Ihnen.</p>
+            <button type="button" class="advisor-secondary" id="advisorRestart">Neues Projekt planen</button>
+          </section>
+        </div>
+        <div class="advisor-actions" id="advisorActions">
+          <p class="advisor-error" id="advisorError" role="alert" hidden></p>
+          <button type="button" class="advisor-secondary" id="advisorBack" hidden>← Zurück</button>
+          <button type="button" class="advisor-primary" id="advisorNext">Projekt auswerten <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
 
 <section class="section section-demos" id="demos" aria-labelledby="demos-title">
   <div class="wrap">
@@ -3028,7 +3131,7 @@ dialog:focus{outline:none}
           <li><span>Kontaktformular für Kundenanfragen</span></li>
           <li><span>Hosting und technische Wartung</span></li>
         </ul>
-        <button class="offer-plan-cta" type="button" data-open-wizard data-package="professional"><span>Professionelle Website anfragen</span><span aria-hidden="true">→</span></button>
+        <a class="offer-plan-cta" href="#website-berater" data-advisor-preference="professional"><span>Professionelle Website anfragen</span><span aria-hidden="true">→</span></a>
         <div class="offer-plan-link-slot" aria-hidden="true"></div>
       </article>
 
@@ -3044,7 +3147,7 @@ dialog:focus{outline:none}
           <li><span>Strukturierte Übergabe an Ihren Betrieb</span></li>
           <li><span>Technischer Betrieb der vereinbarten Funktion</span></li>
         </ul>
-        <button class="offer-plan-cta" type="button" data-open-wizard data-package="intelligent"><span>Intelligente Website anfragen</span><span aria-hidden="true">→</span></button>
+        <a class="offer-plan-cta" href="#website-berater" data-advisor-preference="intelligent"><span>Intelligente Website anfragen</span><span aria-hidden="true">→</span></a>
         <div class="offer-plan-link-slot"><a class="offer-plan-link" href="#demos">Intelligente Funktionen ausprobieren ↗</a></div>
       </article>
     </div>
@@ -3053,119 +3156,7 @@ dialog:focus{outline:none}
   </div>
 </section>
 
-<dialog class="project-dialog" id="projectWizard" aria-labelledby="wizardTitle">
-  <form class="wizard" id="wizardForm" novalidate>
-    <!-- Existing Web3Forms public form identifier; customer data is sent only on submit. -->
-    <input type="hidden" name="access_key" value="731b88a9-2d42-4e65-94da-00b0ab3ab10d">
-    <input type="hidden" name="subject" value="Website-Berater – Projektanfrage">
-    <input type="hidden" name="from_name" value="Bilgery Solutions Website">
-    <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off">
 
-    <div class="wizard-top">
-      <div class="wizard-brand-wrap">
-        <span class="wizard-brand" id="wizardTitle">Website-Berater</span>
-        <span class="wizard-brand-separator">·</span>
-        <span class="wizard-brand-sub">BILGERY SOLUTIONS</span>
-      </div>
-      <button class="wizard-close" type="button" data-close-wizard aria-label="Schließen">×</button>
-    </div>
-    <div class="wizard-progress" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" id="advisorProgress"><div class="wizard-progress-bar" id="wizardProgress"></div></div>
-
-    <div class="wizard-body">
-      <section class="wizard-step active" data-step="1" aria-labelledby="advisorStep1">
-        <span class="wizard-step-label">Schritt 1 von 4 · Ihr Projekt</span>
-        <h3 id="advisorStep1" tabindex="-1">Was haben Sie vor?</h3>
-        <p>Wir finden heraus, welche Website zu Ihrem Unternehmen passt. Die Empfehlung erhalten Sie ohne Kontaktdaten.</p>
-        <div class="advisor-choices" role="group" aria-label="Projektart">
-          <div class="choice"><input id="advisorNew" type="radio" name="advisorProject" value="new"><label for="advisorNew"><span class="advisor-option-copy"><strong>Neue Website erstellen</strong><small>Mein Unternehmen braucht einen Webauftritt.</small></span></label></div>
-          <div class="choice"><input id="advisorRelaunch" type="radio" name="advisorProject" value="relaunch"><label for="advisorRelaunch"><span class="advisor-option-copy"><strong>Bestehende Website verbessern</strong><small>Ich möchte moderner auftreten oder mehr erreichen.</small></span></label></div>
-          <div class="choice"><input id="advisorUndecided" type="radio" name="advisorProject" value="undecided"><label for="advisorUndecided"><span class="advisor-option-copy"><strong>Ich bin noch unentschlossen</strong><small>Ich möchte erst einmal Möglichkeiten kennenlernen.</small></span></label></div>
-        </div>
-        <div class="field advisor-field"><label for="advisorIndustry">In welcher Branche sind Sie tätig? <span>optional</span></label><select id="advisorIndustry" name="advisorIndustry"><option value="undecided">Bitte auswählen / noch offen</option><option value="craft">Handwerk und Bau</option><option value="property">Immobilienvermittlung</option><option value="services">Dienstleistung</option><option value="other">Andere Branche</option></select></div>
-      </section>
-
-      <section class="wizard-step" data-step="2" aria-labelledby="advisorStep2" hidden>
-        <span class="wizard-step-label">Schritt 2 von 4 · Ihr Ziel</span>
-        <h3 id="advisorStep2" tabindex="-1">Was soll Ihre Website für Sie tun?</h3>
-        <p>Wählen Sie, was Ihnen am wichtigsten ist.</p>
-        <div class="advisor-choices" role="group" aria-label="Wichtigstes Ziel">
-          <div class="choice"><input id="advisorPresent" type="radio" name="advisorNeed" value="present"><label for="advisorPresent"><span class="advisor-option-copy"><strong>Überzeugen und neue Kunden gewinnen</strong><small>Leistungen zeigen, bei Google gefunden werden und Kontakt ermöglichen.</small></span></label></div>
-          <div class="choice"><input id="advisorQualify" type="radio" name="advisorNeed" value="qualify"><label for="advisorQualify"><span class="advisor-option-copy"><strong>Anfragen automatisch vorbereiten</strong><small>Wichtige Informationen schon vor dem ersten Gespräch erfassen.</small></span></label></div>
-          <div class="choice"><input id="advisorQuote" type="radio" name="advisorNeed" value="quote"><label for="advisorQuote"><span class="advisor-option-copy"><strong>Kostenschätzungen und Angebote vorbereiten</strong><small>Weniger manuelle Kalkulation und wiederkehrende Rückfragen.</small></span></label></div>
-          <div class="choice"><input id="advisorService" type="radio" name="advisorNeed" value="service"><label for="advisorService"><span class="advisor-option-copy"><strong>Kundenanliegen einfacher bearbeiten</strong><small>Anliegen gezielt erfassen und die Bearbeitung vorbereiten.</small></span></label></div>
-          <div class="choice"><input id="advisorNeedOpen" type="radio" name="advisorNeed" value="undecided"><label for="advisorNeedOpen"><span class="advisor-option-copy"><strong>Ich bin noch unsicher</strong><small>Wir überlegen gemeinsam, was sinnvoll ist.</small></span></label></div>
-        </div>
-      </section>
-
-      <section class="wizard-step" data-step="3" aria-labelledby="advisorStep3" hidden>
-        <span class="wizard-step-label">Schritt 3 von 4 · Ihre Empfehlung</span>
-        <div class="advisor-kicker">Ihre Angaben ausgewertet</div>
-        <h3 id="advisorStep3" tabindex="-1">Ihre passende Website.</h3>
-        <div class="advisor-summary">
-          <h4 id="advisorRecommendation"></h4>
-          <p id="advisorReason"></p>
-          <div class="advisor-workflow" id="advisorWorkflow" hidden><h4>So könnte Ihre Website mitarbeiten</h4><p id="advisorWorkflowText"></p></div>
-        </div>
-        <div class="advisor-plan-list" role="group" aria-label="Website-Paket wählen">
-          <div class="advisor-plan">
-            <input id="advisorProfessional" name="advisorPlan" type="radio" value="professional">
-            <label for="advisorProfessional"><span class="advisor-plan-head"><span class="advisor-plan-radio" aria-hidden="true"></span><span class="advisor-plan-badge" id="advisorProfessionalBadge" hidden>Empfohlen</span></span><strong class="advisor-plan-title">Professionelle Website</strong><span class="advisor-price">1.290 €</span><span class="advisor-price-sub">einmalig · + 19 €/Monat</span><span class="advisor-plan-detail">Individuelles Design, Kontakt, Hosting und Wartung</span></label>
-          </div>
-          <div class="advisor-plan">
-            <input id="advisorIntelligent" name="advisorPlan" type="radio" value="intelligent">
-            <label for="advisorIntelligent"><span class="advisor-plan-head"><span class="advisor-plan-radio" aria-hidden="true"></span><span class="advisor-plan-badge" id="advisorIntelligentBadge" hidden>Empfohlen</span></span><strong class="advisor-plan-title">Intelligente Website</strong><span class="advisor-price">2.490 €</span><span class="advisor-price-sub">einmalig · + 34 €/Monat</span><span class="advisor-plan-detail">Zusätzlich ein vereinbarter digitaler Prozess</span></label>
-          </div>
-        </div>
-        <div id="advisorSelectedScope" class="advisor-plan-scope" aria-live="polite"></div>
-        <div id="advisorMismatch" class="advisor-warning" hidden>Der von Ihnen gewünschte digitale Prozess ist in der professionellen Website nicht enthalten. Wir klären das gerne im Erstgespräch.</div>
-        <p class="advisor-price-disclaimer">Preise für Unternehmen, netto zzgl. gesetzlicher Umsatzsteuer. Für den beschriebenen Standardumfang; zusätzliche Seiten, Funktionen und externe Dienste werden separat vereinbart. Kein verbindliches Angebot.</p>
-      </section>
-
-      <section class="wizard-step" data-step="4" aria-labelledby="advisorStep4" hidden>
-        <span class="wizard-step-label">Schritt 4 von 4 · Ihre Anfrage</span>
-        <h3 id="advisorStep4" tabindex="-1">Lassen Sie uns Ihr Projekt besprechen.</h3>
-        <p>Wir haben Ihre Angaben vorbereitet. Senden Sie uns Ihre Anfrage für ein kostenloses, unverbindliches Erstgespräch.</p>
-        <div class="wizard-summary advisor-recap" id="wizardSummary"></div>
-        <div class="field-grid">
-          <div class="field">
-            <label for="contactName">Name *</label>
-            <input id="contactName" name="Name" autocomplete="name" maxlength="100" required>
-          </div>
-          <div class="field">
-            <label for="contactCompany">Unternehmen <span>optional</span></label>
-            <input id="contactCompany" name="Unternehmen" autocomplete="organization" maxlength="150">
-          </div>
-          <div class="field full">
-            <label for="contactEmail">E-Mail *</label>
-            <input id="contactEmail" name="email" type="email" autocomplete="email" maxlength="150" required>
-          </div>
-          <div class="field full">
-            <label for="briefWebsite">Bestehende Website <span>optional</span></label>
-            <input id="briefWebsite" name="Bestehende Website" type="text" inputmode="url" autocomplete="url" maxlength="250" placeholder="www.ihr-unternehmen.de">
-          </div>
-          <div class="field full">
-            <label for="briefMessage">Weitere Wünsche <span>optional</span></label>
-            <textarea id="briefMessage" name="Weitere Informationen" maxlength="1500" rows="3" placeholder="Zum Beispiel gewünschter Start oder besondere Anforderungen …"></textarea>
-          </div>
-        </div>
-        <p class="form-privacy">Mit dem Absenden übermitteln Sie uns Ihre Angaben zur Bearbeitung Ihrer Anfrage. Weitere Informationen in unserer <a href="/datenschutz/" data-legal-open="datenschutz">Datenschutzerklärung</a>. Bitte keine vertraulichen Informationen eintragen.</p>
-      </section>
-
-      <section class="wizard-step wizard-success" data-success hidden aria-labelledby="advisorSuccessTitle">
-        <div class="success-mark">✓</div>
-        <h3 id="advisorSuccessTitle" tabindex="-1">Vielen Dank für Ihre Anfrage.</h3>
-        <p>Ihre Projektangaben sind bei uns angekommen. Wir prüfen Ihre Wünsche und melden uns persönlich bei Ihnen, um die nächsten Schritte zu besprechen.</p>
-        <button class="wizard-finish" type="button" data-close-wizard>Schließen</button>
-      </section>
-    </div>
-
-    <div class="wizard-actions">
-      <button class="wizard-back" type="button" data-wizard-back hidden>Zurück</button>
-      <span class="wizard-error" id="wizardError" role="alert"></span>
-      <button class="wizard-next" type="button" data-wizard-next>Weiter</button>
-    </div>
-  </form>
-</dialog>
 
 <section class="section" id="faq">
   <div class="wrap">
