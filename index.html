@@ -2847,9 +2847,9 @@ dialog:focus{outline:none}
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/website-advisor-inline-v2.css">
+<link rel="stylesheet" href="/assets/website-advisor-llm-v3.css">
 <script src="/assets/advisor-engine-inline-v2.js" defer></script>
-<script src="/assets/website-advisor-inline-v2.js" defer></script>
+<script src="/assets/website-advisor-llm-v3.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
@@ -2892,7 +2892,19 @@ dialog:focus{outline:none}
               <span class="advisor-small-label">Oder mit einem Beispiel starten</span>
               <div><button type="button" class="advisor-example" data-example="craft">Handwerksbetrieb</button><button type="button" class="advisor-example" data-example="property">Immobilienmakler</button><button type="button" class="advisor-example" data-example="service">Dienstleister</button></div>
             </div>
-            <p class="advisor-footnote">Die regelbasierte Auswertung findet im Browser statt. Ihre Angaben werden erst beim Absenden der Anfrage übermittelt.</p>
+            <div class="advisor-ai-panel" id="advisorAiPanel" hidden>
+              <div class="advisor-ai-heading"><span class="advisor-ai-spark" aria-hidden="true">✦</span><strong>Unsere Einschätzung</strong></div>
+              <p id="advisorAiSummary" aria-live="polite"></p>
+              <div id="advisorAiQuestionPanel" hidden>
+                <label for="advisorAiAnswer" id="advisorAiQuestion"></label>
+                <div class="advisor-ai-options" id="advisorAiOptions"></div>
+                <div class="advisor-field"><textarea rows="2" maxlength="600" id="advisorAiAnswer" placeholder="Ihre Antwort in eigenen Worten …"></textarea></div>
+                <button class="advisor-ai-link" type="button" id="advisorAiSkip">Ohne weitere Rückfrage fortfahren</button>
+              </div>
+            </div>
+            <p class="advisor-ai-status" role="status" id="advisorAiStatus" hidden></p>
+            <p class="advisor-footnote" id="advisorAiPrivacy">Bei der KI-Beratung wird Ihre Projektbeschreibung einschließlich Ihrer Antworten zur Auswertung an einen externen KI-Dienst (OpenAI über Supabase) übermittelt. Bitte keine persönlichen oder vertraulichen Angaben eingeben. Die Kosten werden nach festen Regeln berechnet.</p>
+            <button type="button" class="advisor-ai-link" id="advisorManual">Ohne KI fortfahren</button>
           </section>
 
           <section class="advisor-step" data-advisor-step="2" aria-labelledby="advisorStep2" hidden>
@@ -2958,7 +2970,7 @@ dialog:focus{outline:none}
         <div class="advisor-actions" id="advisorActions">
           <p class="advisor-error" id="advisorError" role="alert" hidden></p>
           <button type="button" class="advisor-secondary" id="advisorBack" hidden>← Zurück</button>
-          <button type="button" class="advisor-primary" id="advisorNext">Projekt auswerten <span aria-hidden="true">→</span></button>
+          <button type="button" class="advisor-primary" id="advisorNext">KI-Beratung starten <span aria-hidden="true">→</span></button>
         </div>
       </form>
     </div>
