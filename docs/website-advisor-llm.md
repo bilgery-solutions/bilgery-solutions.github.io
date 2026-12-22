@@ -1,8 +1,8 @@
-# Website-Berater mit LLM: Vorbereitung
+# Website-Berater mit LLM: Live-Beta
 
 ## Komponenten
 - GitHub Pages: eingebetteter Berater; keine Anmeldung, keine neuen Kundendatentabellen.
-- Supabase Edge Function `website-advisor`: Projekt `bilgery-platform` (Frankfurt). JWT-geschützt, öffentliche Website-Funktion zusätzlich standardmäßig deaktiviert. Das Frontend im Entwurfs-PR ist noch nicht live. Für die JWT-Gateway-Prüfung nutzt der Browser bewusst den öffentlichen Legacy-Anon-JWT, mit dem modernen Publishable Key als API-Key. Niemals einen Service-Role-Key im Browser verwenden.
+- Supabase Edge Function `website-advisor`: Projekt `bilgery-platform` (Frankfurt). JWT-geschützt, öffentliche Live-Beta mit verpflichtender serverseitiger Quotenreservierung. Die öffentliche Aktivierung wird im Entry Point gesteuert; eine explizite Umgebungsvariable ADVISOR_PUBLIC_ENABLED=false deaktiviert den Modellzugriff, und der interne Test-Bypass ist im Live-Entry-Point abgeschaltet. Für die JWT-Gateway-Prüfung nutzt der Browser bewusst den öffentlichen Legacy-Anon-JWT, mit dem modernen Publishable Key als API-Key. Niemals einen Service-Role-Key im Browser verwenden.
 - OpenAI Responses API: `gpt-6.1-terra`, strukturierte Ausgabe, `store:false`, max. 2 Rückfragen, keine Modell-Tools.
 - Bestehende Kalkulation im Browser bleibt maßgeblich; zusätzliche Leistungen sind Richtpreise, nicht-kalkulierbare Anforderungen werden individuell geprüft. Keine automatische Auftragsannahme oder automatischer Versand eines verbindlichen Angebots.
 - Keine Kontaktfelder an den KI-Dienst. Anfragen werden nur nach explizitem Absenden über den bestehenden Anfrageversand weitergeleitet.
@@ -17,10 +17,10 @@
 - Temporäre interne Testzugänge wurden wieder entfernt.
 - Neun Node-Tests mit gemocktem Modell bestanden. Keine echte Kontaktanfrage verschickt. Vollständiger Browser-/Mobiltest noch ausstehend.
 
-## Vor Veröffentlichung
+## Live-Beta und Maßnahmen vor regulärem Kundenbetrieb
 1. Die Datenschutzerklärung (Modal und eigene Seite) enthält im PR einen Entwurf für freiwillige KI-Beratung mit ausdrücklicher Einwilligung und einer Alternative ohne KI. Datenschutzrechtliche Prüfung der tatsächlichen Auftragsverarbeitung, der eingesetzten Anbieter und Transfers, der Einwilligung und ihrer Nachweisbarkeit bleibt vor Live-Freigabe erforderlich. Vertragsunterlagen von OpenAI und Supabase prüfen und gegebenenfalls abschließen. Sicherstellen, dass Projektinhalte nicht zur Trainingsdatennutzung freigegeben sind. `store:false` bedeutet nicht Zero Data Retention; Frankfurt allein garantiert nicht Verarbeitung des KI-Providers im EWR.
-2. Öffentliche Aktivierung nach Freigabe: `ADVISOR_PUBLIC_ENABLED=true` (serverseitig). JWT-Prüfung und Quotenreservierung bleiben aktiv. Kein direkter Abschlusspreis durch das Modell. Bot-Schutz bei Bedarf ergänzen. Schlüssel und Budgetgrenzen des API-Projekts separat verwalten.
-3. Live-Browser-Test und Freigabe der Entwurfs-PR; im aktuellen Stand kein Merge.
+2. Öffentliche Live-Beta nach Zustimmung zum Live-Test: standardmäßig aktiv im Entry Point, mit `ADVISOR_PUBLIC_ENABLED=false` als Kill-Switch. JWT-Prüfung und Quotenreservierung bleiben aktiv. Die private Test-Token-Umgehung ist deaktiviert. Kein direkter Abschlusspreis durch das Modell. Bot-Schutz bei Bedarf ergänzen. Schlüssel und Budgetgrenzen des API-Projekts separat verwalten.
+3. Live-Browser-Test nach Veröffentlichung, ausschließlich synthetische Projekte und ohne Versand einer Kontaktanfrage. Bei einem Fehler kann die regelbasierte Alternative weiterhin verwendet werden.
 4. Später: Bildverarbeitung, branchenspezifische Konfiguration und weitere Prozesse nach Bedarf separat umsetzen.
 
 ## Automatisierte Tests
@@ -33,4 +33,4 @@
 - Kontakt mit nur Name und E-Mail verpflichtend, weitere Angaben optional. Keine Kontaktfelder an das Modell.
 - Sieben Controller-Integrationstests gegen die tatsächlichen HTML-IDs mittels DOM-Adapter (kein echter Browser) und neun bestehende Backend-Tests bestanden. Kein Kontaktversand und keine zusätzlichen Modellaufrufe für die UX-Iteration.
 - Eine separate lokale HTML-Vorschau verwendet ausschließlich simulierte Modellantworten und unterbindet jeden externen API- sowie Anfrageversand. Sie ist nicht Teil der öffentlich indexierbaren Website.
-- Unverändert: öffentliche KI-Aktivierung und Merge erst nach Datenschutzprüfung und abschließendem echten Browser-/Mobiltest.
+- Die separate Vertrags- und Datenschutzprüfung ist vor regulärem Kundenbetrieb weiterhin erforderlich; diese Live-Beta ist keine Zusicherung der DSGVO-Konformität.
