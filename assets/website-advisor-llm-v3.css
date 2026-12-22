@@ -120,3 +120,5 @@
 .advisor-ai-status{font-size:.8rem;line-height:1.45;color:#526477;margin:.85rem 0}
 .advisor-ai-panel[hidden],.advisor-ai-status[hidden],#advisorAiQuestionPanel[hidden]{display:none!important}
 .advisor-quote-row small.advisor-quote-specific{color:#344e62;border-left:2px solid #b9c9d4;padding-left:.5rem;margin-top:.25rem}
+.advisor-ai-consent{display:flex;align-items:flex-start;gap:.55rem;font-size:.78rem;color:#364858;line-height:1.45;margin:.8rem 0 .25rem;cursor:pointer}
+.advisor-ai-consent input{width:16px;height:16px;flex:none;margin:.1rem 0 0;accent-color:var(--ink)}

@@ -14,6 +14,7 @@
     service:'Wir bieten Beratungsdienstleistungen an und möchten eine neue Website erstellen. Potenzielle Kunden sollen qualifizierte Anfragen stellen und Terminwünsche übermitteln können. Die Website soll bei Google besser gefunden werden. Wir benötigen einen Onepager.'
   };
   const ENDPOINT='https://eaqotuwihnagwthhnqqq.supabase.co/functions/v1/website-advisor';
+  const GATEWAY_ANON_JWT='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVhcW90dXdpaG5hZ3d0aGhucXFxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NjE3MDcsImV4cCI6MjExMzUzNzcwN30.2IGZLfjCeJH_zx0hcZ-LPMNZNE0jYcKTkVFlPvZkZQE';
   const PUBLISHABLE_KEY='sb_publishable_3I-w6e0CWlacZhzDcjYxwg_z8c77zGr';
   let step=0,analysis=null,analyzedText='',sending=false,completed=false,preferred='';
   let aiAnalysis=null,history=[],aiBusy=false;
@@ -36,24 +37,25 @@
     if(aiBusy)return;
     const raw=description.value.trim();
     if(raw.length<12){showError('Bitte beschreiben Sie Ihr Vorhaben in mindestens einem kurzen Satz.');description.setAttribute('aria-invalid','true');description.focus();return;}
+    if(!$('advisorAiConsent').checked){showError('Bitte bestätigen Sie die Hinweise zur KI-Verarbeitung oder nutzen Sie die Beratung ohne KI.');$('advisorAiConsent').focus();return;}
     if(aiAnalysis&&!aiAnalysis.question){proceed(aiAnalysis);return;}
     if(aiAnalysis&&aiAnalysis.question&&!answer.value.trim()){showError('Bitte beantworten Sie die Rückfrage oder fahren Sie ohne weitere Rückfrage fort.');answer.focus();return;}
     const pending=aiAnalysis?.question?[...history,{question:aiAnalysis.question,answer:answer.value.trim()}]:[];
-    aiBusy=true;next.disabled=true;description.disabled=true;answer.disabled=true;$('advisorAiSkip').disabled=true;$('advisorManual').disabled=true;
+    aiBusy=true;next.disabled=true;description.disabled=true;answer.disabled=true;$('advisorAiConsent').disabled=true;$('advisorAiSkip').disabled=true;$('advisorManual').disabled=true;
     form.querySelectorAll('[data-example], #advisorAiOptions button').forEach(el=>el.disabled=true);
     next.textContent='Wird analysiert …';aiMessage('Wir prüfen, welche Funktionen für Ihr Vorhaben sinnvoll sind.');
     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),30000);
     try{
-      const response=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLISHABLE_KEY,'x-region':'eu-central-1'},body:JSON.stringify({description:raw,history:pending}),signal:controller.signal});
-      if(!response.ok)throw new Error('unavailable');
+      const response=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLISHABLE_KEY,'Authorization':'Bearer '+GATEWAY_ANON_JWT,'x-region':'eu-central-1'},body:JSON.stringify({description:raw,history:pending}),signal:controller.signal});
+      if(!response.ok)throw new Error(response.status===429?'limit':'unavailable');
       const data=(await response.json()).analysis;
       if(!data||typeof data.summary!=='string'||!Array.isArray(data.features)||!Array.isArray(data.goals)||!Array.isArray(data.custom)||!Array.isArray(data.options)||!Array.isArray(data.feature_notes)||!engine.industries[data.industry]||!engine.projects[data.project])throw new Error('invalid');
       history=pending;aiMessage('');renderAI(data);
-    }catch{
-      aiMessage('Die KI-Beratung ist momentan nicht verfügbar. Sie können ohne KI fortfahren und Ihre Anforderungen selbst ergänzen.');
+    }catch(err){
+      aiMessage(err.message==='limit'?'Die KI-Beratung hat ihr aktuelles Nutzungslimit erreicht. Sie können ohne KI fortfahren und Ihre Anforderungen selbst ergänzen.':'Die KI-Beratung ist momentan nicht verfügbar. Sie können ohne KI fortfahren und Ihre Anforderungen selbst ergänzen.');
       setNextText(aiAnalysis?.question?'Antwort erneut auswerten':'KI-Beratung erneut starten');
     }finally{
-      clearTimeout(timeout);aiBusy=false;next.disabled=false;description.disabled=false;answer.disabled=false;$('advisorAiSkip').disabled=false;$('advisorManual').disabled=false;
+      clearTimeout(timeout);aiBusy=false;next.disabled=false;description.disabled=false;answer.disabled=false;$('advisorAiConsent').disabled=false;$('advisorAiSkip').disabled=false;$('advisorManual').disabled=false;
       form.querySelectorAll('[data-example], #advisorAiOptions button').forEach(el=>el.disabled=false);
     }
   }
@@ -200,6 +202,7 @@
     }finally{clearTimeout(timeout);sending=false;next.disabled=false;back.disabled=false;}
   }
   next.addEventListener('click',advance);
+  $('advisorAiConsent').addEventListener('change',()=>{if(!$('advisorAiConsent').checked){resetAI();analysis=null;analyzedText='';setNextText(actionNames[0]);}clearErrors();});
   $('advisorAiSkip').addEventListener('click',()=>{if(!aiBusy&&aiAnalysis)proceed(aiAnalysis);});
   $('advisorManual').addEventListener('click',()=>{if(aiBusy)return;if(description.value.trim().length<12){showError('Bitte beschreiben Sie Ihr Vorhaben in mindestens einem kurzen Satz.');description.focus();return;}resetAI();analysis=null;proceed(null);});
   back.addEventListener('click',()=>{if(step>0&&!sending){step--;render();}});

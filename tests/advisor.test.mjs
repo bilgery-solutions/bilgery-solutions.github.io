@@ -5,7 +5,7 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url),engine=require('../assets/advisor-engine-inline-v2.js');
 const input={description:"Wir sind ein Malerbetrieb in Stuttgart. Kunden sollen ihre Aufträge online beschreiben.",history:[]};
 const model={industry:"craft",project:"relaunch",pages:"3",features:["qualify","quote"],goals:["Vorqualifizierte Anfragen"],custom:[],summary:"Ihre Kunden können die Fläche und den gewünschten Anstrich beschreiben.",question:"Möchten Sie auch eine erste Kostenschätzung anbieten?",options:["Ja","Nein"],feature_notes:[{feature:"qualify",detail:"Fläche und gewünschte Arbeiten erfassen."}]};
-const envBase={OPENAI_API_KEY:"fake-key-for-test",SUPABASE_SERVICE_ROLE_KEY:"fake-role",SUPABASE_URL:"https://example.test"};
+const envBase={ADVISOR_PUBLIC_ENABLED:"true",OPENAI_API_KEY:"fake-key-for-test",SUPABASE_SERVICE_ROLE_KEY:"fake-role",SUPABASE_URL:"https://example.test"};
 const req=(body=input,origin="https://bilgery-solutions.de",headers={})=>new Request("https://example.test/functions/v1/website-advisor",{method:"POST",headers:{origin,"Content-Type":"application/json",...headers},body:JSON.stringify(body)});
 function setup({env={},quota=true,upstream=200,raw=model}={}){
   const calls=[];
@@ -34,3 +34,5 @@ test("model cannot add prices or extra categories to canonical output",()=>{cons
 test("internal test token bypasses quota only when configured correctly",async()=>{const {handler,calls}=setup({env:{ADVISOR_TEST_TOKEN:"test-only"}});assert.equal((await handler(req(input,"https://other.example",{"x-advisor-test-token":"bad"}))).status,403);assert.equal((await handler(req(input,"https://other.example",{"x-advisor-test-token":"test-only"}))).status,200);assert.equal(calls.length,1);});
 test("upstream errors use customer-safe response",async()=>{const {handler}=setup({upstream:401});const response=await handler(req());assert.equal(response.status,502);assert.deepEqual(await response.json(),{error:"model_unavailable"});});
 test("basic offering, additional independent processes and custom review still use fixed tariff",()=>{const basic=engine.evaluate({pages:"1",features:[]});assert.equal(basic.total.setup,1290);assert.equal(basic.total.monthly,19);const expanded=engine.evaluate({pages:"2",features:["qualify","quote","appointment"],custom:true});assert.equal(expanded.total.setup,3370);assert.equal(expanded.total.monthly,44);assert.equal(expanded.pending,true);});
+
+test("public activation switch fails closed before any external request",async()=>{const {handler,calls}=setup({env:{ADVISOR_PUBLIC_ENABLED:undefined}});assert.equal((await handler(req())).status,503);assert.equal(calls.length,0);});

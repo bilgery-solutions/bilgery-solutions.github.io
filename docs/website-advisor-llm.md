@@ -2,18 +2,26 @@
 
 ## Komponenten
 - GitHub Pages: eingebetteter Berater; keine Anmeldung, keine neuen Kundendatentabellen.
-- Supabase Edge Function `website-advisor`: Projekt `bilgery-platform` (Frankfurt). Aktuell JWT-geschützt, nicht öffentlich aufrufbar. Das Frontend im Entwurfs-PR ist noch nicht live.
+- Supabase Edge Function `website-advisor`: Projekt `bilgery-platform` (Frankfurt). JWT-geschützt, öffentliche Website-Funktion zusätzlich standardmäßig deaktiviert. Das Frontend im Entwurfs-PR ist noch nicht live. Für die JWT-Gateway-Prüfung nutzt der Browser bewusst den öffentlichen Legacy-Anon-JWT, mit dem modernen Publishable Key als API-Key. Niemals einen Service-Role-Key im Browser verwenden.
 - OpenAI Responses API: `gpt-6.1-terra`, strukturierte Ausgabe, `store:false`, max. 2 Rückfragen, keine Modell-Tools.
 - Bestehende Kalkulation im Browser bleibt maßgeblich; zusätzliche Leistungen sind Richtpreise, nicht-kalkulierbare Anforderungen werden individuell geprüft. Keine automatische Auftragsannahme oder automatischer Versand eines verbindlichen Angebots.
 - Keine Kontaktfelder an den KI-Dienst. Anfragen werden nur nach explizitem Absenden über den bestehenden Anfrageversand weitergeleitet.
+- Globaler Aufrufzähler: 4/Minute, 30/Tag, 150/Monat, UTC-Fenster, atomare Reservierung vor dem Modellaufruf. Ausschließlich ein technischer Datensatz im privaten Schema, keine Daten zum Nutzer oder Anfrageinhalt. RLS ohne Client-Policies ist beabsichtigt; lediglich service_role hat die erforderlichen Rechte, der öffentliche RPC ist für anon/authenticated nicht ausführbar. Fehlende Quotenfunktion oder Fehler blockieren Modellaufrufe. Das Verfahren schützt vor erhöhten Kosten, aber nicht vor absichtlicher Ausschöpfung der verfügbaren Aufrufe.
+
+## Verifiziert am 22.12.2026
+- OpenAI Secret und echte Modellanbindung erfolgreich getestet. Vier Antworten (Handwerksanfrage, Rückfrage des Handwerkers, Makler, einfache Website) mit HTTP 200. Die folgenden Einzelkalkulationen stammen aus dem bestehenden deterministischen Preisrechner:
+  - Handwerksbetrieb mit drei Seiten und geführter Anfrage/Kostenschätzung: 2.870 € einmalig, 34 €/Monat netto.
+  - Makler mit drei Seiten, Eigentümeranfrage und Besichtigungswünschen: 3.560 € einmalig, 44 €/Monat netto.
+  - Einfacher Onepager ohne Automatisierung: 1.290 € einmalig, 19 €/Monat netto.
+- Technische Quotenmigration nach Zustimmung eingespielt; Rechte, Minute/Tag/Monat und Zeitfensterwechsel verifiziert, Transaktion anschließend zurückgerollt. Ein End-to-End-Test reservierte vor einer echten erfolgreichen Modellantwort genau einen Aufruf.
+- Temporäre interne Testzugänge wurden wieder entfernt.
+- Neun Node-Tests mit gemocktem Modell bestanden. Keine echte Kontaktanfrage verschickt. Vollständiger Browser-/Mobiltest noch ausstehend.
 
 ## Vor Veröffentlichung
-1. OpenAI API-Key privat als Edge Function Secret `OPENAI_API_KEY` hinterlegen. Niemals ins Repository oder Frontend.
-2. Echter Test unter geschütztem Zugang (optional starkes, nur serverseitig konfiguriertes `ADVISOR_TEST_TOKEN`). Tests mit Handwerk, Immobilienmaklern, gewöhnlichen Websites, widersprüchlichen Angaben und Manipulationsversuchen.
-3. Eine harte globale technische Aufrufquote muss vor dem öffentlichen Betrieb existieren. Der Handler ruft die serverseitige Funktion `advisor_reserve_call()` auf und verweigert öffentlichen Modellzugriff, wenn die Reservierung fehlschlägt. Keine Texte oder Kundendaten in dieser Quote. Einrichtung erst nach Freigabe.
-4. Öffentlichen Aufruf ohne Nutzerlogin erst danach ermöglichen. CORS ist keine Authentifizierung; die globale Quote ist die wesentliche Kostenbremse. Bot-Schutz bei Bedarf ergänzen. Schlüssel und Budgetgrenzen des API-Projekts separat verwalten.
-5. Datenschutzhinweise, Auftragsverarbeitung, mögliche Datentransfers und Verarbeitung durch die Dienstleister prüfen und tatsächlich umsetzen. `store:false` bedeutet nicht automatisch Zero Data Retention. Frankfurt als Supabase-Region allein garantiert nicht Verarbeitung des KI-Providers im EWR. Website-Änderung erst nach Prüfung freigeben. 
-6. Live-Browser-Test und Freigabe der Entwurfs-PR (kein Merge im aktuellen Stand).
+1. Die Datenschutzerklärung (Modal und eigene Seite) enthält im PR einen Entwurf für freiwillige KI-Beratung mit ausdrücklicher Einwilligung und einer Alternative ohne KI. Datenschutzrechtliche Prüfung der tatsächlichen Auftragsverarbeitung, der eingesetzten Anbieter und Transfers, der Einwilligung und ihrer Nachweisbarkeit bleibt vor Live-Freigabe erforderlich. Vertragsunterlagen von OpenAI und Supabase prüfen und gegebenenfalls abschließen. Sicherstellen, dass Projektinhalte nicht zur Trainingsdatennutzung freigegeben sind. `store:false` bedeutet nicht Zero Data Retention; Frankfurt allein garantiert nicht Verarbeitung des KI-Providers im EWR.
+2. Öffentliche Aktivierung nach Freigabe: `ADVISOR_PUBLIC_ENABLED=true` (serverseitig). JWT-Prüfung und Quotenreservierung bleiben aktiv. Kein direkter Abschlusspreis durch das Modell. Bot-Schutz bei Bedarf ergänzen. Schlüssel und Budgetgrenzen des API-Projekts separat verwalten.
+3. Live-Browser-Test und Freigabe der Entwurfs-PR; im aktuellen Stand kein Merge.
+4. Später: Bildverarbeitung, branchenspezifische Konfiguration und weitere Prozesse nach Bedarf separat umsetzen.
 
-## Tests
-`node --test tests/advisor.test.mjs`: automatisierte Tests mit gemocktem Modell und Quoten-Endpoint. Kein echter LLM-Aufruf, kein echter Anfrageversand. Bildverarbeitung ist später separat zu ergänzen.
+## Automatisierte Tests
+`node --test tests/advisor.test.mjs`: Tests mit gemocktem Modell und Quoten-Endpoint; nicht als echter LLM-Test interpretieren.

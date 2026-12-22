@@ -49,7 +49,7 @@ async function boundedJSON(request){
 export function createHandler({env,fetcher=fetch}) {
   return async request=>{
     const origin=request.headers.get("origin")||"";
-    const cors=origins.has(origin)?{"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"content-type, apikey, x-region, x-advisor-test-token","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"}:{};
+    const cors=origins.has(origin)?{"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"content-type, authorization, apikey, x-region, x-advisor-test-token","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"}:{};
     const reply=(status,data)=>new Response(JSON.stringify(data),{status,headers:{...cors,"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
     if(request.method==="OPTIONS")return origins.has(origin)?new Response(null,{status:204,headers:cors}):reply(403,{error:"not_allowed"});
     if(request.method!=="POST")return reply(405,{error:"method_not_allowed"});
@@ -62,6 +62,7 @@ export function createHandler({env,fetcher=fetch}) {
     const apiKey=env("OPENAI_API_KEY");
     if(!apiKey)return reply(503,{error:"not_configured"});
     if(!privateTest){
+      if(env("ADVISOR_PUBLIC_ENABLED")!=="true")return reply(503,{error:"not_enabled"});
       // No public model request without an atomic, fail-closed quota reservation.
       const serverKey=env("SUPABASE_SERVICE_ROLE_KEY"),base=env("SUPABASE_URL");
       if(!serverKey||!base)return reply(503,{error:"unavailable"});

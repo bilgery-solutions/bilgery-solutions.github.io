@@ -2903,7 +2903,8 @@ dialog:focus{outline:none}
               </div>
             </div>
             <p class="advisor-ai-status" role="status" id="advisorAiStatus" hidden></p>
-            <p class="advisor-footnote" id="advisorAiPrivacy">Bei der KI-Beratung wird Ihre Projektbeschreibung einschließlich Ihrer Antworten zur Auswertung an einen externen KI-Dienst (OpenAI über Supabase) übermittelt. Bitte keine persönlichen oder vertraulichen Angaben eingeben. Die Kosten werden nach festen Regeln berechnet.</p>
+            <p class="advisor-footnote" id="advisorAiPrivacy">Ihre Angaben werden für die KI-Beratung über Supabase an OpenAI übermittelt. Bitte geben Sie keine personenbezogenen oder vertraulichen Daten ein. Mehr dazu in der <a href="/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+            <label class="advisor-ai-consent"><input type="checkbox" id="advisorAiConsent"><span>Ich willige ein, dass meine Projektbeschreibung und Antworten für die KI-Beratung verarbeitet werden.</span></label>
             <button type="button" class="advisor-ai-link" id="advisorManual">Ohne KI fortfahren</button>
           </section>
 
@@ -3443,7 +3444,7 @@ Handelsregister: HRB 800439</p>
     <div class="legal-dialog-head"><strong id="legalDatenschutzTitle">Datenschutz</strong><button class="legal-dialog-close" type="button" data-legal-close aria-label="Datenschutz schließen">×</button></div>
     <div class="legal-dialog-body">
 <h2>Datenschutzerklärung</h2>
-<p><strong>Stand: August 2026</strong></p>
+<p><strong>Stand: Dezember 2026</strong></p>
 
 <h3>1. Verantwortlicher</h3>
 <p>Bilgery Solutions GmbH<br>
@@ -3477,6 +3478,11 @@ E-Mail: <a href="mailto:info@bilgery-solutions.de">info@bilgery-solutions.de</a>
 
 <h3>9. Sicherheit</h3>
 <p>Die Website wird verschlüsselt über HTTPS übertragen. Wir treffen angemessene technische und organisatorische Maßnahmen, um personenbezogene Daten vor Verlust, Missbrauch und unbefugtem Zugriff zu schützen.</p>
+<h3>10. Freiwillige KI-gestützte Website-Beratung</h3>
+<p>Wenn Sie die KI-Beratung ausdrücklich aktivieren, verarbeiten wir Ihre Projektbeschreibung und Antworten zur Ermittlung geeigneter Website-Funktionen und zur Vorbereitung einer unverbindlichen Kostenschätzung. Rechtsgrundlage der optionalen KI-Verarbeitung ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Eine Beratung ohne KI steht alternativ zur Verfügung. Sie können die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie keine weiteren KI-Abfragen auslösen oder das Einwilligungsfeld abwählen. Die Rechtmäßigkeit bereits erfolgter Verarbeitung bleibt unberührt.</p>
+<p>Die Eingaben werden über eine serverseitige Funktion unseres Dienstleisters Supabase (Projektregion Frankfurt am Main) an die OpenAI-API (bei EWR-Kunden OpenAI Ireland Ltd.) zur Textauswertung übermittelt. Wir speichern die Beratungstexte nicht in unserer Supabase-Datenbank. Kontaktangaben aus dem anschließenden Anfrageformular werden nicht an das KI-Modell gesendet. Bitte geben Sie keine Namen, Adressen, Kontaktdaten, besonderen Kategorien personenbezogener Daten oder vertraulichen Informationen in die KI-Beratung ein.</p>
+<p>OpenAI erhält die Texte zur Verarbeitung. Die Speicherung von API-Antwortobjekten ist technisch deaktiviert (store: false). Unabhängig davon können nach den Angaben des Anbieters Sicherheits- und Missbrauchsprotokolle auch Eingaben und Ausgaben enthalten und grundsätzlich bis zu 30 Tage aufbewahrt werden, bei rechtlichen oder sicherheitsbezogenen Erfordernissen länger. API-Eingaben werden standardmäßig nicht zum Modelltraining verwendet, sofern keine gesonderte Freigabe zur Datennutzung erteilt wurde. Technische Verbindungsdaten können beim Betrieb von Supabase verarbeitet werden. Auch eine Verarbeitung außerhalb des EWR ist möglich. Weitere Informationen: <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI – Datenverarbeitung und Aufbewahrung</a>, <a href="https://openai.com/policies/data-processing-addendum/">OpenAI – Auftragsverarbeitung und Übermittlungsgrundlagen</a> und <a href="https://supabase.com/privacy">Supabase – Datenschutz</a>.</p>
+<p>Zur Kosten- und Missbrauchsbegrenzung speichern wir ausschließlich technische Zähler für Modellaufrufe je Minute, Tag und Monat, ohne Zuordnung zu Personen, IP-Adressen oder Projekten. Die KI gibt unverbindliche Funktionsvorschläge; die Kostenschätzung erfolgt nach festen Preisregeln. Eine verbindliche Angebotserstellung oder Auftragsannahme erfolgt nicht automatisiert. Bei einer anschließenden, von Ihnen aktiv versendeten Anfrage gelten die Hinweise zu Kontakt- und Angebotsformularen in Abschnitt 3.</p>
 </div>
     <div class="legal-dialog-foot"><a href="/datenschutz/">Datenschutzerklärung als eigene Seite öffnen ↗</a></div>
   </div>
