@@ -2778,6 +2778,12 @@ dialog:focus{outline:none}
 }
 @media(prefers-reduced-motion:reduce){.offer-plan .offer-plan-cta{transition:none}}
 
+
+/* Vertiefende Branchenangebote, passend zur bestehenden Demo-Sektion */
+.demo-branch-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2.4rem);margin-top:1.55rem}
+.demo-branch-links a{display:flex;align-items:center;justify-content:space-between;gap:.75rem;border-top:1px solid var(--line);padding:.95rem 0;color:var(--ink);font-weight:620;font-size:.95rem;line-height:1.45}
+.demo-branch-links a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:780px){.demo-branch-links{grid-template-columns:1fr;gap:0;margin-top:1.25rem}.demo-branch-links a{font-size:.92rem}}
 </style>
 <script type="application/ld+json">
 {
@@ -2896,6 +2902,10 @@ dialog:focus{outline:none}
       </a>
     </div>
     <p class="demo-disclosure">Fiktive Unternehmen und Beispieldaten. Die Demos senden keine echten Anfragen.</p>
+    <div class="demo-branch-links" aria-label="Angebote für Ihre Branche">
+      <a href="/websites-fuer-handwerker/">Websites für Handwerker <span aria-hidden="true">→</span></a>
+      <a href="/websites-fuer-hausverwaltungen/">Websites für Hausverwaltungen <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>
 
@@ -3277,6 +3287,8 @@ dialog:focus{outline:none}
       <div class="footer-column">
         <span class="footer-title">Navigation</span>
         <a href="#demos">Interaktive Demos</a>
+        <a href="/websites-fuer-handwerker/">Websites für Handwerker</a>
+        <a href="/websites-fuer-hausverwaltungen/">Websites für Hausverwaltungen</a>
         <a href="#ablauf">Ablauf & Leistungen</a>
         <a href="#angebot">Angebot</a>
         <a href="#kontakt">Kontakt</a>
@@ -3573,8 +3585,8 @@ async function submitWeb3Forms(form){
   });
 })();
 
-/* Legal dialogs: footer links work as real links without JS, modal with JS */
-(() => {
+/* Legal dialogs: standalone links work without JS, modal opens after markup is available */
+document.addEventListener("DOMContentLoaded", () => {
   const map = {
     impressum: document.getElementById("legalImpressum"),
     datenschutz: document.getElementById("legalDatenschutz")
@@ -3598,7 +3610,7 @@ async function submitWeb3Forms(form){
       if(e.target === dialog) dialog.close();
     });
   });
-})();
+});
 
 </script>
 
