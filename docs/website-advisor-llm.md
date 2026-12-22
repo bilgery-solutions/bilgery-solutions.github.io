@@ -34,3 +34,9 @@
 - Sieben Controller-Integrationstests gegen die tatsächlichen HTML-IDs mittels DOM-Adapter (kein echter Browser) und neun bestehende Backend-Tests bestanden. Kein Kontaktversand und keine zusätzlichen Modellaufrufe für die UX-Iteration.
 - Eine separate lokale HTML-Vorschau verwendet ausschließlich simulierte Modellantworten und unterbindet jeden externen API- sowie Anfrageversand. Sie ist nicht Teil der öffentlich indexierbaren Website.
 - Die separate Vertrags- und Datenschutzprüfung ist vor regulärem Kundenbetrieb weiterhin erforderlich; diese Live-Beta ist keine Zusicherung der DSGVO-Konformität.
+
+## UX-Iteration V5 – eingebettetes Projektgespräch
+- Ein einzelner, eigenständiger Bilgery-Chat mit durchgehend sichtbaren Nachrichten, Antwortvorschlägen, Nachrichtenfeld, Angebotskarte und persönlicher Anfrage. Kein Popup und keine Nachbildung einer fremden Markenoberfläche.
+- Nutzer können den Vorschlag mit einer weiteren freien Nachricht verfeinern. Nur Projektbeschreibung, bisherige relevante Antworten und Umfang gelangen in die erneute KI-Anfrage; Kontaktfelder nie. Der Text bleibt in der laufenden Seite und ist auf die serverseitige Grenze von 1.500 Zeichen begrenzt. Keine dauerhafte Gesprächsspeicherung.
+- Neue Bewertung bleibt unter derselben globalen Quotenreservierung. Bei Limit/Fehler bleibt die manuelle Planung verfügbar. Kalkulation und expliziter Kontaktversand bleiben unverändert.
+- 18 automatisierte Controller-/Backend-Tests (gemocktes Modell; keine Kontaktübermittlung).

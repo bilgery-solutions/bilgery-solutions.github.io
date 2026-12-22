@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const engine=require('../assets/advisor-engine-inline-v2.js');
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const script=fs.readFileSync(new URL('../assets/website-advisor-llm-v4.js',import.meta.url),'utf8');
+const script=fs.readFileSync(new URL('../assets/website-advisor-chat-v5.js',import.meta.url),'utf8');
 
 // Deliberately small DOM adapter for controller integration. It exercises logic against
 // actual HTML identifiers, but does not claim to test browser rendering or CSS.
@@ -143,4 +143,33 @@ test('AI-generated monetary claims do not replace the deterministic price',async
   await a.start();actualStage(a,2);assert.match(a.$('advisorTotalSetup').textContent,/2\.870/);
   assert.doesNotMatch(a.$('advisorResultIntro').textContent,/Sonderpreis/);
   assert.doesNotMatch(a.$('advisorDeliverables').textContent,/2 Euro/);
+});
+
+test('chat keeps messages visible through questions and proposal; revision recalculates without sending contact details',async()=>{
+  const question={...sample,pages:null,question:'Wie viele Seiten benötigen Sie?',options:['Drei Seiten']};
+  const revised={...sample,pages:'4',features:['qualify','quote','appointment'],summary:'Eine Terminwunsch-Funktion ergänzt die Projektanfrage.'};
+  const a=setup([question,sample,revised]);await a.start();actualStage(a,1);
+  assert.match(a.$('advisorThread').textContent,/Malerbetrieb/);
+  await a.$('advisorAiOptions').querySelector('button').fire('click');await settle();actualStage(a,2);
+  assert.match(a.$('advisorThread').textContent,/Wie viele Seiten benötigen Sie/);
+  assert.match(a.$('advisorThread').textContent,/Drei Seiten/);
+  assert.equal(a.$('advisorRevisionPanel').hidden,false);
+  await a.fill('advisorRevision','Bitte vier Seiten und eine Möglichkeit, Terminwünsche zu erfassen.');
+  await a.click('advisorSendRevision');actualStage(a,2);
+  assert.equal(a.calls.length,3);assert.equal(a.calls[2].history.length,0);
+  assert.match(a.calls[2].description,/Drei Seiten/);assert.match(a.calls[2].description,/Neue Anforderung.*vier Seiten/);
+  assert.match(a.$('advisorThread').textContent,/Bitte vier Seiten/);
+  assert.equal(a.$('advisorPages').value,'4');assert.match(a.$('advisorTotalMonthly').textContent,/44/);
+  assert.equal(a.submits.length,0);
+  await a.click('advisorNewChat');actualStage(a,1);
+  assert.equal(a.$('advisorThread').textContent,'');assert.equal(a.$('advisorAiConsent').checked,false);
+});
+
+test('failed revision leaves planning available without repeating the message in the transcript',async()=>{
+  const a=setup([sample,{status:429},sample]);await a.start();await a.fill('advisorRevision','Bitte eine zusätzliche Seite ergänzen.');
+  await a.click('advisorSendRevision');actualStage(a,1);
+  assert.match(a.$('advisorAiStatusText').textContent,/Nutzungslimit/);
+  assert.equal(a.$('advisorInputPane').hidden,false);
+  await a.click('advisorSendDescription');actualStage(a,2);
+  assert.equal((a.$('advisorThread').textContent.match(/Bitte eine zusätzliche Seite ergänzen/g)||[]).length,1);
 });
