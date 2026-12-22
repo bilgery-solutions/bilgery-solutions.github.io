@@ -2847,6 +2847,9 @@ dialog:focus{outline:none}
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/website-advisor.css">
+<script src="/assets/advisor-engine.js" defer></script>
+<script src="/assets/website-advisor.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
@@ -2857,7 +2860,7 @@ dialog:focus{outline:none}
       <a href="#ablauf">Ablauf & Leistungen</a>
       <a href="#angebot">Angebot</a>
       <a class="nav-cta" href="#kontakt">Projekt starten ↗</a>
-    </nav></header><div class="hero-content"><div class="hero-copy"><div class="hero-kicker">Professionelle Websites · Stuttgart</div><h1><span class="hero-line">Websites, die</span><span class="hero-line">neue Kunden</span><span class="hero-line">gewinnen.</span></h1><p>Wir entwickeln hochwertige Unternehmenswebsites, die Ihr Unternehmen überzeugend präsentieren, Ihr Angebot klar vermitteln und Interessenten gezielt zur Kontaktaufnahme führen.</p><div class="hero-actions"><a class="hero-btn" href="#kontakt">Projekt besprechen <span>→</span></a><a class="hero-link" href="#demos">Demos ausprobieren <span>↗</span></a></div></div></div></div></div></section>
+    </nav></header><div class="hero-content"><div class="hero-copy"><div class="hero-kicker">Professionelle Websites · Stuttgart</div><h1><span class="hero-line">Websites, die</span><span class="hero-line">neue Kunden</span><span class="hero-line">gewinnen.</span></h1><p>Wir entwickeln hochwertige Unternehmenswebsites, die Ihr Unternehmen überzeugend präsentieren, Ihr Angebot klar vermitteln und Interessenten gezielt zur Kontaktaufnahme führen.</p><div class="hero-actions"><a class="hero-btn" href="#kontakt" data-open-wizard>Website planen <span aria-hidden="true">→</span></a><a class="hero-link" href="#demos">Demos ausprobieren <span aria-hidden="true">↗</span></a></div><p class="hero-advisor-note">In wenigen Schritten zur persönlichen Empfehlung und zum Preis. Unverbindlich, ohne Kontaktdaten.</p></div></div></div></div></section>
 
 <section class="section section-demos" id="demos" aria-labelledby="demos-title">
   <div class="wrap">
@@ -3052,132 +3055,113 @@ dialog:focus{outline:none}
 
 <dialog class="project-dialog" id="projectWizard" aria-labelledby="wizardTitle">
   <form class="wizard" id="wizardForm" novalidate>
+    <!-- Existing Web3Forms public form identifier; customer data is sent only on submit. -->
     <input type="hidden" name="access_key" value="731b88a9-2d42-4e65-94da-00b0ab3ab10d">
-    <input type="hidden" name="subject" value="Website-Projektbriefing über bilgery-solutions.de">
-    <input type="hidden" name="Gewähltes Angebot" id="wizardPackage" value="">
+    <input type="hidden" name="subject" value="Website-Berater – Projektanfrage">
     <input type="hidden" name="from_name" value="Bilgery Solutions Website">
     <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off">
 
     <div class="wizard-top">
       <div class="wizard-brand-wrap">
-        <span class="wizard-brand">Individuelles Angebot anfragen</span>
+        <span class="wizard-brand" id="wizardTitle">Website-Berater</span>
         <span class="wizard-brand-separator">·</span>
-        <span class="wizard-brand-sub" id="wizardPackageTitle">Für Ihre professionelle Unternehmenswebsite</span>
+        <span class="wizard-brand-sub">BILGERY SOLUTIONS</span>
       </div>
       <button class="wizard-close" type="button" data-close-wizard aria-label="Schließen">×</button>
     </div>
-    <div class="wizard-progress"><div class="wizard-progress-bar" id="wizardProgress"></div></div>
+    <div class="wizard-progress" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" id="advisorProgress"><div class="wizard-progress-bar" id="wizardProgress"></div></div>
 
     <div class="wizard-body">
-      <section class="wizard-step active" data-step="1">
-        <span class="wizard-step-label">Schritt 1 von 4</span>
-        <h3 id="wizardTitle">Was planen Sie?</h3>
-        <p>Eine grobe Einordnung reicht. Details klären wir anschließend gemeinsam.</p>
-        <p id="wizardPackageNote" class="wizard-package-note" hidden></p>
-        <div class="choice-grid">
-          <div class="choice"><input id="type-new" type="radio" name="Projektart" value="Neue Unternehmenswebsite"><label for="type-new">Neue Unternehmenswebsite</label></div>
-          <div class="choice"><input id="type-relaunch" type="radio" name="Projektart" value="Relaunch bestehender Website"><label for="type-relaunch">Relaunch bestehender Website</label></div>
-          <div class="choice"><input id="type-landing" type="radio" name="Projektart" value="Landingpage / Kampagnenseite"><label for="type-landing">Landingpage / Kampagnenseite</label></div>
-          <div class="choice"><input id="type-open" type="radio" name="Projektart" value="Noch offen"><label for="type-open">Noch offen</label></div>
+      <section class="wizard-step active" data-step="1" aria-labelledby="advisorStep1">
+        <span class="wizard-step-label">Schritt 1 von 4 · Ihr Projekt</span>
+        <h3 id="advisorStep1" tabindex="-1">Was haben Sie vor?</h3>
+        <p>Wir finden heraus, welche Website zu Ihrem Unternehmen passt. Die Empfehlung erhalten Sie ohne Kontaktdaten.</p>
+        <div class="advisor-choices" role="group" aria-label="Projektart">
+          <div class="choice"><input id="advisorNew" type="radio" name="advisorProject" value="new"><label for="advisorNew"><span class="advisor-option-copy"><strong>Neue Website erstellen</strong><small>Mein Unternehmen braucht einen Webauftritt.</small></span></label></div>
+          <div class="choice"><input id="advisorRelaunch" type="radio" name="advisorProject" value="relaunch"><label for="advisorRelaunch"><span class="advisor-option-copy"><strong>Bestehende Website verbessern</strong><small>Ich möchte moderner auftreten oder mehr erreichen.</small></span></label></div>
+          <div class="choice"><input id="advisorUndecided" type="radio" name="advisorProject" value="undecided"><label for="advisorUndecided"><span class="advisor-option-copy"><strong>Ich bin noch unentschlossen</strong><small>Ich möchte erst einmal Möglichkeiten kennenlernen.</small></span></label></div>
+        </div>
+        <div class="field advisor-field"><label for="advisorIndustry">In welcher Branche sind Sie tätig? <span>optional</span></label><select id="advisorIndustry" name="advisorIndustry"><option value="undecided">Bitte auswählen / noch offen</option><option value="craft">Handwerk und Bau</option><option value="property">Immobilienvermittlung</option><option value="services">Dienstleistung</option><option value="other">Andere Branche</option></select></div>
+      </section>
+
+      <section class="wizard-step" data-step="2" aria-labelledby="advisorStep2" hidden>
+        <span class="wizard-step-label">Schritt 2 von 4 · Ihr Ziel</span>
+        <h3 id="advisorStep2" tabindex="-1">Was soll Ihre Website für Sie tun?</h3>
+        <p>Wählen Sie, was Ihnen am wichtigsten ist.</p>
+        <div class="advisor-choices" role="group" aria-label="Wichtigstes Ziel">
+          <div class="choice"><input id="advisorPresent" type="radio" name="advisorNeed" value="present"><label for="advisorPresent"><span class="advisor-option-copy"><strong>Überzeugen und neue Kunden gewinnen</strong><small>Leistungen zeigen, bei Google gefunden werden und Kontakt ermöglichen.</small></span></label></div>
+          <div class="choice"><input id="advisorQualify" type="radio" name="advisorNeed" value="qualify"><label for="advisorQualify"><span class="advisor-option-copy"><strong>Anfragen automatisch vorbereiten</strong><small>Wichtige Informationen schon vor dem ersten Gespräch erfassen.</small></span></label></div>
+          <div class="choice"><input id="advisorQuote" type="radio" name="advisorNeed" value="quote"><label for="advisorQuote"><span class="advisor-option-copy"><strong>Kostenschätzungen und Angebote vorbereiten</strong><small>Weniger manuelle Kalkulation und wiederkehrende Rückfragen.</small></span></label></div>
+          <div class="choice"><input id="advisorService" type="radio" name="advisorNeed" value="service"><label for="advisorService"><span class="advisor-option-copy"><strong>Kundenanliegen einfacher bearbeiten</strong><small>Anliegen gezielt erfassen und die Bearbeitung vorbereiten.</small></span></label></div>
+          <div class="choice"><input id="advisorNeedOpen" type="radio" name="advisorNeed" value="undecided"><label for="advisorNeedOpen"><span class="advisor-option-copy"><strong>Ich bin noch unsicher</strong><small>Wir überlegen gemeinsam, was sinnvoll ist.</small></span></label></div>
         </div>
       </section>
 
-      <section class="wizard-step" data-step="2">
-        <span class="wizard-step-label">Schritt 2 von 4</span>
-        <h3>Was soll die neue Website vor allem verbessern?</h3>
-        <p>Sie können mehrere Punkte auswählen.</p>
-        <div class="choice-grid multi-choice">
-          <div class="choice"><input id="goal-image" type="checkbox" name="Ziel" value="Professioneller auftreten"><label for="goal-image">Professioneller auftreten</label></div>
-          <div class="choice"><input id="goal-clarity" type="checkbox" name="Ziel" value="Angebot klarer erklären"><label for="goal-clarity">Angebot klarer erklären</label></div>
-          <div class="choice"><input id="goal-leads" type="checkbox" name="Ziel" value="Mehr qualifizierte Anfragen"><label for="goal-leads">Mehr qualifizierte Anfragen</label></div>
-          <div class="choice"><input id="goal-search" type="checkbox" name="Ziel" value="Besser gefunden werden"><label for="goal-search">Besser gefunden werden</label></div>
-          <div class="choice"><input id="goal-maintain" type="checkbox" name="Ziel" value="Inhalte einfacher pflegen"><label for="goal-maintain">Inhalte einfacher pflegen</label></div>
-          <div class="choice"><input id="goal-open" type="checkbox" name="Ziel" value="Noch offen"><label for="goal-open">Noch offen</label></div>
+      <section class="wizard-step" data-step="3" aria-labelledby="advisorStep3" hidden>
+        <span class="wizard-step-label">Schritt 3 von 4 · Ihre Empfehlung</span>
+        <div class="advisor-kicker">Ihre Angaben ausgewertet</div>
+        <h3 id="advisorStep3" tabindex="-1">Ihre passende Website.</h3>
+        <div class="advisor-summary">
+          <h4 id="advisorRecommendation"></h4>
+          <p id="advisorReason"></p>
+          <div class="advisor-workflow" id="advisorWorkflow" hidden><h4>So könnte Ihre Website mitarbeiten</h4><p id="advisorWorkflowText"></p></div>
         </div>
-        <div class="field wizard-flow-field" id="wizardFlowField" hidden>
-          <label for="wizardFlow">Welchen Ablauf möchten Sie vereinfachen? <span>optional</span></label>
-          <select id="wizardFlow" name="Gewünschter digitaler Prozess" disabled>
-            <option value="">Noch offen – gemeinsam besprechen</option>
-            <option>Geführte Kunden- und Projektanfragen</option>
-            <option>Kostenschätzungen und Angebotsvorbereitung</option>
-            <option>Kundenanliegen und Schadensmeldungen</option>
-            <option>Ein anderer Ablauf</option>
-          </select>
+        <div class="advisor-plan-list" role="group" aria-label="Website-Paket wählen">
+          <div class="advisor-plan">
+            <input id="advisorProfessional" name="advisorPlan" type="radio" value="professional">
+            <label for="advisorProfessional"><span class="advisor-plan-head"><span class="advisor-plan-radio" aria-hidden="true"></span><span class="advisor-plan-badge" id="advisorProfessionalBadge" hidden>Empfohlen</span></span><strong class="advisor-plan-title">Professionelle Website</strong><span class="advisor-price">1.290 €</span><span class="advisor-price-sub">einmalig · + 19 €/Monat</span><span class="advisor-plan-detail">Individuelles Design, Kontakt, Hosting und Wartung</span></label>
+          </div>
+          <div class="advisor-plan">
+            <input id="advisorIntelligent" name="advisorPlan" type="radio" value="intelligent">
+            <label for="advisorIntelligent"><span class="advisor-plan-head"><span class="advisor-plan-radio" aria-hidden="true"></span><span class="advisor-plan-badge" id="advisorIntelligentBadge" hidden>Empfohlen</span></span><strong class="advisor-plan-title">Intelligente Website</strong><span class="advisor-price">2.490 €</span><span class="advisor-price-sub">einmalig · + 34 €/Monat</span><span class="advisor-plan-detail">Zusätzlich ein vereinbarter digitaler Prozess</span></label>
+          </div>
         </div>
+        <div id="advisorSelectedScope" class="advisor-plan-scope" aria-live="polite"></div>
+        <div id="advisorMismatch" class="advisor-warning" hidden>Der von Ihnen gewünschte digitale Prozess ist in der professionellen Website nicht enthalten. Wir klären das gerne im Erstgespräch.</div>
+        <p class="advisor-price-disclaimer">Preise für Unternehmen, netto zzgl. gesetzlicher Umsatzsteuer. Für den beschriebenen Standardumfang; zusätzliche Seiten, Funktionen und externe Dienste werden separat vereinbart. Kein verbindliches Angebot.</p>
       </section>
 
-      <section class="wizard-step" data-step="3">
-        <span class="wizard-step-label">Schritt 3 von 4</span>
-        <h3>Wo stehen Sie aktuell?</h3>
-        <p>Sie müssen nichts fertig vorbereitet haben.</p>
-
-        <div class="wizard-subblock">
-          <span class="wizard-subtitle">Inhalte</span>
-          <div class="choice-grid compact-choices">
-            <div class="choice"><input id="content-ready" type="radio" name="Inhalte" value="Texte und Bilder weitgehend vorhanden"><label for="content-ready">Weitgehend vorhanden</label></div>
-            <div class="choice"><input id="content-part" type="radio" name="Inhalte" value="Teilweise vorhanden"><label for="content-part">Teilweise vorhanden</label></div>
-            <div class="choice"><input id="content-help" type="radio" name="Inhalte" value="Unterstützung bei Inhalten gewünscht"><label for="content-help">Unterstützung gewünscht</label></div>
-            <div class="choice"><input id="content-open" type="radio" name="Inhalte" value="Noch offen"><label for="content-open">Noch offen</label></div>
-          </div>
-        </div>
-
-        <div class="wizard-inline-fields">
-          <div class="field">
-            <label for="briefWebsite">Bestehende Website <span>optional</span></label>
-            <input id="briefWebsite" name="Bestehende Website" type="url" placeholder="https://">
-          </div>
-          <div class="field">
-            <label for="briefTiming">Gewünschter Start <span>optional</span></label>
-            <select id="briefTiming" name="Gewünschter Start">
-              <option value="">Noch offen</option>
-              <option>Möglichst bald</option>
-              <option>In den nächsten 1–3 Monaten</option>
-              <option>Später</option>
-            </select>
-          </div>
-        </div>
-      </section>
-
-      <section class="wizard-step" data-step="4">
-        <span class="wizard-step-label">Schritt 4 von 4</span>
-        <h3>Wie können wir Sie erreichen?</h3>
-        <p>Mit den Angaben können wir das erste Gespräch bereits sinnvoll vorbereiten.</p>
-
-        <div class="wizard-summary" id="wizardSummary"></div>
-
+      <section class="wizard-step" data-step="4" aria-labelledby="advisorStep4" hidden>
+        <span class="wizard-step-label">Schritt 4 von 4 · Ihre Anfrage</span>
+        <h3 id="advisorStep4" tabindex="-1">Lassen Sie uns Ihr Projekt besprechen.</h3>
+        <p>Wir haben Ihre Angaben vorbereitet. Senden Sie uns Ihre Anfrage für ein kostenloses, unverbindliches Erstgespräch.</p>
+        <div class="wizard-summary advisor-recap" id="wizardSummary"></div>
         <div class="field-grid">
           <div class="field">
             <label for="contactName">Name *</label>
-            <input id="contactName" name="Name" autocomplete="name" required>
+            <input id="contactName" name="Name" autocomplete="name" maxlength="100" required>
           </div>
           <div class="field">
-            <label for="contactCompany">Unternehmen</label>
-            <input id="contactCompany" name="Unternehmen" autocomplete="organization">
+            <label for="contactCompany">Unternehmen <span>optional</span></label>
+            <input id="contactCompany" name="Unternehmen" autocomplete="organization" maxlength="150">
           </div>
           <div class="field full">
             <label for="contactEmail">E-Mail *</label>
-            <input id="contactEmail" name="email" type="email" autocomplete="email" required>
+            <input id="contactEmail" name="email" type="email" autocomplete="email" maxlength="150" required>
           </div>
           <div class="field full">
-            <label for="briefMessage">Was sollten wir noch wissen? <span>optional</span></label>
-            <textarea id="briefMessage" name="Weitere Informationen" rows="4" placeholder="Zum Beispiel besondere Anforderungen oder Fragen …"></textarea>
+            <label for="briefWebsite">Bestehende Website <span>optional</span></label>
+            <input id="briefWebsite" name="Bestehende Website" type="text" inputmode="url" autocomplete="url" maxlength="250" placeholder="www.ihr-unternehmen.de">
+          </div>
+          <div class="field full">
+            <label for="briefMessage">Weitere Wünsche <span>optional</span></label>
+            <textarea id="briefMessage" name="Weitere Informationen" maxlength="1500" rows="3" placeholder="Zum Beispiel gewünschter Start oder besondere Anforderungen …"></textarea>
           </div>
         </div>
-        <p class="form-privacy">Mit dem Absenden übermitteln Sie uns Ihre Angaben zur Bearbeitung Ihrer Anfrage. Weitere Informationen finden Sie in unserer <a href="/datenschutz/" data-legal-open="datenschutz">Datenschutzerklärung</a>.</p>
+        <p class="form-privacy">Mit dem Absenden übermitteln Sie uns Ihre Angaben zur Bearbeitung Ihrer Anfrage. Weitere Informationen in unserer <a href="/datenschutz/" data-legal-open="datenschutz">Datenschutzerklärung</a>. Bitte keine vertraulichen Informationen eintragen.</p>
       </section>
 
-      <section class="wizard-step wizard-success" data-success>
-        <span class="wizard-step-label">Vielen Dank</span>
+      <section class="wizard-step wizard-success" data-success hidden aria-labelledby="advisorSuccessTitle">
         <div class="success-mark">✓</div>
-        <h3>Anfrage erfolgreich gesendet</h3>
-        <p>Vielen Dank für Ihre Anfrage. Ihre Nachricht ist bei uns angekommen. Wir melden uns schnellstmöglich persönlich bei Ihnen.</p>
+        <h3 id="advisorSuccessTitle" tabindex="-1">Vielen Dank für Ihre Anfrage.</h3>
+        <p>Ihre Projektangaben sind bei uns angekommen. Wir prüfen Ihre Wünsche und melden uns persönlich bei Ihnen, um die nächsten Schritte zu besprechen.</p>
         <button class="wizard-finish" type="button" data-close-wizard>Schließen</button>
       </section>
     </div>
 
     <div class="wizard-actions">
       <button class="wizard-back" type="button" data-wizard-back hidden>Zurück</button>
-      <span class="wizard-error" id="wizardError" role="status"></span>
+      <span class="wizard-error" id="wizardError" role="alert"></span>
       <button class="wizard-next" type="button" data-wizard-next>Weiter</button>
     </div>
   </form>
@@ -3349,11 +3333,11 @@ document.querySelectorAll(".faq details").forEach(item => {
   });
 });
 
-async function submitWeb3Forms(form){
-  const data = new FormData(form);
+async function submitWeb3Forms(form, data = new FormData(form), signal){
   const response = await fetch("https://api.web3forms.com/submit", {
     method: "POST",
-    body: data
+    body: data,
+    signal
   });
   const result = await response.json();
   if(!response.ok || !result.success){
@@ -3361,208 +3345,6 @@ async function submitWeb3Forms(form){
   }
   return result;
 }
-
-/* Project briefing */
-(() => {
-  const dialog = document.getElementById("projectWizard");
-  const form = document.getElementById("wizardForm");
-  const steps = [...dialog.querySelectorAll(".wizard-step:not([data-success])")];
-  const success = dialog.querySelector("[data-success]");
-  const next = dialog.querySelector("[data-wizard-next]");
-  const back = dialog.querySelector("[data-wizard-back]");
-  const progress = document.getElementById("wizardProgress");
-  const summary = document.getElementById("wizardSummary");
-  const error = document.getElementById("wizardError");
-  const packageInput = document.getElementById("wizardPackage");
-  const packageTitle = document.getElementById("wizardPackageTitle");
-  const packageNote = document.getElementById("wizardPackageNote");
-  const flowField = document.getElementById("wizardFlowField");
-  const flowSelect = document.getElementById("wizardFlow");
-  const packages = {
-    professional: { title: "Professionelle Website", pricing: "1.290 € einmalig + 19 € / Monat", intelligent: false },
-    intelligent: { title: "Intelligente Website", pricing: "2.490 € einmalig + 34 € / Monat", intelligent: true }
-  };
-  let activePackage = null;
-  let current = 0;
-
-  function selectPackage(key){
-    activePackage = Object.hasOwn(packages, key) ? packages[key] : null;
-    const label = activePackage ? activePackage.title + " – " + activePackage.pricing + " (netto)" : "";
-    packageInput.value = label;
-    packageTitle.textContent = activePackage?.title || "Für Ihre Unternehmenswebsite";
-    packageNote.textContent = label;
-    packageNote.hidden = !activePackage;
-    flowField.hidden = !activePackage?.intelligent;
-    flowSelect.disabled = !activePackage?.intelligent;
-    if(flowSelect.disabled) flowSelect.value = "";
-  }
-
-  function selectedRadio(name){
-    return form.querySelector(`[name="${name}"]:checked`)?.value || "Noch offen";
-  }
-
-  function selectedChecks(name){
-    return [...form.querySelectorAll(`[name="${name}"]:checked`)].map(el => el.value);
-  }
-
-  function render(){
-    success.classList.remove("active");
-    steps.forEach((step,i) => step.classList.toggle("active", i === current));
-    progress.style.width = `${((current + 1) / steps.length) * 100}%`;
-    back.hidden = current === 0;
-    next.hidden = false;
-    next.disabled = false;
-    next.textContent = current === steps.length - 1 ? "Erstgespräch anfragen" : "Weiter";
-
-    if(current === steps.length - 1){
-      const goals = selectedChecks("Ziel");
-      const content = selectedRadio("Inhalte");
-      summary.innerHTML =
-        `<strong>Ihr Projekt auf einen Blick</strong><br>` +
-        `${activePackage ? activePackage.title + " · " + activePackage.pricing + " (netto)<br>" : ""}` +
-        `${selectedRadio("Projektart")}<br>` +
-        `${goals.length ? goals.join(" · ") : "Ziel noch offen"}<br>` +
-        `${content}` +
-        `${!flowSelect.disabled && flowSelect.value ? "<br>Digitaler Prozess: " + flowSelect.value : ""}`;
-    }
-  }
-
-  function canAdvance(){
-    if(current === 0) return !!form.querySelector('[name="Projektart"]:checked');
-    if(current === 1) return form.querySelectorAll('[name="Ziel"]:checked').length > 0;
-    if(current === 2) return !!form.querySelector('[name="Inhalte"]:checked');
-    return true;
-  }
-
-  function clearInlineErrors(scope = form){
-    scope.querySelectorAll(".field.has-error").forEach(el => el.classList.remove("has-error"));
-    scope.querySelectorAll(".field-error,.choice-group-error").forEach(el => el.remove());
-  }
-
-  function showChoiceError(){
-    const active = steps[current];
-    clearInlineErrors(active);
-    const target = active.querySelector(".choice-grid") || active;
-    const msg = document.createElement("div");
-    msg.className = "choice-group-error";
-    msg.textContent = "Bitte wählen Sie mindestens eine Option aus.";
-    target.insertAdjacentElement("afterend", msg);
-  }
-
-  function showFieldError(input, message){
-    const field = input.closest(".field");
-    if(!field) return;
-    field.classList.add("has-error");
-    const old = field.querySelector(".field-error");
-    if(old) old.remove();
-    const label = field.querySelector("label");
-    if(!label) return;
-    const msg = document.createElement("span");
-    msg.className = "field-error";
-    msg.textContent = message;
-    label.appendChild(msg);
-  }
-
-  document.querySelectorAll("[data-open-wizard]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      current = 0;
-      form.reset();
-      clearInlineErrors();
-      selectPackage(btn.dataset.package);
-      render();
-      dialog.showModal();
-    });
-  });
-
-  dialog.querySelectorAll("[data-close-wizard]").forEach(btn => {
-    btn.addEventListener("click", () => dialog.close());
-  });
-
-  back.addEventListener("click", () => {
-    if(current > 0){
-      current--;
-      render();
-    }
-  });
-  form.addEventListener("input", e => {
-    const field = e.target.closest?.(".field");
-    if(field){
-      field.classList.remove("has-error");
-      field.querySelector(".field-error")?.remove();
-    }
-    const active = steps[current];
-    active?.querySelector(".choice-group-error")?.remove();
-  });
-
-  form.addEventListener("change", () => {
-    const active = steps[current];
-    active?.querySelector(".choice-group-error")?.remove();
-  });
-
-  next.addEventListener("click", async () => {
-    if(current < steps.length - 1){
-      if(!canAdvance()){
-        showChoiceError();
-        return;
-      }
-      clearInlineErrors(steps[current]);
-      current++;
-      render();
-      return;
-    }
-
-    const name = document.getElementById("contactName");
-    const email = document.getElementById("contactEmail");
-
-    clearInlineErrors(steps[current]);
-
-    let firstInvalid = null;
-
-    if(!name.value.trim()){
-      showFieldError(name, "Bitte geben Sie Ihren Namen an.");
-      firstInvalid = firstInvalid || name;
-    }
-
-    if(!email.value.trim()){
-      showFieldError(email, "Bitte geben Sie Ihre E-Mail-Adresse an.");
-      firstInvalid = firstInvalid || email;
-    }else if(!email.checkValidity()){
-      showFieldError(email, "Bitte geben Sie eine gültige E-Mail-Adresse an.");
-      firstInvalid = firstInvalid || email;
-    }
-
-    if(firstInvalid){
-      firstInvalid.focus();
-      firstInvalid.scrollIntoView({behavior:"smooth", block:"center"});
-      return;
-    }
-
-    next.disabled = true;
-    next.textContent = "Wird gesendet …";
-
-    try{
-      await submitWeb3Forms(form);
-      steps.forEach(step => step.classList.remove("active"));
-      success.classList.add("active");
-      progress.style.width = "100%";
-      back.hidden = true;
-      next.hidden = true;
-      }catch(err){
-      next.disabled = false;
-      next.textContent = "Erstgespräch anfragen";
-      const submitError = document.createElement("div");
-      submitError.className = "choice-group-error";
-      submitError.textContent = "Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder nutzen Sie das Kontaktformular.";
-      steps[current].appendChild(submitError);
-    }
-  });
-
-  dialog.addEventListener("click", e => {
-    if(e.target === dialog) dialog.close();
-  });
-
-  render();
-})();
 
 /* Simple contact form */
 (() => {
