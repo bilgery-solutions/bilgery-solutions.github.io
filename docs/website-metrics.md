@@ -7,7 +7,7 @@ Auf der Hauptseite wird maximal einmal je Ereignistyp und geladenem Dokument ein
 | --- | --- |
 | page_view | Hauptseite geladen und Statistikscript ausgeführt |
 | demo_craft_click | Klick auf die Handwerk-Demo |
-| demo_property_click | Klick auf die Immobilien-Demo |
+| demo_property_click | Klick auf die Immobilien-Demo auf der Hauptseite (bis 23.12.2026 Hausverwaltung, danach Makler; historische Werte nicht direkt vergleichbar) |
 | advisor_start | KI-Beratung tatsächlich gestartet (nach KI-Einwilligung) oder manuelle Planung begonnen |
 | advisor_proposal | Individueller Vorschlag angezeigt, KI/manuell |
 | advisor_contact_open | Kontaktformular im Berater geöffnet |

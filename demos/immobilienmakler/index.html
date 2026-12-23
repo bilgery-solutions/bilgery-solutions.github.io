@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lindenwerk Immobilien – Interaktive Makler-Demo | Bilgery Solutions</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#18382f">
+<meta name="description" content="Fiktive Immobilienmakler-Website mit interaktivem Verkaufsberater, strukturierter Eigentümeranfrage und Makleransicht.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="makler.css">
+<script src="engine.js" defer></script><script src="makler.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<aside class="demo-strip" aria-label="Demo-Steuerung"><div class="demo-inner"><a href="/websites-fuer-immobilienmakler/" class="demo-back">← <strong>BILGERY SOLUTIONS</strong></a><span class="demo-label">Interaktive Demo · fiktiver Makler</span><div class="view-switch" role="group" aria-label="Ansicht wechseln"><button type="button" id="customerTab" aria-pressed="true">Eigentümer</button><button type="button" id="officeTab" aria-pressed="false">Maklerbüro <span id="leadDot" class="lead-dot" hidden></span></button></div></div></aside>
+<main id="content">
+<div id="customerView">
+<section class="hero" id="top" aria-labelledby="hero-title">
+ <div class="hero-photo"></div>
+ <header class="header wrap"><a class="brand" href="#top" aria-label="Lindenwerk Immobilien – Startseite"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>LINDENWERK<small>IMMOBILIEN</small></span></a><nav aria-label="Hauptnavigation"><a href="#leistung">Leistungen</a><a href="#ablauf">Ihr Verkauf</a><a class="header-cta" href="#beratung">Beratung starten <span>↗</span></a></nav></header>
+ <div class="hero-copy wrap"><p class="eyebrow hero-label"><span></span> Immobilienverkauf in Stuttgart &amp; Umgebung</p><h1 id="hero-title">Ein Zuhause.<br>Ein neuer Anfang.</h1><p class="hero-intro">Jede Immobilie hat ihre eigene Geschichte. Wir helfen Ihnen, den nächsten Schritt mit Klarheit und einem guten Gefühl zu gehen.</p><div class="actions"><a class="button cream" href="#beratung">Verkauf vorbereiten <span aria-hidden="true">↗</span></a><a class="hero-link" href="#leistung">Mehr erfahren <span aria-hidden="true">↓</span></a></div><p class="hero-support">Unverbindliche Erstberatung · In wenigen Minuten</p></div>
+ <div class="hero-caption">Illustrative Immobilienaufnahme</div>
+</section>
+<section id="leistung" class="section services"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">Für Eigentümer</p><h2>Ihre Immobilie.<br>Ihr nächster Schritt.</h2></div><p>Ob Sie sich erst orientieren oder bereits verkaufen möchten – wir begleiten Sie von der ersten Einschätzung bis zur persönlichen Beratung.</p></div><div class="service-grid">
+ <article><span class="service-icon" aria-hidden="true">↗</span><h3>Verkauf planen</h3><p>Verstehen Sie, welche Informationen wichtig sind und wie ein geordneter Verkauf ablaufen kann.</p><a href="#beratung" data-goal="Ich möchte verkaufen">Verkauf vorbereiten →</a></article>
+ <article><span class="service-icon" aria-hidden="true">≈</span><h3>Wert einschätzen</h3><p>Bereiten Sie eine persönliche Bewertung vor. Lage, Zustand und weitere Merkmale werden gemeinsam geprüft.</p><a href="#beratung" data-goal="Den Wert einschätzen">Bewertung vorbereiten →</a></article>
+ <article><span class="service-icon" aria-hidden="true">◇</span><h3>Persönlich beraten</h3><p>Auch wenn Sie noch keine Entscheidung getroffen haben, helfen wir Ihnen beim nächsten sinnvollen Schritt.</p><a href="#beratung" data-goal="Erst einmal orientieren">Orientierung erhalten →</a></article>
+ </div></div></section>
+<section class="section consult" id="beratung" aria-labelledby="consult-title"><div class="wrap"><div class="section-heading consult-heading"><div><p class="eyebrow"><span class="online-dot"></span> Digitaler Verkaufsberater</p><h2 id="consult-title">Lassen Sie uns über<br>Ihre Immobilie sprechen.</h2></div><p>Schildern Sie uns Ihr Vorhaben. Wir stellen passende Rückfragen und erstellen eine Übersicht, mit der Ihr persönliches Erstgespräch vorbereitet werden kann.</p></div>
+ <div class="advisor-grid">
+  <article class="chat-card" aria-label="Interaktive Beratung">
+   <div class="chat-header"><div class="advisor-identity"><span class="avatar">L<span>.</span></span><div><strong>Ihr Verkaufsberater</strong><small>Interaktive Demo · regelbasierte Beratung</small></div></div><button id="restart" class="icon-button" type="button" title="Gespräch neu starten" aria-label="Gespräch neu starten">↺</button></div>
+   <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Gesprächsverlauf" tabindex="0"></div>
+   <div class="chat-controls">
+    <div class="quick-replies" id="quickReplies" aria-label="Antwortvorschläge"></div>
+    <form id="chatForm" class="composer"><label class="sr-only" for="chatInput">Ihre Nachricht</label><textarea id="chatInput" rows="2" maxlength="200" placeholder="Beschreiben Sie Ihr Vorhaben …" required></textarea><button type="submit" class="send-btn" aria-label="Nachricht senden">↑</button></form>
+    <div class="chat-meta"><small>Bitte nur fiktive Angaben, keine Adressen oder Kontaktdaten.</small><button type="button" class="inline-btn" id="exampleStart">Beispiel ausprobieren ↗</button></div>
+   </div>
+   <noscript><p class="no-script">Die interaktive Beratung benötigt JavaScript.</p></noscript>
+  </article>
+  <aside class="summary-card" aria-labelledby="summaryTitle">
+   <div class="summary-head"><p class="eyebrow">Live-Zusammenfassung</p><h3 id="summaryTitle">Ihr Objektprofil</h3><p id="summarySubtitle">Die Übersicht ergänzt sich mit jeder Antwort.</p><div class="progress-label"><span id="progressText">0 von 7 Angaben</span><span id="progressPercent">0 %</span></div><div class="progress-track" role="progressbar" id="progressTrack" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progressFill"></i></div></div>
+   <dl id="profileFields" class="profile-fields"></dl>
+   <div id="readyBlock" class="ready-block" hidden><div class="ready-caption"><span class="checkmark">✓</span><div><strong>Ihr Erstgespräch ist vorbereitet.</strong><p id="nextStep"></p></div></div><h4>Hilfreiche Informationen fürs Gespräch</h4><ul id="checklist"></ul><button id="handover" type="button" class="button green">Beispielanfrage übergeben <span aria-hidden="true">→</span></button><p class="tiny">Nur innerhalb dieser Demo, keine E-Mail oder Datenübertragung.</p><p id="handoverStatus" role="status" hidden></p></div>
+   <div id="emptyBlock" class="empty-note"><span class="mini-mark">✓</span> Ihre Daten werden für das Erstgespräch übersichtlich aufbereitet. Eine verbindliche Wertermittlung findet nicht statt.</div>
+  </aside>
+ </div>
+ </div></section>
+<section id="ablauf" class="section flow"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">Unser gemeinsamer Weg</p><h2>Vom ersten Gespräch<br>zum Verkauf.</h2></div><p>Ein klarer Ablauf gibt Ihnen Orientierung. Die persönliche Maklerberatung und fachliche Prüfung bleiben im Mittelpunkt.</p></div><div class="flow-grid"><article><span>01</span><h3>Vorhaben verstehen</h3><p>Die digitale Erstberatung erfasst die wichtigsten Eckdaten Ihrer Immobilie.</p></article><article><span>02</span><h3>Persönlich bewerten</h3><p>Wir prüfen Ihre Angaben, die Lage und den Markt im persönlichen Gespräch.</p></article><article><span>03</span><h3>Strategie abstimmen</h3><p>Gemeinsam planen wir die Vermarktung. Sie entscheiden, wie es weitergeht.</p></article></div></div></section>
+<section class="section closing"><div class="wrap closing-inner"><div><h2>Bereit für den nächsten Schritt?</h2><p>Starten Sie unverbindlich mit der Vorbereitung Ihres Verkaufsgesprächs.</p></div><a class="button cream" href="#beratung">Jetzt beraten lassen <span>↗</span></a></div></section>
+<footer class="footer"><div class="wrap footer-inner"><a class="brand dark-brand" href="#top"><span class="brand-icon"><i></i><i></i><i></i></span><span>LINDENWERK<small>IMMOBILIEN</small></span></a><span>Fiktives Unternehmen · Beispielinhalte · Keine tatsächliche Vermittlung</span><div><a href="/?beratung=immobilienmakler#website-berater">Eigene Makler-Website planen ↗</a><br><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></div></div></footer>
+</div>
+<div id="officeView" hidden>
+ <section class="office-shell wrap" aria-labelledby="office-title"><header class="office-heading"><div><p class="eyebrow">Lindenwerk Immobilien · Maklerbüro</p><h1 id="office-title">Eigentümeranfragen</h1><p>Vorbereitete Anfragen, Gesprächsgrundlage und Bearbeitungsstatus – an einem Ort.</p></div><button class="button green" id="newConsultation" type="button">Neue Beispielberatung <span>↗</span></button></header>
+  <div class="office-metrics"><article><span>Neue Anfragen</span><strong id="metricNew">0</strong><small>Warten auf Bearbeitung</small></article><article><span>In Bearbeitung</span><strong id="metricActive">0</strong><small>Persönliche Beratung</small></article><article><span>Alle Anfragen</span><strong id="metricAll">0</strong><small>Beispiel-Posteingang</small></article></div>
+  <div class="workspace-grid"><aside class="inbox"><div class="inbox-head"><h2>Posteingang</h2><label class="sr-only" for="leadFilter">Anfragen filtern</label><select id="leadFilter"><option value="all">Alle</option><option value="new">Neu</option><option value="active">In Bearbeitung</option><option value="done">Abgeschlossen</option></select></div><div id="leadList" role="list"></div></aside>
+   <article class="lead-details" id="leadDetails" aria-live="polite"><div id="leadEmpty" hidden>Keine Anfrage in dieser Ansicht.</div><div id="leadContent"><header class="lead-top"><div><p class="eyebrow" id="leadReference"></p><h2 id="leadTitle"></h2><p id="leadPriority"></p></div><span class="status-badge" id="leadStatus"></span></header>
+    <div class="lead-section"><h3>Immobilienprofil</h3><dl class="lead-fields" id="leadFields"></dl></div>
+    <div class="lead-section"><h3>Vorbereitung des Erstgesprächs</h3><ul id="leadChecklist" class="lead-checklist"></ul><p class="tiny">Die Angaben dienen nur der Gesprächsvorbereitung, nicht der automatischen Wertermittlung.</p></div>
+    <div class="lead-section"><h3>Bearbeitung</h3><label for="statusSelect">Status</label><select id="statusSelect"><option value="new">Neu</option><option value="active">In Bearbeitung</option><option value="done">Abgeschlossen</option></select><label for="leadNote">Interne Notiz (Beispiel)</label><textarea id="leadNote" maxlength="300" rows="3" placeholder="Was soll das Maklerbüro als Nächstes klären?"></textarea><div class="office-actions"><button type="button" id="saveLead" class="button green">Änderungen übernehmen</button><button type="button" id="copyLead" class="button outline">Gesprächsbriefing kopieren</button></div><p class="tiny" id="saveStatus" role="status"></p></div>
+   </div></article></div>
+  <p class="office-note">Alle Anfragen sind fiktive Beispieldaten oder stammen aus Ihrem aktuellen Demo-Gespräch. Es werden keine Kundendaten gespeichert oder versendet. Beim Neuladen wird die Demo zurückgesetzt.</p><div class="office-cta"><div><h2>So könnte Ihre eigene Makler-Website arbeiten.</h2><p>Wir planen den passenden Anfrageprozess für Ihr Maklerbüro.</p></div><a class="button green" href="/?beratung=immobilienmakler#website-berater">Eigene Website planen ↗</a></div>
+ </section>
+</div>
+</main>
+</body></html>
