@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const engine=require('../assets/advisor-engine-inline-v2.js');
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const script=fs.readFileSync(new URL('../assets/website-advisor-chat-v5.js',import.meta.url),'utf8');
+const script=fs.readFileSync(new URL('../assets/website-advisor-chat-v6.js',import.meta.url),'utf8');
 
 // Deliberately small DOM adapter for controller integration. It exercises logic against
 // actual HTML identifiers, but does not claim to test browser rendering or CSS.
@@ -82,7 +82,8 @@ function actualStage(app,index){assert.equal(app.$('advisorStageCount').textCont
 test('no transmission before consent; direct manual proposal; contact validation',async()=>{
   const a=setup();
   await a.start('Wir möchten einen Onepager mit Kontaktformular.',false);
-  assert.equal(a.calls.length,0);assert.match(a.$('advisorError').textContent,/KI-Verarbeitung/);
+  assert.equal(a.calls.length,0);assert.equal(a.$('advisorConsentPanel').hidden,false);
+  await a.click('advisorConfirmConsent');assert.equal(a.calls.length,0);assert.match(a.$('advisorError').textContent,/KI-Verarbeitung/);
   await a.click('advisorManual');actualStage(a,2);
   assert.equal(a.$('advisorCustomize').open,true);
   assert.match(a.$('advisorTotalSetup').textContent,/1\.290/);
@@ -172,4 +173,27 @@ test('failed revision leaves planning available without repeating the message in
   assert.equal(a.$('advisorInputPane').hidden,false);
   await a.click('advisorSendDescription');actualStage(a,2);
   assert.equal((a.$('advisorThread').textContent.match(/Bitte eine zusätzliche Seite ergänzen/g)||[]).length,1);
+});
+
+test('compact chat opens explicit consent only on send; cancellation retains draft and sends no text',async()=>{
+  const a=setup([sample]);assert.equal(a.$('advisorConsentPanel').hidden,true);
+  await a.fill('advisorDescription','Wir sind ein Malerbetrieb in Stuttgart und möchten mehr passende Anfragen.');
+  await a.click('advisorSendDescription');assert.equal(a.$('advisorConsentPanel').hidden,false);assert.equal(a.calls.length,0);
+  await a.click('advisorCancelConsent');assert.equal(a.$('advisorConsentPanel').hidden,true);assert.match(a.$('advisorDescription').value,/Malerbetrieb/);
+  await a.click('advisorSendDescription');await a.change('advisorAiConsent',true);assert.equal(a.calls.length,0);
+  await a.click('advisorConfirmConsent');actualStage(a,2);assert.equal(a.calls.length,1);
+  assert.equal(a.$('advisorInputPane').hidden,true);assert.equal(a.$('advisorAnswerComposer').hidden,true);assert.equal(a.$('advisorRevisionPanel').hidden,false);
+  await a.click('advisorManual');assert.equal(a.$('advisorAiConsent').checked,false);
+  assert.equal(a.$('advisorRevisionPanel').hidden,true);assert.equal(a.calls.length,1);
+  assert.match(a.$('advisorTotalSetup').textContent,/2\.870/);
+  await a.click('advisorNext');actualStage(a,3);assert.equal(a.$('advisorDock').hidden,true);
+});
+
+test('one visible message composer follows the actual conversation stage',async()=>{
+  const a=setup([{...sample,question:'Wie viele Seiten?',options:['Drei Seiten']},sample]);
+  assert.equal(a.$('advisorInputPane').hidden,false);assert.equal(a.$('advisorAnswerComposer').hidden,true);
+  await a.start();actualStage(a,1);assert.equal(a.$('advisorStarterExamples').hidden,true);
+  assert.equal(a.$('advisorInputPane').hidden,true);assert.equal(a.$('advisorAnswerComposer').hidden,false);
+  await a.$('advisorAiOptions').querySelector('button').fire('click');await settle();
+  actualStage(a,2);assert.equal(a.$('advisorAnswerComposer').hidden,true);assert.equal(a.$('advisorRevisionPanel').hidden,false);
 });

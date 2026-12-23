@@ -40,3 +40,9 @@
 - Nutzer können den Vorschlag mit einer weiteren freien Nachricht verfeinern. Nur Projektbeschreibung, bisherige relevante Antworten und Umfang gelangen in die erneute KI-Anfrage; Kontaktfelder nie. Der Text bleibt in der laufenden Seite und ist auf die serverseitige Grenze von 1.500 Zeichen begrenzt. Keine dauerhafte Gesprächsspeicherung.
 - Neue Bewertung bleibt unter derselben globalen Quotenreservierung. Bei Limit/Fehler bleibt die manuelle Planung verfügbar. Kalkulation und expliziter Kontaktversand bleiben unverändert.
 - 18 automatisierte Controller-/Backend-Tests (gemocktes Modell; keine Kontaktübermittlung).
+
+## UX-Iteration V6 – kompakter, unabhängiger Chat
+- Kürzere, persönlichere Begrüßung; projektbezogene Einstiegsoptionen, keine überflüssigen Formularbeschriftungen.
+- Begrenzter, unabhängig scrollbarer Gesprächsbereich und unten fest positionierter Nachrichten-Composer mit dynamischer Höhe; keine Popup-Oberfläche.
+- Einwilligung wird erst bei aktivem Sendeversuch angezeigt. KI-Anfragen bleiben bis zur aktiven Einwilligung und erneutem Absenden gesperrt. Abbrechen ohne Datenübermittlung; separate Aktion zur Deaktivierung und manuellen Planung.
+- Bestehendes Modell, Kostenlimits, deterministische Kalkulation und Kontaktübermittlung unverändert.
