@@ -1,5 +1,5 @@
 const origins=new Set(["https://bilgery-solutions.de","https://www.bilgery-solutions.de"]);
-const events=new Set(["page_view","demo_craft_click","demo_property_click","advisor_start","advisor_proposal","advisor_contact_open","advisor_contact_sent","contact_form_sent"]);
+const events=new Set(["page_view","demo_craft_click","demo_property_click","advisor_start","advisor_proposal","advisor_contact_open","advisor_contact_sent","contact_form_sent","ai_referral_chatgpt","ai_referral_copilot","ai_referral_perplexity","ai_referral_gemini","ai_referral_claude"]);
 async function readEvent(request){
   if(Number(request.headers.get("content-length"))>128)throw Error("size");
   const reader=request.body?.getReader();

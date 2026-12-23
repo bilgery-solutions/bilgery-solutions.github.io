@@ -47,3 +47,39 @@ test('browser code sends each approved event once without identifiers or storage
   assert.deepEqual(calls.map(c=>JSON.parse(c.options.body)),[{event:'page_view'},{event:'demo_craft_click'},{event:'advisor_start'}]);
   assert.ok(calls.every(c=>c.options.credentials==='omit'&&c.options.referrerPolicy==='no-referrer'&&c.options.keepalive===true));
 });
+
+test('AI source events reach the aggregate RPC, but raw URL and identifiers do not',async()=>{
+  const {h,calls,req}=setup();
+  for(const name of ['chatgpt','copilot','perplexity','gemini','claude']){
+    assert.equal((await h(req({event:'ai_referral_'+name}))).status,204);
+  }
+  assert.equal((await h(req({event:'ai_referral_chatgpt',referrer:'https://chatgpt.com/private'}))).status,400);
+  assert.deepEqual(calls.map(c=>JSON.parse(c.options.body)),['chatgpt','copilot','perplexity','gemini','claude'].map(name=>({event_key:'ai_referral_'+name})));
+});
+function browserV2({referrer='',href='https://bilgery-solutions.de/',aiOnly=false,nav={},winPrivacy={}}={}){
+  const code=fs.readFileSync(new URL('../assets/website-metrics-v2.js',import.meta.url),'utf8'),calls=[];
+  const win={location:{href},...winPrivacy};
+  vm.runInContext(code,vm.createContext({window:win,navigator:nav,URL,document:{currentScript:{dataset:{metricsScope:aiOnly?'ai-only':'home'}},referrer,querySelectorAll:()=>[]},fetch:async(url,options)=>{calls.push({url,options});return {ok:true};}}));
+  return {calls,events:()=>calls.map(c=>JSON.parse(c.options.body).event),win};
+}
+test('recognized exact AI hosts only; no referrer or query is transmitted',()=>{
+  for(const [host,source] of [['chatgpt.com','chatgpt'],['copilot.microsoft.com','copilot'],['www.perplexity.ai','perplexity'],['gemini.google.com','gemini'],['claude.ai','claude']]){
+    const b=browserV2({referrer:'https://'+host+'/private?customer=secret'});
+    assert.deepEqual(b.events(),['page_view','ai_referral_'+source]);
+    assert.ok(b.calls.every(c=>c.options.referrerPolicy==='no-referrer'&&c.options.credentials==='omit'&&!c.options.body.includes('secret')));
+  }
+  for(const host of ['chatgpt.com.example.test','www.google.com','www.bing.com','bilgery-solutions.de','example.test'])assert.deepEqual(browserV2({referrer:'https://'+host+'/'}).events(),['page_view']);
+});
+test('referrerless documented ChatGPT source tag, no arbitrary tags or internal referrals',()=>{
+  assert.deepEqual(browserV2({href:'https://bilgery-solutions.de/?utm_source=chatgpt.com&test=private'}).events(),['page_view','ai_referral_chatgpt']);
+  assert.deepEqual(browserV2({href:'https://bilgery-solutions.de/?utm_source=gemini'}).events(),['page_view']);
+  assert.deepEqual(browserV2({href:'https://bilgery-solutions.de/?utm_source=chatgpt.com',referrer:'https://bilgery-solutions.de/'}).events(),['page_view']);
+});
+test('branch pages count only recognizable AI sources, honor privacy signals',()=>{
+  assert.deepEqual(browserV2({aiOnly:true}).events(),[]);
+  const b=browserV2({aiOnly:true,referrer:'https://chatgpt.com/'});
+  b.win.BilgeryMetrics.record('page_view');b.win.BilgeryMetrics.record('ai_referral_chatgpt');b.win.BilgeryMetrics.record(null);
+  assert.deepEqual(b.events(),['ai_referral_chatgpt']);
+  for(const nav of [{globalPrivacyControl:true},{doNotTrack:'1'}])assert.deepEqual(browserV2({nav,referrer:'https://chatgpt.com/'}).events(),[]);
+  assert.deepEqual(browserV2({winPrivacy:{doNotTrack:'1'},referrer:'https://chatgpt.com/'}).events(),[]);
+});

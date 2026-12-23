@@ -2807,6 +2807,19 @@ dialog:focus{outline:none}
       "founder": {
         "@type": "Person",
         "name": "Dominik Bilgery"
+      },
+      "logo": "https://bilgery-solutions.de/apple-touch-icon.png",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Unternehmenswebsites",
+        "itemListElement": [
+          {
+            "@id": "https://bilgery-solutions.de/#offer-professional"
+          },
+          {
+            "@id": "https://bilgery-solutions.de/#offer-intelligent"
+          }
+        ]
       }
     },
     {
@@ -2843,14 +2856,107 @@ dialog:focus{outline:none}
         "Website-Relaunch",
         "Landingpages"
       ],
-      "url": "https://bilgery-solutions.de/"
+      "url": "https://bilgery-solutions.de/",
+      "offers": {
+        "@id": "https://bilgery-solutions.de/#offer-professional"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://bilgery-solutions.de/#intelligente-website",
+      "name": "Intelligente Website",
+      "provider": {
+        "@id": "https://bilgery-solutions.de/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Stuttgart"
+        },
+        {
+          "@type": "Country",
+          "name": "Deutschland"
+        }
+      ],
+      "serviceType": [
+        "Webdesign",
+        "Digitale Geschäftsprozesse",
+        "KI-gestützte Kundenberatung"
+      ],
+      "description": "Individuelle Unternehmenswebsite mit einem vereinbarten digitalen Geschäftsprozess, beispielsweise geführten Kundenanfragen oder Angebotsentwürfen. Verbindliche Angebote und Entscheidungen bleiben beim Unternehmen.",
+      "url": "https://bilgery-solutions.de/intelligente-websites/",
+      "offers": {
+        "@id": "https://bilgery-solutions.de/#offer-intelligent"
+      }
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://bilgery-solutions.de/#offer-professional",
+      "name": "Professionelle Website",
+      "url": "https://bilgery-solutions.de/#offerProfessional",
+      "seller": {
+        "@id": "https://bilgery-solutions.de/#organization"
+      },
+      "itemOffered": {
+        "@id": "https://bilgery-solutions.de/#webdesign"
+      },
+      "description": "1.290 € einmalig netto und 19 € pro Monat netto ab Veröffentlichung im Standardumfang. Zusätzliche Seiten, Funktionen und externe Dienste werden separat vereinbart.",
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Einmalige Erstellung",
+          "price": 1290,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Monatlicher technischer Betrieb",
+          "price": 19,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false,
+          "unitCode": "MON",
+          "unitText": "Monat"
+        }
+      ]
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://bilgery-solutions.de/#offer-intelligent",
+      "name": "Intelligente Website",
+      "url": "https://bilgery-solutions.de/#offerIntelligent",
+      "seller": {
+        "@id": "https://bilgery-solutions.de/#organization"
+      },
+      "itemOffered": {
+        "@id": "https://bilgery-solutions.de/#intelligente-website"
+      },
+      "description": "2.490 € einmalig netto und 34 € pro Monat netto ab Veröffentlichung im Standardumfang. Zusätzliche Seiten, Funktionen und externe Dienste werden separat vereinbart.",
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Einmalige Erstellung",
+          "price": 2490,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Monatlicher technischer Betrieb",
+          "price": 34,
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false,
+          "unitCode": "MON",
+          "unitText": "Monat"
+        }
+      ]
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="/assets/website-advisor-chat-v6.css">
 <script src="/assets/advisor-engine-inline-v2.js" defer></script>
-<script src="/assets/website-metrics-v1.js" defer></script>
+<script src="/assets/website-metrics-v2.js" defer></script>
 <script src="/assets/website-advisor-chat-v10.js" defer></script>
 </head>
 <body>
@@ -3258,7 +3364,7 @@ dialog:focus{outline:none}
 
       <details class="reveal">
         <summary>Was unterscheidet die intelligente von der professionellen Website?<span>+</span></summary>
-        <p>Die intelligente Website übernimmt zusätzlich einen vereinbarten digitalen Geschäftsprozess: Sie kann beispielsweise gezielt Projektinformationen abfragen, daraus eine Kostenschätzung oder einen Angebotsentwurf vorbereiten oder Kundenanliegen strukturiert erfassen. Welche Funktionen sinnvoll sind, klären wir gemeinsam. Entscheidungen und verbindliche Angebote bleiben bei Ihrem Unternehmen.</p>
+        <p>Die intelligente Website übernimmt zusätzlich einen vereinbarten digitalen Geschäftsprozess: Sie kann beispielsweise gezielt Projektinformationen abfragen, daraus eine Kostenschätzung oder einen Angebotsentwurf vorbereiten oder Kundenanliegen strukturiert erfassen. Welche Funktionen sinnvoll sind, klären wir gemeinsam. Entscheidungen und verbindliche Angebote bleiben bei Ihrem Unternehmen. <a href="/intelligente-websites/">So funktioniert eine intelligente Website.</a></p>
       </details>
 
       <details class="reveal">
@@ -3357,6 +3463,7 @@ dialog:focus{outline:none}
       <div class="footer-column">
         <span class="footer-title">Navigation</span>
         <a href="#demos">Interaktive Demos</a>
+        <a href="/intelligente-websites/">Intelligente Websites</a>
         <a href="/websites-fuer-handwerker/">Websites für Handwerker</a>
         <a href="/websites-fuer-immobilienmakler/">Websites für Immobilienmakler</a>
         <a href="/websites-fuer-hausverwaltungen/">Websites für Hausverwaltungen</a>
@@ -3538,8 +3645,8 @@ E-Mail: <a href="mailto:info@bilgery-solutions.de">info@bilgery-solutions.de</a>
 <p>Das Hintergrundbild im Kopfbereich wird derzeit technisch vom Bilddienst Unsplash geladen. Beim Abruf kann Ihre IP-Adresse an Unsplash, Inc., 1240 20 Ave SE, Suite 301, Calgary, AB T2G 1M8, Kanada, übermittelt werden. Unsplash beschreibt unter anderem die Verarbeitung von Geräte-, Standort- und Server-Log-Informationen. Rechtsgrundlage der Einbindung ist unser berechtigtes Interesse an einer ansprechenden und performanten Darstellung der Website gemäß Art. 6 Abs. 1 lit. f DSGVO. Für die finale Produktionsversion empfehlen wir, das Bild lokal auszuliefern, damit dieser externe Abruf entfällt.</p>
 
 <h3>5. Datensparsame Website-Statistik ohne Analyse-Cookies</h3>
-<p>Um die Website und den Anfrageprozess zu verbessern, verwenden wir eine eigene aggregierte Ereignisstatistik. Sie zählt pro Kalendertag Aufrufe dieser Hauptseite, Klicks auf die Demo-Links, Beginn und Abschluss einer Beratung, Öffnen des Anfrageformulars sowie erfolgreich abgeschickte Anfragen. Es werden ausschließlich der Ereignistyp, der Kalendertag und die Anzahl gespeichert. Wir erfassen hierfür keine Gesprächsinhalte, Kontaktangaben, Besucherkennungen, individuellen Verlauf, Herkunftsseite oder vollständigen URLs. Die Statistik setzt keine Cookies und liest keinen lokalen Browserspeicher aus; eine Wiedererkennung über Seitenaufrufe hinweg findet nicht statt.</p>
-<p>Die Ereignisse werden an eine Funktion unseres Dienstleisters Supabase (Projektregion Frankfurt am Main) gesendet. Beim technisch notwendigen Verbindungsaufbau können IP-Adresse und technische Verbindungsinformationen durch beteiligte Infrastrukturdienste verarbeitet und in deren technischen Protokollen erfasst werden. Unsere Statistikdatenbank speichert keine IP-Adressen oder individuellen technischen Protokolle. Zweck ist die aggregierte Auswertung und Verbesserung des Anfrageprozesses; hinsichtlich einer etwaigen personenbezogenen technischen Verarbeitung stützen wir uns auf unser berechtigtes Interesse an einer datensparsamen Website-Optimierung (Art. 6 Abs. 1 lit. f DSGVO). Die aggregierten Zähler werden bei der nächsten Nutzung nach Ablauf von 365 Kalendertagen gelöscht. Wenn der Browser die Signale Do Not Track oder Global Privacy Control an die Statistikfunktion übermittelt, wird dort kein Ereignis gespeichert. Ihre Widerspruchsmöglichkeiten finden Sie unter „Ihre Rechte“.</p>
+<p>Um die Website und den Anfrageprozess zu verbessern, verwenden wir eine eigene aggregierte Ereignisstatistik. Sie zählt pro Kalendertag Aufrufe der Hauptseite, Klicks auf die Demo-Links, Beginn und Abschluss einer Beratung, Öffnen des Anfrageformulars sowie erfolgreich abgeschickte Anfragen. Auf den öffentlichen Leistungsseiten ordnet der Browser außerdem erkennbare Zugriffe von ChatGPT, Copilot, Perplexity, Gemini oder Claude anhand bekannter Herkunftsdomains einer festen Quellenkategorie zu. Fehlt bei einem Aufruf die Herkunftsseite, prüft der Browser zusätzlich den von ChatGPT verwendeten Link-Parameter utm_source auf den festen Wert chatgpt.com. An die Statistikfunktion wird nur der Ereignistyp (bei solchen Zugriffen die Quellenkategorie) gesendet. Gespeichert werden ausschließlich Ereignistyp, Kalendertag und Anzahl. Wir übermitteln dafür keine vollständige Herkunftsseite, URL, Gesprächsinhalte, Kontaktangaben oder Besucherkennungen. Die Statistik setzt keine Cookies und liest keinen lokalen Browserspeicher aus; eine Wiedererkennung über Seitenaufrufe hinweg findet nicht statt.</p>
+<p>Die Ereignisse werden an eine Funktion unseres Dienstleisters Supabase (Projektregion Frankfurt am Main) gesendet. Beim technisch notwendigen Verbindungsaufbau können IP-Adresse und technische Verbindungsinformationen durch beteiligte Infrastrukturdienste verarbeitet und in deren technischen Protokollen erfasst werden. Unsere Statistikdatenbank speichert keine IP-Adressen oder individuellen technischen Protokolle. Zweck ist die aggregierte Auswertung und Verbesserung des Anfrageprozesses; hinsichtlich einer etwaigen personenbezogenen technischen Verarbeitung stützen wir uns auf unser berechtigtes Interesse an einer datensparsamen Website-Optimierung (Art. 6 Abs. 1 lit. f DSGVO). Die aggregierten Zähler werden bei der nächsten Nutzung nach Ablauf von 365 Kalendertagen gelöscht. Erkennt das Statistikscript Do Not Track oder Global Privacy Control im Browser, sendet es keine Ereignisse. Übermittelte Do-Not-Track- oder Global-Privacy-Control-Signale werden zusätzlich serverseitig berücksichtigt. Ihre Widerspruchsmöglichkeiten finden Sie unter „Ihre Rechte“.</p>
 
 <h3>6. Speicherdauer</h3>
 <p>Wir speichern personenbezogene Daten nur so lange, wie dies zur Bearbeitung der jeweiligen Anfrage und zur Erfüllung gesetzlicher Aufbewahrungspflichten erforderlich ist. Entfällt der Verarbeitungszweck und bestehen keine gesetzlichen Pflichten oder berechtigten Gründe für eine weitere Speicherung, werden die Daten gelöscht.</p>
