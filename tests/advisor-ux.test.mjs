@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const engine=require('../assets/advisor-engine-inline-v2.js');
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const script=fs.readFileSync(new URL('../assets/website-advisor-chat-v6.js',import.meta.url),'utf8');
+const script=fs.readFileSync(new URL('../assets/website-advisor-chat-v7.js',import.meta.url),'utf8');
 
 // Deliberately small DOM adapter for controller integration. It exercises logic against
 // actual HTML identifiers, but does not claim to test browser rendering or CSS.
@@ -113,6 +113,7 @@ test('follow-up option sends answer with one click, then automatically opens pro
   await a.$('advisorAiOptions').querySelector('button').fire('click');await settle();
   actualStage(a,2);assert.equal(a.calls.length,2);
   assert.equal(a.calls[1].history[0].answer,'Fläche und Fotos');
+  assert.equal(a.calls[1].history[0].context,sample.summary);
   assert.match(a.$('advisorTotalSetup').textContent,/2\.870/);
   await a.click('advisorNext');await a.fill('advisorName','Testperson');await a.fill('advisorEmail','test@example.invalid');await a.click('advisorNext');
   assert.match(a.submits[0].get('Details aus dem Beratungsgespräch'),/Fläche und Fotos/);

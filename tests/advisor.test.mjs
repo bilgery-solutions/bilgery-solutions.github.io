@@ -36,3 +36,17 @@ test("upstream errors use customer-safe response",async()=>{const {handler}=setu
 test("basic offering, additional independent processes and custom review still use fixed tariff",()=>{const basic=engine.evaluate({pages:"1",features:[]});assert.equal(basic.total.setup,1290);assert.equal(basic.total.monthly,19);const expanded=engine.evaluate({pages:"2",features:["qualify","quote","appointment"],custom:true});assert.equal(expanded.total.setup,3370);assert.equal(expanded.total.monthly,44);assert.equal(expanded.pending,true);});
 
 test("public activation switch fails closed before any external request",async()=>{const {handler,calls}=setup({env:{ADVISOR_PUBLIC_ENABLED:undefined}});assert.equal((await handler(req())).status,503);assert.equal(calls.length,0);});
+
+test("natural short greeting is accepted; legacy and new history context work",async()=>{
+  const {handler,calls}=setup();
+  assert.equal((await handler(req({description:"Hi",history:[]}))).status,200);
+  const oldHistory=[{question:"Möchten Sie eine geführte Kundenanfrage?",answer:"Ja"}];
+  assert.equal((await handler(req({...input,history:oldHistory}))).status,200);
+  assert.deepEqual(JSON.parse(JSON.parse(calls.at(-1).opt.body).input).history,oldHistory);
+  const newHistory=[{...oldHistory[0],context:"Ich empfehle, Flächen und Anstrich vorab zu erfassen."}];
+  assert.equal((await handler(req({...input,history:newHistory}))).status,200);
+  assert.deepEqual(JSON.parse(JSON.parse(calls.at(-1).opt.body).input).history,newHistory);
+  const count=calls.length;
+  assert.equal((await handler(req({...input,history:[{...oldHistory[0],context:"x".repeat(501)}]}))).status,400);
+  assert.equal(calls.length,count);
+});
