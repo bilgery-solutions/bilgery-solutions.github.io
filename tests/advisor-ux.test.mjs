@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const engine=require('../assets/advisor-engine-inline-v2.js');
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const script=fs.readFileSync(new URL('../assets/website-advisor-chat-v7.js',import.meta.url),'utf8');
+const script=fs.readFileSync(new URL('../assets/website-advisor-chat-v8.js',import.meta.url),'utf8');
 
 // Deliberately small DOM adapter for controller integration. It exercises logic against
 // actual HTML identifiers, but does not claim to test browser rendering or CSS.

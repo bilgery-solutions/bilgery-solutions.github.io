@@ -52,3 +52,7 @@
 - Bei vorgeschlagenen zusätzlichen Funktionen soll der Berater die Entscheidung zunächst klären; Zustimmung, Ablehnung und bestehender Umfang werden berücksichtigt. Bei unklaren Anforderungen bleiben Preisrahmen vorläufig. Keine automatische Aufwertung bei ausreichend einfacher Website.
 - Der optionale vorherige Beratungskontext (höchstens 500 Zeichen) wird zusammen mit Frage und Antwort übertragen. Ältere Clients bleiben kompatibel; keine dauerhafte Gesprächsspeicherung. Unveränderte Quoten, API-Konfiguration, Einwilligung und Preisregeln.
 - Die Beratungsqualität ist modellabhängig und muss mit echten synthetischen Gesprächen überprüft werden; die Node-Tests prüfen die Integration und die technischen Grenzen, nicht die Qualität generierter Texte.
+
+## Beratung V8 – konkreter Kundennutzen und überzeugender Abschluss
+- Gesprächsdramaturgie: früh ein realistisches Wunsch-Szenario schildern, individuelle Engpässe ernst nehmen, keine künstliche Dringlichkeit und kein Upsell gegen den Bedarf. Sobald genug Informationen vorliegen, direkt eine Empfehlung anbieten. Im abschließenden Vorschlag ein kurzes, zusammenhängendes Beispiel ausschließlich bestätigter Funktionen.
+- Das bestehende strukturierte Ausgabeformat bleibt unverändert. Ein Entwurf mit zusätzlicher Kundenablauf-Struktur wurde wegen Timeouts nicht veröffentlicht. Die CTA führt zur persönlichen, unverbindlichen Abstimmung, nicht zur Auftragsannahme. Einwilligung, Preise, Kostenlimits und Datenspeicherung bleiben unverändert.
