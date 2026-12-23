@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const engine=require('../assets/advisor-engine-inline-v2.js');
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const script=fs.readFileSync(new URL('../assets/website-advisor-chat-v8.js',import.meta.url),'utf8');
+const script=fs.readFileSync(new URL('../assets/website-advisor-chat-v9.js',import.meta.url),'utf8');
 
 // Deliberately small DOM adapter for controller integration. It exercises logic against
 // actual HTML identifiers, but does not claim to test browser rendering or CSS.
@@ -64,9 +64,9 @@ class MockFormData extends Map{
 }
 const sample={industry:'craft',project:'relaunch',pages:'3',features:['qualify','quote'],custom:[],goals:['Telefonaufwand reduzieren'],summary:'Eine geführte Renovierungsanfrage erfasst notwendige Eckdaten.',question:'',options:[],feature_notes:[{feature:'qualify',detail:'Flächen und gewünschte Malerarbeiten erfassen.'},{feature:'quote',detail:'Ersten Kostenrahmen nach Preisregeln vorbereiten.'}]};
 function setup(responses=[]){
-  const root=parseAdvisor(),calls=[],submits=[];
+  const root=parseAdvisor(),calls=[],submits=[],metrics=[];
   const $=id=>root.querySelector('#'+id);
-  const win={BilgeryAdvisorEngine:engine,innerHeight:900,matchMedia:()=>({matches:true}),submitWeb3Forms:async(_form,data)=>{submits.push(data);}};
+  const win={BilgeryMetrics:{record:event=>metrics.push(event)},BilgeryAdvisorEngine:engine,innerHeight:900,matchMedia:()=>({matches:true}),submitWeb3Forms:async(_form,data)=>{submits.push(data);}};
   const ctx=vm.createContext({window:win,document:{getElementById:$,querySelectorAll:s=>root.querySelectorAll(s),createElement:t=>new Element(t),createTextNode:t=>new Element('#text',{},t)},console,AbortController,setTimeout,clearTimeout,FormData:MockFormData,
     fetch:async(_url,opt)=>{calls.push(JSON.parse(opt.body));const response=responses.shift();if(!response)throw Error('unexpected network request');return {ok:!response.status,status:response.status||200,json:async()=>({analysis:response})};}});
   vm.runInContext(script,ctx);
@@ -74,7 +74,7 @@ function setup(responses=[]){
   async function click(id){await $(id).fire('click');await settle();}
   async function change(id,value){const el=$(id);if(el.attrs.type==='checkbox')el.checked=value;else el.value=value;await el.fire('change');}
   async function start(text='Wir sind ein Malerbetrieb in Stuttgart und möchten mehr passende Anfragen.',agree=true){await fill('advisorDescription',text);await change('advisorAiConsent',agree);await click('advisorNext');}
-  return {$,calls,submits,fill,click,change,start,root};
+  return {$,calls,submits,metrics,fill,click,change,start,root};
 }
 async function settle(){await new Promise(r=>setImmediate(r));await new Promise(r=>setImmediate(r));}
 function actualStage(app,index){assert.equal(app.$('advisorStageCount').textContent,index+' / 3');assert.equal(app.root.querySelectorAll('[data-advisor-step]').filter(x=>!x.hidden).length,1);}
@@ -197,4 +197,22 @@ test('one visible message composer follows the actual conversation stage',async(
   assert.equal(a.$('advisorInputPane').hidden,true);assert.equal(a.$('advisorAnswerComposer').hidden,false);
   await a.$('advisorAiOptions').querySelector('button').fire('click');await settle();
   actualStage(a,2);assert.equal(a.$('advisorAnswerComposer').hidden,true);assert.equal(a.$('advisorRevisionPanel').hidden,false);
+});
+
+
+test('advisor statistics contain only predefined event names and confirmed sending counts',async()=>{
+  const a=setup([sample]);await a.start();actualStage(a,2);
+  assert.ok(a.metrics.includes('advisor_start'));assert.ok(a.metrics.includes('advisor_proposal'));
+  assert.ok(!a.metrics.includes('advisor_contact_sent'));
+  await a.click('advisorNext');assert.ok(a.metrics.includes('advisor_contact_open'));
+  await a.click('advisorNext');assert.ok(!a.metrics.includes('advisor_contact_sent'));
+  await a.fill('advisorName','Testperson');await a.fill('advisorEmail','test@example.invalid');await a.click('advisorNext');
+  assert.ok(a.metrics.includes('advisor_contact_sent'));
+  assert.ok(a.metrics.every(v=>['advisor_start','advisor_proposal','advisor_contact_open','advisor_contact_sent'].includes(v)));
+});
+test('declining AI consent without starting manual planning does not record an advisor start',async()=>{
+  const a=setup();await a.start('Eine neue Website für einen Betrieb.',false);
+  assert.deepEqual(a.metrics,[]);
+  await a.click('advisorManual');
+  assert.ok(a.metrics.includes('advisor_start'));assert.ok(a.metrics.includes('advisor_proposal'));
 });

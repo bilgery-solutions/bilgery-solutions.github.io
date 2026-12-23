@@ -2849,7 +2849,8 @@ dialog:focus{outline:none}
 </script>
 <link rel="stylesheet" href="/assets/website-advisor-chat-v6.css">
 <script src="/assets/advisor-engine-inline-v2.js" defer></script>
-<script src="/assets/website-advisor-chat-v8.js" defer></script>
+<script src="/assets/website-metrics-v1.js" defer></script>
+<script src="/assets/website-advisor-chat-v9.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
@@ -3055,7 +3056,7 @@ dialog:focus{outline:none}
     </div>
 
     <div class="demo-grid">
-      <a class="demo-card" href="/demos/malerwerk/" aria-labelledby="demo-maler-title">
+      <a class="demo-card" href="/demos/malerwerk/" data-metric="demo_craft_click" aria-labelledby="demo-maler-title">
         <div class="demo-visual" aria-hidden="true">
           <div class="demo-browser">
             <div class="demo-browser-bar"><span class="demo-browser-dots"><i></i><i></i><i></i></span><span class="demo-browser-url">Malerwerk am Park · Website</span></div>
@@ -3077,7 +3078,7 @@ dialog:focus{outline:none}
         </div>
       </a>
 
-      <a class="demo-card" href="/demos/hausverwaltung/" aria-labelledby="demo-verwaltung-title">
+      <a class="demo-card" href="/demos/hausverwaltung/" data-metric="demo_property_click" aria-labelledby="demo-verwaltung-title">
         <div class="demo-visual" aria-hidden="true">
           <div class="demo-browser">
             <div class="demo-browser-bar"><span class="demo-browser-dots"><i></i><i></i><i></i></span><span class="demo-browser-url">Quartier am Park · Website</span></div>
@@ -3439,6 +3440,7 @@ async function submitWeb3Forms(form, data = new FormData(form), signal){
 
     try{
       await submitWeb3Forms(form);
+      window.BilgeryMetrics?.record("contact_form_sent");
       form.hidden = true;
       success.hidden = false;
       form.reset();
@@ -3532,8 +3534,9 @@ E-Mail: <a href="mailto:info@bilgery-solutions.de">info@bilgery-solutions.de</a>
 <h3>4. Extern eingebundenes Hero-Bild (Unsplash)</h3>
 <p>Das Hintergrundbild im Kopfbereich wird derzeit technisch vom Bilddienst Unsplash geladen. Beim Abruf kann Ihre IP-Adresse an Unsplash, Inc., 1240 20 Ave SE, Suite 301, Calgary, AB T2G 1M8, Kanada, übermittelt werden. Unsplash beschreibt unter anderem die Verarbeitung von Geräte-, Standort- und Server-Log-Informationen. Rechtsgrundlage der Einbindung ist unser berechtigtes Interesse an einer ansprechenden und performanten Darstellung der Website gemäß Art. 6 Abs. 1 lit. f DSGVO. Für die finale Produktionsversion empfehlen wir, das Bild lokal auszuliefern, damit dieser externe Abruf entfällt.</p>
 
-<h3>5. Keine Analyse- oder Marketing-Cookies</h3>
-<p>Auf dieser Website setzen wir derzeit keine eigenen Analyse-, Marketing- oder Profiling-Dienste ein. Es werden von uns keine Tracking-Cookies zu Werbe- oder Analysezwecken gesetzt. Soweit technisch eingebundene Drittanbieter eigene Datenverarbeitungen vornehmen, gelten ergänzend deren Datenschutzhinweise.</p>
+<h3>5. Datensparsame Website-Statistik ohne Analyse-Cookies</h3>
+<p>Um die Website und den Anfrageprozess zu verbessern, verwenden wir eine eigene aggregierte Ereignisstatistik. Sie zählt pro Kalendertag Aufrufe dieser Hauptseite, Klicks auf die Demo-Links, Beginn und Abschluss einer Beratung, Öffnen des Anfrageformulars sowie erfolgreich abgeschickte Anfragen. Es werden ausschließlich der Ereignistyp, der Kalendertag und die Anzahl gespeichert. Wir erfassen hierfür keine Gesprächsinhalte, Kontaktangaben, Besucherkennungen, individuellen Verlauf, Herkunftsseite oder vollständigen URLs. Die Statistik setzt keine Cookies und liest keinen lokalen Browserspeicher aus; eine Wiedererkennung über Seitenaufrufe hinweg findet nicht statt.</p>
+<p>Die Ereignisse werden an eine Funktion unseres Dienstleisters Supabase (Projektregion Frankfurt am Main) gesendet. Beim technisch notwendigen Verbindungsaufbau können IP-Adresse und technische Verbindungsinformationen durch beteiligte Infrastrukturdienste verarbeitet und in deren technischen Protokollen erfasst werden. Unsere Statistikdatenbank speichert keine IP-Adressen oder individuellen technischen Protokolle. Zweck ist die aggregierte Auswertung und Verbesserung des Anfrageprozesses; hinsichtlich einer etwaigen personenbezogenen technischen Verarbeitung stützen wir uns auf unser berechtigtes Interesse an einer datensparsamen Website-Optimierung (Art. 6 Abs. 1 lit. f DSGVO). Die aggregierten Zähler werden bei der nächsten Nutzung nach Ablauf von 365 Kalendertagen gelöscht. Wenn der Browser die Signale Do Not Track oder Global Privacy Control an die Statistikfunktion übermittelt, wird dort kein Ereignis gespeichert. Ihre Widerspruchsmöglichkeiten finden Sie unter „Ihre Rechte“.</p>
 
 <h3>6. Speicherdauer</h3>
 <p>Wir speichern personenbezogene Daten nur so lange, wie dies zur Bearbeitung der jeweiligen Anfrage und zur Erfüllung gesetzlicher Aufbewahrungspflichten erforderlich ist. Entfällt der Verarbeitungszweck und bestehen keine gesetzlichen Pflichten oder berechtigten Gründe für eine weitere Speicherung, werden die Daten gelöscht.</p>
