@@ -2,7 +2,7 @@ import test from "node:test";import assert from "node:assert/strict";import fs f
 const require=createRequire(import.meta.url),core=require("../assets/concept-focus-v1.js");
 const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8"),js=fs.readFileSync(new URL("../assets/concept-focus-v1.js",import.meta.url),"utf8");
 test("proof, offers and consultation are presented in that order; check is optional",()=>{
- const sequence=['id="demos"','id="angebot"','id="wirtschaftlichkeit"','id="ablauf"','id="website-check"','id="website-berater"','id="faq"','id="kontakt"'].map(x=>html.indexOf(x));
+ const sequence=['id="demos"','id="angebot"','id="wirtschaftlichkeit"','id="ablauf"','id="website-berater"','id="website-check"','id="faq"','id="kontakt"'].map(x=>html.indexOf(x));
  assert.ok(sequence.every((v,i)=>v>=0&&(i===0||v>sequence[i-1])));
  assert.match(html,/<details class="wc-shell focus-check-disclosure" id="wc-disclosure">/);
  assert.ok(!html.includes('id="wc-preview"'));
@@ -31,4 +31,15 @@ test("local controls update, reset and transfer a draft only upon explicit conta
  assert.equal($("simpleMessage").value,"");$("roi-contact").fire("click");assert.match($("simpleMessage").value,/30 Vorgänge/);
  $("simpleMessage").value="Vorhandener Entwurf";$("roi-contact").fire("click");assert.equal($("simpleMessage").value,"Vorhandener Entwurf");
  $("roi-reset").fire("click");assert.equal($("roi-volume").value,15);
+});
+
+test("homepage previews use actual hero artwork and primary content is visible without animation",()=>{
+ assert.match(html,/class="demo-preview demo-preview--paint"[\s\S]*?src="\/demos\/assets\/malerwerk-hero\.webp"/);
+ assert.match(html,/class="demo-preview demo-preview--property"[\s\S]*?src="\/demos\/assets\/makler-hero\.webp"/);
+ const body=html.slice(html.indexOf("<body>"));
+ assert.doesNotMatch(body,/class="[^"]*\breveal\b[^"]*"/);
+ assert.doesNotMatch(body,/new IntersectionObserver\(/);
+ const process=body.slice(body.indexOf('id="ablauf"'),body.indexOf('<section id="website-berater"'));
+ assert.equal((process.match(/class="flow-step"/g)||[]).length,3);
+ assert.match(body,/class="contact-person"[\s\S]*?Dominik Bilgery/);
 });

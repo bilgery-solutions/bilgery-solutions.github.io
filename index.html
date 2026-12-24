@@ -2962,17 +2962,62 @@ dialog:focus{outline:none}
 <script src="/assets/website-check-v2.js" defer></script>
 <link rel="stylesheet" href="/assets/concept-focus-v1.css">
 <script src="/assets/concept-focus-v1.js" defer></script>
+
+<style>
+/* Homepage refinement: truthful previews, compact process, immediate readability. */
+.demo-preview{display:block;position:relative;isolation:isolate;aspect-ratio:1.92;background:#222b25;color:#fff;--preview-accent:#b94a28}
+.demo-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.demo-preview::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,16,14,.91),rgba(16,16,14,.66) 49%,rgba(16,16,14,.08) 100%)}
+.demo-preview--property::before{background:linear-gradient(90deg,rgba(17,34,27,.91),rgba(17,34,27,.6) 52%,rgba(17,34,27,.10))}
+.demo-preview-copy{position:relative;background:transparent;color:#fff;height:100%;width:74%;padding:clamp(.65rem,2.4vw,1.65rem);justify-content:center;align-items:flex-start}
+.demo-preview-brand{font-size:clamp(.57rem,1vw,.8rem);letter-spacing:.065em;text-transform:uppercase;line-height:1.2}
+.demo-preview-headline{font-size:clamp(1.05rem,2.45vw,2rem);line-height:1.03;max-width:14ch;letter-spacing:-.04em}
+.demo-preview--paint .demo-preview-headline{font-family:Arial,Helvetica,sans-serif;font-weight:700}
+.demo-preview--property .demo-preview-headline{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+.demo-preview-cta{background:#b94a28;color:#fff;max-width:100%;white-space:normal}
+.demo-preview--property .demo-preview-cta{background:#f4ead8;color:#152720}
+.site-arrow{display:inline-block;position:relative;width:14px;height:14px;flex:0 0 14px;vertical-align:middle}
+.site-arrow::before{content:"";position:absolute;left:1px;right:2px;top:6px;border-top:1.5px solid currentColor}
+.site-arrow::after{content:"";position:absolute;right:1px;top:3px;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.demo-card:hover .demo-card-cta .site-arrow{transform:translateX(3px)}
+#ablauf.section-process{padding:clamp(2.5rem,4vw,4rem) 0}
+#ablauf .section-head{margin-bottom:1.5rem}
+#ablauf .section-head h2{max-width:none;font-size:clamp(2.1rem,3.8vw,3.35rem)}
+#ablauf .section-head p{margin-top:.7rem;max-width:46rem}
+#ablauf .process-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#ablauf .flow-step{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:.45rem;min-height:0;padding:1.25rem 1.25rem 1.25rem 0;border:0}
+#ablauf .flow-step+.flow-step{border-left:1px solid var(--line);padding-left:1.25rem}
+#ablauf .flow-step-content h3{font-size:1.1rem;margin:0 0 .35rem;line-height:1.25}
+#ablauf .flow-step-content p{font-size:.92rem;line-height:1.55}
+#ablauf .flow-step-number{font-weight:600;letter-spacing:.035em;color:#68747d;padding:0}
+#ablauf .process-note{margin-top:1rem}
+#website-check.wc-section{padding:clamp(1.5rem,3vw,2.75rem) 0;background:#fff}
+.contact-person{margin-top:1.8rem;display:grid;gap:.25rem;font-size:.86rem;line-height:1.5;color:var(--text)}
+.contact-person strong{color:var(--ink);font-size:1rem;font-weight:650}
+.contact-person a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;width:fit-content;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:780px){
+.demo-preview-copy{padding:clamp(.65rem,3.5vw,1.3rem)}
+.demo-preview-headline{font-size:clamp(1.05rem,4.4vw,1.9rem)}
+.demo-preview-brand{font-size:clamp(.54rem,1.9vw,.9rem)}
+#ablauf .process-flow{grid-template-columns:1fr}
+#ablauf .flow-step{display:grid;grid-template-columns:24px minmax(0,1fr);gap:.65rem;padding:1rem 0}
+#ablauf .flow-step+.flow-step{border-left:0;border-top:1px solid var(--line);padding-left:0}
+#ablauf .flow-step-number{padding-top:.25rem}
+}
+@media(max-width:360px){.demo-preview-copy{width:80%;padding:.55rem}.demo-preview-headline{font-size:1.02rem}.demo-preview-cta{font-size:.51rem}}
+@media(prefers-reduced-motion:reduce){.demo-card:hover .demo-card-cta .site-arrow{transform:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
 <main id="top">
   <span id="main-content" tabindex="-1"></span>
-<section class="hero"><div class="hero-shell"><div class="hero-stage reveal"><header class="hero-nav"><a class="brand" href="#top" aria-label="Bilgery Solutions"><strong>BILGERY</strong><span>SOLUTIONS</span></a><nav class="nav-links" aria-label="Hauptnavigation">
+<section class="hero"><div class="hero-shell"><div class="hero-stage"><header class="hero-nav"><a class="brand" href="#top" aria-label="Bilgery Solutions"><strong>BILGERY</strong><span>SOLUTIONS</span></a><nav class="nav-links" aria-label="Hauptnavigation">
       <a href="#demos">Beispiele</a>
       <a href="#angebot">Preise</a>
       <a href="#kontakt">Kontakt</a>
-      <a class="nav-cta" href="#website-berater">Website planen ↗</a>
-    </nav></header><div class="hero-content"><div class="hero-copy"><div class="hero-kicker">Professionelle Websites · Stuttgart</div><h1><span class="hero-line">Websites, die</span><span class="hero-line">neue Kunden</span><span class="hero-line">gewinnen.</span></h1><p>Professionelle Websites, die überzeugen. Intelligente Websites, die zusätzlich Anfragen qualifizieren, Angebote vorbereiten und Ihnen Arbeit abnehmen.</p><div class="hero-actions"><a class="hero-btn" href="#website-berater">Website kostenlos planen <span aria-hidden="true">→</span></a><a class="hero-link" href="#demos">Intelligente Website erleben <span aria-hidden="true">↗</span></a></div><p class="hero-advisor-note">Individuell entwickelt in Stuttgart. Unverbindlich und persönlich.</p></div></div></div></div></section>
+      <a class="nav-cta" href="#website-berater">Website planen <span class="site-arrow" aria-hidden="true"></span></a>
+    </nav></header><div class="hero-content"><div class="hero-copy"><div class="hero-kicker">Professionelle Websites · Stuttgart</div><h1><span class="hero-line">Websites, die</span><span class="hero-line">neue Kunden</span><span class="hero-line">gewinnen.</span></h1><p>Professionelle Websites für Ihren Betrieb. Auf Wunsch erfasst Ihre Website Kundenanfragen gezielt, klärt Rückfragen und bereitet Angebote vor.</p><div class="hero-actions"><a class="hero-btn" href="#website-berater">Website kostenlos planen <span class="site-arrow" aria-hidden="true"></span></a><a class="hero-link" href="#demos">Intelligente Website erleben <span class="site-arrow" aria-hidden="true"></span></a></div><p class="hero-advisor-note">Individuell entwickelt in Stuttgart. Unverbindlich und persönlich.</p></div></div></div></div></section>
 
 
 <section class="section section-demos" id="demos" aria-labelledby="demos-title">
@@ -2993,9 +3038,9 @@ dialog:focus{outline:none}
               <div class="demo-preview-copy">
                 <span class="demo-preview-brand">Malerwerk am Park</span>
                 <span class="demo-preview-headline">Handwerk, das Räume verändert.</span>
-                <span class="demo-preview-cta">Preisrahmen ermitteln ↗</span>
+                <span class="demo-preview-cta">Preisrahmen ermitteln</span>
               </div>
-              <img src="/demos/assets/malerwerk.jpg" width="768" height="1024" alt="" loading="lazy" decoding="async">
+              <img src="/demos/assets/malerwerk-hero.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
             </div>
           </div>
         </div>
@@ -3003,7 +3048,7 @@ dialog:focus{outline:none}
           <span class="demo-card-category">Handwerk</span>
           <h3 id="demo-maler-title">Intelligente Angebotserstellung</h3>
           <p>Ihre Kunden beschreiben ihr Vorhaben und erhalten einen ersten Preisrahmen. Sie bekommen eine strukturierte Anfrage statt einer unklaren Nachricht.</p>
-          <span class="demo-card-cta">Demo ausprobieren <span aria-hidden="true">↗</span></span>
+          <span class="demo-card-cta">Demo ausprobieren <span class="site-arrow" aria-hidden="true"></span></span>
         </div>
       </a>
 
@@ -3015,7 +3060,7 @@ dialog:focus{outline:none}
               <div class="demo-preview-copy">
                 <span class="demo-preview-brand">Lindenwerk Immobilien</span>
                 <span class="demo-preview-headline">Ein Zuhause. Ein neuer Anfang.</span>
-                <span class="demo-preview-cta">Verkauf vorbereiten →</span>
+                <span class="demo-preview-cta">Verkauf vorbereiten</span>
               </div>
               <img src="/demos/assets/makler-hero.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">
             </div>
@@ -3025,29 +3070,29 @@ dialog:focus{outline:none}
           <span class="demo-card-category">Immobilienmakler</span>
           <h3 id="demo-makler-title">Intelligente Verkaufsberatung</h3>
           <p>Eigentümer erfassen die wichtigsten Objektdaten im Dialog. Sie erhalten ein vorbereitetes Objektprofil und sparen sich erste Rückfragen.</p>
-          <span class="demo-card-cta">Demo ausprobieren <span aria-hidden="true">↗</span></span>
+          <span class="demo-card-cta">Demo ausprobieren <span class="site-arrow" aria-hidden="true"></span></span>
         </div>
       </a>
     </div>
     <p class="demo-disclosure">Fiktive Unternehmen und Beispieldaten. Die Demos senden keine echten Anfragen.</p>
     <div class="demo-branch-links" aria-label="Angebote für Ihre Branche">
-      <a href="/websites-fuer-handwerker/">Websites für Handwerker <span aria-hidden="true">→</span></a>
-      <a href="/websites-fuer-immobilienmakler/">Websites für Immobilienmakler <span aria-hidden="true">→</span></a>
-      <a href="/websites-fuer-hausverwaltungen/">Websites für Hausverwaltungen <span aria-hidden="true">→</span></a>
+      <a href="/websites-fuer-handwerker/">Websites für Handwerker <span class="site-arrow" aria-hidden="true"></span></a>
+      <a href="/websites-fuer-immobilienmakler/">Websites für Immobilienmakler <span class="site-arrow" aria-hidden="true"></span></a>
+      <a href="/websites-fuer-hausverwaltungen/">Websites für Hausverwaltungen <span class="site-arrow" aria-hidden="true"></span></a>
     </div>
   </div>
 </section>
 
 <section class="section offer-section-light" id="angebot" aria-labelledby="offerHeading">
   <div class="wrap">
-    <span class="eyebrow reveal">Angebote</span>
-    <div class="offer-plans-head reveal">
+    <span class="eyebrow">Angebote</span>
+    <div class="offer-plans-head">
       <h2 id="offerHeading">Zwei Angebote. Klare Preise.</h2>
       <p>Sie entscheiden: Ein professioneller Auftritt oder zusätzlich eine Website, die einen konkreten Geschäftsprozess für Sie übernimmt.</p>
     </div>
 
     <div class="offer-plans">
-      <article class="offer-plan reveal" aria-labelledby="offerProfessional">
+      <article class="offer-plan" aria-labelledby="offerProfessional">
         <h3 id="offerProfessional">Professionelle Website</h3>
         <p class="offer-plan-description">Für Unternehmen, die professionell auftreten und neue Kunden gewinnen möchten.</p>
         <div class="offer-plan-price"><span class="offer-price-amount">1.290 €</span><span class="offer-price-unit">einmalig netto</span></div>
@@ -3059,11 +3104,11 @@ dialog:focus{outline:none}
           <li><span>Kontaktformular für Kundenanfragen</span></li>
           <li><span>Hosting und technische Wartung</span></li>
         </ul>
-        <a class="offer-plan-cta" href="#website-berater" data-advisor-preference="professional"><span>Website planen</span><span aria-hidden="true">→</span></a>
+        <a class="offer-plan-cta" href="#website-berater" data-advisor-preference="professional"><span>Website planen</span><span class="site-arrow" aria-hidden="true"></span></a>
         <div class="offer-plan-link-slot" aria-hidden="true"></div>
       </article>
 
-      <article class="offer-plan offer-plan-intelligent reveal" aria-labelledby="offerIntelligent">
+      <article class="offer-plan offer-plan-intelligent" aria-labelledby="offerIntelligent">
         <h3 id="offerIntelligent">Intelligente Website</h3>
         <p class="offer-plan-description">Für Unternehmen, die zusätzlich Routineaufgaben automatisieren möchten.</p>
         <div class="offer-plan-price"><span class="offer-price-amount">2.490 €</span><span class="offer-price-unit">einmalig netto</span></div>
@@ -3075,13 +3120,13 @@ dialog:focus{outline:none}
           <li><span>Strukturierte Übergabe an Ihren Betrieb</span></li>
           <li><span>Technischer Betrieb der vereinbarten Funktion</span></li>
         </ul>
-        <a class="offer-plan-cta" href="#website-berater" data-advisor-preference="intelligent"><span>Intelligente Website planen</span><span aria-hidden="true">→</span></a>
-        <div class="offer-plan-link-slot"><a class="offer-plan-link" href="#demos">Live-Beispiele ansehen ↗</a></div>
+        <a class="offer-plan-cta" href="#website-berater" data-advisor-preference="intelligent"><span>Intelligente Website planen</span><span class="site-arrow" aria-hidden="true"></span></a>
+        <div class="offer-plan-link-slot"><a class="offer-plan-link" href="#demos">Live-Beispiele ansehen <span class="site-arrow" aria-hidden="true"></span></a></div>
       </article>
     </div>
     <p class="offer-plans-terms">Angebote für Unternehmen. Alle Preise netto zzgl. gesetzlicher Umsatzsteuer. Die monatlichen Kosten gelten ab Veröffentlichung für den vereinbarten technischen Betrieb. Zusätzliche Seiten, Funktionen, externe Dienste und individuelle Änderungen außerhalb des Standardumfangs werden vorab separat vereinbart.</p>
     <details class="focus-roi" id="wirtschaftlichkeit">
-      <summary class="focus-disclosure"><span><strong>Lohnt sich die intelligente Website für Sie?</strong><small>Mehrpreis: 1.200 € einmalig + 15 €/Monat. Prüfen Sie mit Ihren Zahlen, ob sich das rechnet.</small></span><span class="focus-plus" aria-hidden="true">+</span></summary>
+      <summary class="focus-disclosure"><span><strong>Lohnt sich die intelligente Website für Sie?</strong><small>Rechnen Sie mit dem tatsächlichen Zeitaufwand in Ihrem Betrieb.</small></span><span class="focus-plus" aria-hidden="true">+</span></summary>
       <div class="focus-roi-grid">
         <div class="focus-roi-inputs">
           <p>Rechnen Sie mit Ihren eigenen Annahmen – wie oft kommt ein Vorgang vor, wie viel Zeit könnte die Website dabei sparen?</p>
@@ -3097,7 +3142,7 @@ dialog:focus{outline:none}
           <div class="focus-roi-stat"><span>Mehrkosten im ersten Jahr*</span><strong>1.380 €</strong></div>
           <div class="focus-roi-stat focus-payback"><span>Rechnerische Amortisation</span><strong id="roi-payback">11 Monate</strong></div>
           <p id="roi-note" class="focus-roi-note">Die Rechnung basiert auf den eingestellten Annahmen.</p>
-          <a id="roi-contact" class="focus-roi-cta" href="#kontakt">Potenzial persönlich besprechen →</a>
+          <a id="roi-contact" class="focus-roi-cta" href="#kontakt">Potenzial persönlich besprechen <span class="site-arrow" aria-hidden="true"></span></a>
         </div>
         <p class="focus-roi-fine">*Vergleich der beiden Basisangebote: 1.200 € einmalig + 15 €/Monat Mehrpreis, netto. Zusätzliche Funktionen und externe Dienste können hinzukommen. Der Zeitwert ist keine garantierte Kosteneinsparung; ein tatsächlicher Nutzen hängt vom Betrieb, der Nutzung und dem real erreichten Zeitgewinn ab. Ihre Eingaben werden lokal berechnet und nur bei einer ausdrücklich gesendeten Kontaktanfrage übermittelt.</p>
       </div>
@@ -3109,103 +3154,40 @@ dialog:focus{outline:none}
 <section class="section section-process" id="ablauf">
   <span id="leistungen" class="anchor-target" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="section-head section-head-wide reveal">
+    <div class="section-head section-head-wide">
       <span class="eyebrow">Persönliche Zusammenarbeit</span>
       <h2>Von der Idee zur fertigen Website.</h2>
       <p>Ich begleite Sie persönlich vom ersten Gespräch bis zum Start Ihrer Website. Sie sprechen direkt mit demjenigen, der Ihr Projekt konzipiert und entwickelt.</p>
     </div>
 
     <div class="process-flow">
-      <article class="flow-step reveal">
+      <article class="flow-step">
         <div class="flow-step-number">01</div>
         <div class="flow-step-content">
           <h3>Kennenlernen</h3>
-          <p>Gemeinsam klären wir, was Ihre Website leisten soll.</p>
+          <p>Wir klären Ihre Ziele, Anforderungen und den passenden Projektumfang.</p>
         </div>
       </article>
-
-      <article class="flow-step reveal">
+      <article class="flow-step">
         <div class="flow-step-number">02</div>
         <div class="flow-step-content">
-          <h3>Konzept & Inhalte</h3>
-          <p>Wir entwickeln Struktur und Inhalte passend zu Ihrer Zielgruppe.</p>
+          <h3>Konzept & Umsetzung</h3>
+          <p>Ich entwickle Design, Inhalte und Funktionen für Ihre Zielgruppe.</p>
         </div>
       </article>
-
-      <article class="flow-step reveal">
+      <article class="flow-step">
         <div class="flow-step-number">03</div>
         <div class="flow-step-content">
-          <h3>Design & Entwicklung</h3>
-          <p>Ihre Website entsteht individuell, mobiloptimiert und technisch sauber.</p>
-        </div>
-      </article>
-
-      <article class="flow-step reveal">
-        <div class="flow-step-number">04</div>
-        <div class="flow-step-content">
-          <h3>Feedback & Launch</h3>
-          <p>Sie geben Ihr Feedback. Wir testen und veröffentlichen Ihre Website.</p>
+          <h3>Feedback & Veröffentlichung</h3>
+          <p>Wir stimmen die Website ab, testen sie und bringen sie online.</p>
         </div>
       </article>
     </div>
 
-    <div class="process-note reveal">
+    <div class="process-note">
       <strong>Dominik Bilgery</strong>
       <span>Geschäftsführer · Ihr direkter Ansprechpartner in Stuttgart</span>
     </div>
-  </div>
-</section>
-
-<section id="website-check" class="section wc-section focus-check" aria-labelledby="wc-toggle-title">
-  <div class="wrap">
-    <details class="wc-shell focus-check-disclosure" id="wc-disclosure"><summary class="focus-disclosure"><span><strong id="wc-toggle-title">Sie haben bereits eine Website?</strong><small>Optional: kostenlos prüfen, was sich verbessern lässt.</small></span><span class="focus-plus" aria-hidden="true">+</span></summary>
-      <div class="focus-check-inner">
-      <div class="wc-intro">
-        <div class="wc-copy">
-          <h3 id="wc-title">Was steckt noch in Ihrer Website?</h3>
-          <p>Sie erhalten eine Einschätzung öffentlich auffindbarer Inhalte und konkrete Ideen für Ihre Website.</p>
-          
-        </div>
-        <div class="wc-entry">
-          <form id="wc-form" novalidate>
-            <label for="wc-url">Ihre bestehende Website</label>
-            <div class="wc-url-wrap"><span aria-hidden="true">↗</span><input id="wc-url" type="text" inputmode="url" autocomplete="url" maxlength="253" placeholder="www.ihr-unternehmen.de" required></div>
-            <p class="wc-input-note">Nur die öffentliche Domain Ihrer Unternehmenswebsite – keine Unterseiten, Login-Links oder vertraulichen Angaben.</p>
-            <label class="wc-consent"><input id="wc-agree" type="checkbox" required><span>Ich willige ein, dass die Domain zur Prüfung über Supabase an OpenAI und Google PageSpeed Insights übermittelt wird. <a href="/datenschutz/">Datenschutz</a></span></label>
-            <button type="submit" class="wc-primary" id="wc-submit">Meine Website analysieren <span aria-hidden="true">→</span></button>
-            <p class="wc-meta">Kostenlos · Unverbindlich · Keine Kontaktdaten</p>
-          </form>
-          <div class="wc-status" id="wc-status" role="status" aria-live="polite"></div>
-          <a class="wc-fallback" href="#website-berater">Noch keine Website? Direkt planen →</a>
-        </div>
-      </div>
-      <div id="wc-loading" class="wc-loading" hidden role="status"><span class="wc-spinner" aria-hidden="true"></span><div><strong>Ihr Webauftritt wird geprüft.</strong><p>Wir recherchieren öffentlich auffindbare Inhalte und fragen mobile Labormesswerte ab. Das kann bis zu einer Minute dauern.</p></div></div>
-      <div id="wc-report" class="wc-report" hidden tabindex="-1" aria-labelledby="wc-report-title">
-        <div class="wc-report-head"><div class="wc-domain"><span class="wc-domain-icon" aria-hidden="true">↗</span><div><span class="wc-kicker" id="wc-host"></span><h3 id="wc-report-title">Ihr Website-Check</h3></div></div><a href="#wc-contact" class="wc-jump">Persönlich besprechen →</a></div>
-        <div class="wc-report-summary" id="wc-summary"></div>
-        <div id="wc-content-block" class="wc-content-block">
-          <div class="wc-block-head"><h4>Was wir auf Ihrem Auftritt erkannt haben</h4><span>KI-Einschätzung · öffentliche Quellen</span></div>
-          <div id="wc-findings" class="wc-findings"></div>
-          <p class="wc-fine">Inhaltliche Einschätzung aus auffindbaren Seiten; keine vollständige Design-, Funktions- oder Rechtsprüfung.</p>
-        </div>
-        <div id="wc-ideas-block" class="wc-ideas-block" hidden>
-          <div class="wc-block-head"><h4>So könnte Ihre Website mehr für Sie übernehmen</h4><span>Individuelle Vorschläge zur Diskussion</span></div>
-          <div class="wc-ideas" id="wc-ideas"></div>
-          <a id="wc-advisor" class="focus-text-link" href="#website-berater">Diese Ideen im Berater konkretisieren →</a>
-        </div>
-        <details class="wc-scores-block focus-technical" id="wc-technical">
-          <summary class="focus-disclosure"><span><strong>Technischer Eindruck</strong><small id="wc-tech-subtitle">Mobile Labormessung · Google Lighthouse</small></span><span class="focus-plus" aria-hidden="true">+</span></summary>
-          <div class="wc-scores" id="wc-scores"></div>
-          <div id="wc-technical-notes" class="wc-technical-notes"></div>
-          <p class="wc-fine">Momentaufnahme der Startseite unter simulierten Mobilbedingungen. Keine Aussage über echte Nutzer, Google-Ranking oder vollständige Barrierefreiheit.</p>
-        </details>
-        <div id="wc-contact" class="wc-contact">
-          <div><h4>Lassen Sie uns die passenden Ideen gemeinsam prüfen.</h4><p>Ich prüfe die Ergebnisse persönlich mit Ihnen und gebe Ihnen eine Einschätzung zu sinnvollen Funktionen, Aufwand und Preisrahmen.</p><div class="wc-owner"><span aria-hidden="true">DB</span><div><strong>Dominik Bilgery</strong><small>Geschäftsführer · Ihr direkter Ansprechpartner</small></div></div></div>
-          <div><form id="wc-contact-form" novalidate><div class="wc-contact-passed"><strong>Ihr Website-Check liegt bereits vor.</strong><small>Domain und ausgewählte Analyseergebnisse werden mit Ihrer Anfrage übermittelt.</small></div><input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off"><div class="wc-fields"><div><label for="wc-name">Ihr Name</label><input id="wc-name" name="Name" maxlength="120" autocomplete="name" required></div><div><label for="wc-email">Ihre E-Mail</label><input id="wc-email" name="email" type="email" maxlength="254" autocomplete="email" required></div></div><button id="wc-contact-submit" type="submit" class="wc-primary">Kostenlose Einschätzung anfragen <span aria-hidden="true">→</span></button><p class="wc-fine">Unverbindlich. Kontaktdaten und Check-Ergebnisse werden erst beim Absenden über Web3Forms an Bilgery Solutions übermittelt, nicht an die KI. <a href="/datenschutz/">Datenschutz</a></p><p id="wc-contact-status" class="wc-status" role="status"></p></form><div id="wc-contact-success" class="wc-success" hidden role="status"><strong>Vielen Dank für Ihre Anfrage!</strong><p>Ich melde mich persönlich bei Ihnen.</p></div></div>
-        </div>
-      </div>
-      </div>
-    </details>
   </div>
 </section>
 
@@ -3393,46 +3375,99 @@ dialog:focus{outline:none}
   </div>
 </section>
 
+<section id="website-check" class="section wc-section focus-check" aria-labelledby="wc-toggle-title">
+  <div class="wrap">
+    <details class="wc-shell focus-check-disclosure" id="wc-disclosure"><summary class="focus-disclosure"><span><strong id="wc-toggle-title">Sie haben bereits eine Website?</strong><small>Optional: kostenlos prüfen, was sich verbessern lässt.</small></span><span class="focus-plus" aria-hidden="true">+</span></summary>
+      <div class="focus-check-inner">
+      <div class="wc-intro">
+        <div class="wc-copy">
+          <h3 id="wc-title">Was steckt noch in Ihrer Website?</h3>
+          <p>Sie erhalten eine Einschätzung öffentlich auffindbarer Inhalte und konkrete Ideen für Ihre Website.</p>
+          
+        </div>
+        <div class="wc-entry">
+          <form id="wc-form" novalidate>
+            <label for="wc-url">Ihre bestehende Website</label>
+            <div class="wc-url-wrap"><span aria-hidden="true">↗</span><input id="wc-url" type="text" inputmode="url" autocomplete="url" maxlength="253" placeholder="www.ihr-unternehmen.de" required></div>
+            <p class="wc-input-note">Nur die öffentliche Domain Ihrer Unternehmenswebsite – keine Unterseiten, Login-Links oder vertraulichen Angaben.</p>
+            <label class="wc-consent"><input id="wc-agree" type="checkbox" required><span>Ich willige ein, dass die Domain zur Prüfung über Supabase an OpenAI und Google PageSpeed Insights übermittelt wird. <a href="/datenschutz/">Datenschutz</a></span></label>
+            <button type="submit" class="wc-primary" id="wc-submit">Meine Website analysieren <span aria-hidden="true">→</span></button>
+            <p class="wc-meta">Kostenlos · Unverbindlich · Keine Kontaktdaten</p>
+          </form>
+          <div class="wc-status" id="wc-status" role="status" aria-live="polite"></div>
+          <a class="wc-fallback" href="#website-berater">Noch keine Website? Direkt planen →</a>
+        </div>
+      </div>
+      <div id="wc-loading" class="wc-loading" hidden role="status"><span class="wc-spinner" aria-hidden="true"></span><div><strong>Ihr Webauftritt wird geprüft.</strong><p>Wir recherchieren öffentlich auffindbare Inhalte und fragen mobile Labormesswerte ab. Das kann bis zu einer Minute dauern.</p></div></div>
+      <div id="wc-report" class="wc-report" hidden tabindex="-1" aria-labelledby="wc-report-title">
+        <div class="wc-report-head"><div class="wc-domain"><span class="wc-domain-icon" aria-hidden="true">↗</span><div><span class="wc-kicker" id="wc-host"></span><h3 id="wc-report-title">Ihr Website-Check</h3></div></div><a href="#wc-contact" class="wc-jump">Persönlich besprechen →</a></div>
+        <div class="wc-report-summary" id="wc-summary"></div>
+        <div id="wc-content-block" class="wc-content-block">
+          <div class="wc-block-head"><h4>Was wir auf Ihrem Auftritt erkannt haben</h4><span>KI-Einschätzung · öffentliche Quellen</span></div>
+          <div id="wc-findings" class="wc-findings"></div>
+          <p class="wc-fine">Inhaltliche Einschätzung aus auffindbaren Seiten; keine vollständige Design-, Funktions- oder Rechtsprüfung.</p>
+        </div>
+        <div id="wc-ideas-block" class="wc-ideas-block" hidden>
+          <div class="wc-block-head"><h4>So könnte Ihre Website mehr für Sie übernehmen</h4><span>Individuelle Vorschläge zur Diskussion</span></div>
+          <div class="wc-ideas" id="wc-ideas"></div>
+          <a id="wc-advisor" class="focus-text-link" href="#website-berater">Diese Ideen im Berater konkretisieren →</a>
+        </div>
+        <details class="wc-scores-block focus-technical" id="wc-technical">
+          <summary class="focus-disclosure"><span><strong>Technischer Eindruck</strong><small id="wc-tech-subtitle">Mobile Labormessung · Google Lighthouse</small></span><span class="focus-plus" aria-hidden="true">+</span></summary>
+          <div class="wc-scores" id="wc-scores"></div>
+          <div id="wc-technical-notes" class="wc-technical-notes"></div>
+          <p class="wc-fine">Momentaufnahme der Startseite unter simulierten Mobilbedingungen. Keine Aussage über echte Nutzer, Google-Ranking oder vollständige Barrierefreiheit.</p>
+        </details>
+        <div id="wc-contact" class="wc-contact">
+          <div><h4>Lassen Sie uns die passenden Ideen gemeinsam prüfen.</h4><p>Ich prüfe die Ergebnisse persönlich mit Ihnen und gebe Ihnen eine Einschätzung zu sinnvollen Funktionen, Aufwand und Preisrahmen.</p><div class="wc-owner"><span aria-hidden="true">DB</span><div><strong>Dominik Bilgery</strong><small>Geschäftsführer · Ihr direkter Ansprechpartner</small></div></div></div>
+          <div><form id="wc-contact-form" novalidate><div class="wc-contact-passed"><strong>Ihr Website-Check liegt bereits vor.</strong><small>Domain und ausgewählte Analyseergebnisse werden mit Ihrer Anfrage übermittelt.</small></div><input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off"><div class="wc-fields"><div><label for="wc-name">Ihr Name</label><input id="wc-name" name="Name" maxlength="120" autocomplete="name" required></div><div><label for="wc-email">Ihre E-Mail</label><input id="wc-email" name="email" type="email" maxlength="254" autocomplete="email" required></div></div><button id="wc-contact-submit" type="submit" class="wc-primary">Kostenlose Einschätzung anfragen <span aria-hidden="true">→</span></button><p class="wc-fine">Unverbindlich. Kontaktdaten und Check-Ergebnisse werden erst beim Absenden über Web3Forms an Bilgery Solutions übermittelt, nicht an die KI. <a href="/datenschutz/">Datenschutz</a></p><p id="wc-contact-status" class="wc-status" role="status"></p></form><div id="wc-contact-success" class="wc-success" hidden role="status"><strong>Vielen Dank für Ihre Anfrage!</strong><p>Ich melde mich persönlich bei Ihnen.</p></div></div>
+        </div>
+      </div>
+      </div>
+    </details>
+  </div>
+</section>
+
 <section class="section" id="faq">
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="section-head">
       <span class="eyebrow">FAQ</span>
       <h2>Die wichtigsten Fragen vor Projektstart.</h2>
       <p>Kurz beantwortet, damit Sie schon vor dem ersten Gespräch wissen, womit Sie rechnen können.</p>
     </div>
 
     <div class="faq">
-      <details class="reveal">
+      <details >
         <summary>Was kostet eine professionelle Unternehmenswebsite?<span>+</span></summary>
         <p>Die professionelle Website kostet im beschriebenen Standardumfang 1.290 € einmalig und 19 € monatlich, die intelligente Website 2.490 € einmalig und 34 € monatlich (jeweils netto zzgl. Umsatzsteuer). Zusätzliche Anforderungen stimmen wir vor Projektbeginn ab. Die Anfrage ist unverbindlich.</p>
       </details>
 
-      <details class="reveal">
+      <details >
         <summary>Was unterscheidet die intelligente von der professionellen Website?<span>+</span></summary>
         <p>Die intelligente Website übernimmt zusätzlich einen vereinbarten digitalen Geschäftsprozess: Sie kann beispielsweise gezielt Projektinformationen abfragen, daraus eine Kostenschätzung oder einen Angebotsentwurf vorbereiten oder Kundenanliegen strukturiert erfassen. Welche Funktionen sinnvoll sind, klären wir gemeinsam. Entscheidungen und verbindliche Angebote bleiben bei Ihrem Unternehmen. <a href="/intelligente-websites/">So funktioniert eine intelligente Website.</a></p>
       </details>
 
-      <details class="reveal">
+      <details >
         <summary>Wie lange dauert die Erstellung einer neuen Website?<span>+</span></summary>
         <p>Typische Unternehmenswebsites entstehen innerhalb mehrerer Wochen. Den realistischen Zeitplan stimmen wir vor Projektstart anhand von Umfang, Abstimmung und vorhandenen Inhalten mit Ihnen ab.</p>
       </details>
 
-      <details class="reveal">
+      <details >
         <summary>Muss ich Texte und Bilder selbst liefern?<span>+</span></summary>
         <p>Nein. Vorhandene Inhalte können genutzt werden, müssen aber nicht vollständig vorbereitet sein. Wir strukturieren gemeinsam, welche Inhalte benötigt werden und unterstützen bei der Aufbereitung.</p>
       </details>
 
-      <details class="reveal">
+      <details >
         <summary>Können Inhalte meiner bestehenden Website übernommen werden?<span>+</span></summary>
         <p>Ja. Sinnvolle Inhalte können übernommen und überarbeitet werden. Bei einem Relaunch prüfen wir, was bestehen bleiben sollte und wo eine neue Struktur oder Formulierung sinnvoller wäre.</p>
       </details>
 
-      <details class="reveal">
+      <details >
         <summary>Kann ich Inhalte später selbst ändern?<span>+</span></summary>
         <p>Das lässt sich je nach gewünschter technischer Lösung ermöglichen. Im Erstgespräch klären wir, welche Inhalte Sie regelmäßig selbst pflegen möchten und welches Setup dazu passt.</p>
       </details>
 
-      <details class="reveal">
+      <details >
         <summary>Betreuen Sie die Website auch nach dem Launch?<span>+</span></summary>
         <p>Ja. Die monatlichen Kosten decken Hosting und technische Wartung im vereinbarten Umfang ab. Bei der intelligenten Website kommt der technische Betrieb des vereinbarten Geschäftsprozesses hinzu. Zusätzliche Inhalte, individuelle Änderungen und externe Dienste vereinbaren wir separat.</p>
       </details>
@@ -3442,13 +3477,14 @@ dialog:focus{outline:none}
 
 <section class="final" id="kontakt">
   <div class="wrap contact-grid">
-    <div class="contact-copy reveal">
+    <div class="contact-copy">
       <span class="eyebrow">Kontakt</span>
       <h2>Sprechen wir über Ihr Unternehmen.</h2>
       <p>Sie möchten direkt mit mir sprechen? Schreiben Sie mir kurz, was Sie vorhaben. Ich melde mich persönlich bei Ihnen.</p>
+      <div class="contact-person"><strong>Dominik Bilgery</strong><span>Geschäftsführer · Ihr direkter Ansprechpartner</span><a href="mailto:info@bilgery-solutions.de">info@bilgery-solutions.de</a></div>
     </div>
 
-    <div class="contact-form-shell reveal">
+    <div class="contact-form-shell">
       <div class="contact-form-intro">
         <span>Direkt schreiben</span>
         <h3>Ein paar Sätze reichen für den Anfang.</h3>
@@ -3537,20 +3573,6 @@ dialog:focus{outline:none}
 </footer>
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting){
-      entry.target.classList.add("in");
-      observer.unobserve(entry.target);
-    }
-  });
-}, {threshold:.1});
-
-document.querySelectorAll(".reveal").forEach((el,i) => {
-  el.style.transitionDelay = `${Math.min((i % 3) * 45, 90)}ms`;
-  observer.observe(el);
-});
 
 document.querySelectorAll(".faq details").forEach(item => {
   item.addEventListener("toggle", () => {
