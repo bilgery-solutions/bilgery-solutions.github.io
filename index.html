@@ -2957,6 +2957,7 @@ dialog:focus{outline:none}
 <link rel="stylesheet" href="/assets/website-advisor-chat-v6.css">
 <link rel="stylesheet" href="/assets/live-demo-v1.css">
 <link rel="stylesheet" href="/assets/live-demo-concept-v2.css">
+<link rel="stylesheet" href="/assets/website-check-v1.css">
 <script src="/assets/advisor-engine-inline-v2.js" defer></script>
 <script src="/assets/website-metrics-v3.js" defer></script>
 <script src="/assets/website-advisor-chat-v11.js" defer></script>
@@ -2964,17 +2965,74 @@ dialog:focus{outline:none}
 <script src="/assets/live-demo-concept-engine-v2.js" defer></script>
 <script src="/assets/live-demo-concept-v2.js" defer></script>
 <script src="/assets/live-demo-v3.js" defer></script>
+<script src="/assets/website-check-v1.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
 <main id="top">
   <span id="main-content" tabindex="-1"></span>
 <section class="hero"><div class="hero-shell"><div class="hero-stage reveal"><header class="hero-nav"><a class="brand" href="#top" aria-label="Bilgery Solutions"><strong>BILGERY</strong><span>SOLUTIONS</span></a><nav class="nav-links" aria-label="Hauptnavigation">
-      <a href="#live-demo">Live-Demo</a>
+      <a href="#website-check">Website-Check</a><a href="#live-demo">Live-Demo</a>
       <a href="#ablauf">Ablauf & Leistungen</a>
       <a href="#angebot">Angebot</a>
       <a class="nav-cta" href="#kontakt">Projekt starten ↗</a>
-    </nav></header><div class="hero-content"><div class="hero-copy"><div class="hero-kicker">Professionelle Websites · Stuttgart</div><h1><span class="hero-line">Websites, die</span><span class="hero-line">neue Kunden</span><span class="hero-line">gewinnen.</span></h1><p>Wir entwickeln professionelle Websites, die Kunden überzeugen – und auf Wunsch Anfragen beantworten, Angebote vorbereiten und Ihnen Routinearbeit abnehmen.</p><div class="hero-actions"><a class="hero-btn" href="#live-demo">Website live erleben <span aria-hidden="true">→</span></a><a class="hero-link" href="#website-berater">Mein Projekt planen <span aria-hidden="true">↗</span></a></div><p class="hero-advisor-note">Probieren Sie aus, was eine Website für Ihren Betrieb übernehmen könnte. Ohne Anmeldung.</p></div></div></div></div></section>
+    </nav></header><div class="hero-content"><div class="hero-copy"><div class="hero-kicker">Professionelle Websites · Stuttgart</div><h1><span class="hero-line">Websites, die</span><span class="hero-line">neue Kunden</span><span class="hero-line">gewinnen.</span></h1><p>Wir entwickeln professionelle Websites, die Kunden überzeugen – und auf Wunsch Anfragen beantworten, Angebote vorbereiten und Ihnen Routinearbeit abnehmen.</p><div class="hero-actions"><a class="hero-btn" href="#website-check">Website kostenlos prüfen <span aria-hidden="true">→</span></a><a class="hero-link" href="#live-demo">Website live erleben <span aria-hidden="true">↗</span></a></div><p class="hero-advisor-note">Entdecken Sie konkrete Verbesserungsmöglichkeiten für Ihren aktuellen Auftritt. Ohne Anmeldung.</p></div></div></div></div></section>
+
+
+<section id="website-check" class="section wc-section" aria-labelledby="wc-title">
+  <div class="wrap">
+    <div class="wc-shell">
+      <div class="wc-intro">
+        <div class="wc-copy">
+          <span class="wc-kicker">Kostenloser Website-Check</span>
+          <h2 id="wc-title">Was steckt noch in Ihrer Website?</h2>
+          <p>Wir prüfen Ihren aktuellen Webauftritt und zeigen Ihnen, welche Verbesserungen und intelligenten Funktionen für Ihr Unternehmen sinnvoll sein könnten.</p>
+          <div class="wc-features"><span>✓ Inhalte & Kundenanfragen</span><span>✓ Technik & SEO</span><span>✓ Individuelle Ideen</span></div>
+        </div>
+        <div class="wc-entry">
+          <form id="wc-form" novalidate>
+            <label for="wc-url">Ihre bestehende Website</label>
+            <div class="wc-url-wrap"><span aria-hidden="true">↗</span><input id="wc-url" type="text" inputmode="url" autocomplete="url" maxlength="253" placeholder="www.ihr-unternehmen.de" required></div>
+            <p class="wc-input-note">Nur die öffentliche Domain Ihrer Unternehmenswebsite – keine Unterseiten, Login-Links oder vertraulichen Angaben.</p>
+            <label class="wc-consent"><input id="wc-agree" type="checkbox" required><span>Ich willige ein, dass die Domain zur Prüfung über Supabase an OpenAI und Google PageSpeed Insights übermittelt wird. <a href="/datenschutz/">Datenschutz</a></span></label>
+            <button type="submit" class="wc-primary" id="wc-submit">Meine Website analysieren <span aria-hidden="true">→</span></button>
+            <p class="wc-meta">Kostenlos · Unverbindlich · Keine Kontaktdaten</p>
+          </form>
+          <div class="wc-status" id="wc-status" role="status" aria-live="polite"></div>
+          <a class="wc-fallback" href="#live-demo">Noch keine Website? Eine Demo ausprobieren →</a>
+        </div>
+      </div>
+      <div id="wc-loading" class="wc-loading" hidden role="status"><span class="wc-spinner" aria-hidden="true"></span><div><strong>Ihr Webauftritt wird geprüft.</strong><p>Wir recherchieren öffentlich auffindbare Inhalte und fragen mobile Labormesswerte ab. Das kann bis zu einer Minute dauern.</p></div></div>
+      <div id="wc-report" class="wc-report" hidden tabindex="-1" aria-labelledby="wc-report-title">
+        <div class="wc-report-head"><div class="wc-domain"><span class="wc-domain-icon" aria-hidden="true">↗</span><div><span class="wc-kicker" id="wc-host"></span><h3 id="wc-report-title">Ihr Website-Check</h3></div></div><a href="#wc-contact" class="wc-jump">Persönlich besprechen →</a></div>
+        <div class="wc-report-summary" id="wc-summary"></div>
+        <div class="wc-scores-block">
+          <div class="wc-block-head"><h4>Technischer Eindruck</h4><span>Mobile Labormessung · Google Lighthouse</span></div>
+          <div class="wc-scores" id="wc-scores"></div>
+          <div id="wc-technical-notes" class="wc-technical-notes"></div>
+          <p class="wc-fine">Momentaufnahme der Startseite unter simulierten Mobilbedingungen. Keine Aussage über echte Nutzer, Google-Ranking oder vollständige Barrierefreiheit.</p>
+        </div>
+        <div id="wc-content-block" class="wc-content-block">
+          <div class="wc-block-head"><h4>Was wir auf Ihrem Auftritt erkannt haben</h4><span>KI-Einschätzung · öffentliche Quellen</span></div>
+          <div id="wc-findings" class="wc-findings"></div>
+          <p class="wc-fine">Inhaltliche Einschätzung aus auffindbaren Seiten; keine vollständige Design-, Funktions- oder Rechtsprüfung.</p>
+        </div>
+        <div id="wc-ideas-block" class="wc-ideas-block" hidden>
+          <div class="wc-block-head"><h4>So könnte Ihre Website mehr für Sie übernehmen</h4><span>Individuelle Vorschläge zur Diskussion</span></div>
+          <div class="wc-ideas" id="wc-ideas"></div>
+          <div id="wc-preview" class="wc-preview" hidden>
+            <div class="wc-preview-copy"><h4>Stellen Sie sich Ihre nächste Website vor.</h4><p>Ein erster branchenspezifischer Designimpuls kombiniert mit einer Ihrer möglichen digitalen Funktionen.</p><a id="wc-advisor" href="#website-berater">Mit dem Berater konkretisieren →</a></div>
+            <div class="wc-browser" aria-label="Illustrative Designvorlage"><div class="wc-browser-top"><span>● ● ●</span><span>Designvorschlag</span></div><div class="wc-mock-bar"><strong id="wc-mock-brand"></strong><small>Leistungen · Kontakt</small></div><div class="wc-mock-hero" id="wc-mock-hero"><img id="wc-mock-image" alt="" hidden loading="lazy"><div><span id="wc-mock-kicker"></span><strong id="wc-mock-headline"></strong><p id="wc-mock-sub"></p><span class="wc-mock-cta">Jetzt anfragen →</span></div></div><div class="wc-mock-feature"><span aria-hidden="true">✦</span><div><strong id="wc-mock-feature"></strong><p>Digitales Anfrageerlebnis für Ihren Betrieb</p></div></div><p class="wc-mock-note">Illustrative Vorlage, kein fertiger Entwurf Ihrer Website.</p></div>
+          </div>
+        </div>
+        <div id="wc-contact" class="wc-contact">
+          <div><h4>Was würde sich für Ihr Unternehmen wirklich lohnen?</h4><p>Ich prüfe die Ergebnisse persönlich mit Ihnen und gebe Ihnen eine Einschätzung zu sinnvollen Funktionen, Aufwand und Preisrahmen.</p><div class="wc-owner"><span aria-hidden="true">DB</span><div><strong>Dominik Bilgery</strong><small>Geschäftsführer · Ihr direkter Ansprechpartner</small></div></div></div>
+          <div><form id="wc-contact-form" novalidate><div class="wc-contact-passed"><strong>Ihr Website-Check liegt bereits vor.</strong><small>Domain und ausgewählte Analyseergebnisse werden mit Ihrer Anfrage übermittelt.</small></div><input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off"><div class="wc-fields"><div><label for="wc-name">Ihr Name</label><input id="wc-name" name="Name" maxlength="120" autocomplete="name" required></div><div><label for="wc-email">Ihre E-Mail</label><input id="wc-email" name="email" type="email" maxlength="254" autocomplete="email" required></div></div><button id="wc-contact-submit" type="submit" class="wc-primary">Kostenlose Einschätzung anfragen <span aria-hidden="true">→</span></button><p class="wc-fine">Unverbindlich. Kontaktdaten und Check-Ergebnisse werden erst beim Absenden über Web3Forms an Bilgery Solutions übermittelt, nicht an die KI. <a href="/datenschutz/">Datenschutz</a></p><p id="wc-contact-status" class="wc-status" role="status"></p></form><div id="wc-contact-success" class="wc-success" hidden role="status"><strong>Vielen Dank für Ihre Anfrage!</strong><p>Ich melde mich persönlich bei Ihnen.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="live-demo" class="section ld-section" aria-labelledby="ld-title">
   <div class="wrap">
@@ -3795,6 +3853,7 @@ E-Mail: <a href="mailto:info@bilgery-solutions.de">info@bilgery-solutions.de</a>
 <p>Wenn Sie die KI-Beratung ausdrücklich aktivieren, verarbeiten wir Ihre Projektbeschreibung und Antworten zur Ermittlung geeigneter Website-Funktionen und zur Vorbereitung einer unverbindlichen Kostenschätzung. Rechtsgrundlage der optionalen KI-Verarbeitung ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Eine Beratung ohne KI steht alternativ zur Verfügung. Sie können die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie keine weiteren KI-Abfragen auslösen oder „KI deaktivieren“ wählen. Die Rechtmäßigkeit bereits erfolgter Verarbeitung bleibt unberührt.</p>
 <p>Die Eingaben werden über eine serverseitige Funktion unseres Dienstleisters Supabase (Projektregion Frankfurt am Main) an die OpenAI-API (bei EWR-Kunden OpenAI Ireland Ltd.) zur Textauswertung übermittelt. Wir speichern die Beratungstexte nicht in unserer Supabase-Datenbank. Kontaktangaben aus dem anschließenden Anfrageformular werden nicht an das KI-Modell gesendet. Bitte geben Sie keine Namen, Adressen, Kontaktdaten, besonderen Kategorien personenbezogener Daten oder vertraulichen Informationen in die KI-Beratung ein.</p>
 <p>OpenAI erhält die Texte zur Verarbeitung. Die Speicherung von API-Antwortobjekten ist technisch deaktiviert (store: false). Unabhängig davon können nach den Angaben des Anbieters Sicherheits- und Missbrauchsprotokolle auch Eingaben und Ausgaben enthalten und grundsätzlich bis zu 30 Tage aufbewahrt werden, bei rechtlichen oder sicherheitsbezogenen Erfordernissen länger. API-Eingaben werden standardmäßig nicht zum Modelltraining verwendet, sofern keine gesonderte Freigabe zur Datennutzung erteilt wurde. Technische Verbindungsdaten können beim Betrieb von Supabase verarbeitet werden. Auch eine Verarbeitung außerhalb des EWR ist möglich. Weitere Informationen: <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI – Datenverarbeitung und Aufbewahrung</a>, <a href="https://openai.com/policies/data-processing-addendum/">OpenAI – Auftragsverarbeitung und Übermittlungsgrundlagen</a> und <a href="https://supabase.com/privacy">Supabase – Datenschutz</a>.</p>
+<p>Beim optionalen Website-Check wird nach Ihrer Einwilligung ausschließlich die eingegebene öffentliche Unternehmensdomain über Supabase an OpenAI (Websuche und inhaltliche Einschätzung) sowie Google PageSpeed Insights (mobile Lighthouse-Labormessung) übermittelt. Bitte geben Sie keine privaten URLs, Zugangsdaten oder vertraulichen Angaben ein. Die öffentliche Website kann durch diese Anbieter abgerufen werden; die jeweiligen Anbieter verarbeiten dabei die Domain und technisch notwendige Anfragedaten. Wir speichern weder Domain noch Analyseergebnis in unserer eigenen Datenbank. Die KI-Auswertung wird mit deaktivierter Antwortspeicherung angefragt; dienstseitige technische Protokollierung und die Verarbeitung öffentlich verfügbarer Inhalte durch die Anbieter sind davon nicht ausgeschlossen. Wenn Sie den Check ausdrücklich als Kontaktanfrage absenden, werden Domain, Ergebnisse, Kontaktdaten und gegebenenfalls Verbesserungsvorschläge über Web3Forms an uns übermittelt; die Kontaktdaten gehen nicht an die KI. Weitere Informationen: <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">OpenAI</a> und <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a>.</p>
 <p>Die optionale personalisierte Live-Demo verarbeitet nach Ihrer ausdrücklichen Einwilligung ausschließlich Ihre allgemeine Branchen- und Aufgabenbeschreibung zur Erstellung eines fiktiven Beispiels über Supabase und die OpenAI-API. Auch hierfür gilt die vorstehend beschriebene Datenverarbeitung und Kostenbegrenzung. Die anschließenden Auswahlen innerhalb des Beispiels werden im Browser verarbeitet und nicht an das Modell übermittelt oder in unserer Datenbank gespeichert. Die Demo kann ohne KI genutzt werden; sie löst selbst keine echte Kundenanfrage und keine Auftragsannahme aus. Die Designvorschau und die Wirtschaftlichkeitsrechnung der Live-Demo erfolgen lokal im Browser. Der optional eingegebene Firmenname wird nicht an das KI-Modell gesendet. Wenn Sie ausdrücklich eine Anfrage für eine persönliche Einschätzung versenden, werden Ihre Kontaktdaten, der optionale Firmenname, das Konzept einschließlich gewählter fiktiver Beispielantworten sowie die eingegebenen Rechenannahmen als Bestandteil Ihrer Anfrage über Web3Forms an uns übermittelt; es gelten die Hinweise zu Kontakt- und Angebotsformularen in Abschnitt 3. Bei Übernahme in die Website-Beratung wird der Text lediglich als Entwurf eingefügt und erst nach separater Aktivierung der KI-Beratung übermittelt.</p>
 <p>Zur Kosten- und Missbrauchsbegrenzung speichern wir ausschließlich technische Zähler für Modellaufrufe je Minute, Tag und Monat, ohne Zuordnung zu Personen, IP-Adressen oder Projekten. Die KI gibt unverbindliche Funktionsvorschläge; die Kostenschätzung erfolgt nach festen Preisregeln. Eine verbindliche Angebotserstellung oder Auftragsannahme erfolgt nicht automatisiert. Bei einer anschließenden, von Ihnen aktiv versendeten Anfrage gelten die Hinweise zu Kontakt- und Angebotsformularen in Abschnitt 3.</p>
 </div>
