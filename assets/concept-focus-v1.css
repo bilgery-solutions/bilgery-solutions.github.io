@@ -1,0 +1,53 @@
+/* One coherent decision path: proof, two offers, personal consultation. */
+.section-demos .section-head h2{max-width:22ch}
+.section-demos .demo-branch-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+#ablauf.section-process{padding-top:clamp(3.2rem,5vw,5.25rem);padding-bottom:clamp(2rem,3.8vw,3.75rem)}
+#ablauf .section-head{margin-bottom:clamp(1.7rem,3vw,2.5rem)}
+#ablauf .flow-step{grid-template-columns:auto minmax(0,1fr);gap:clamp(1rem,3vw,2rem)}
+#ablauf .flow-step-content p{margin-bottom:0}
+#ablauf .process-note{margin-top:1.75rem}
+.focus-check.wc-section{background:var(--paper,#fff);padding:0 0 clamp(1.65rem,3vw,3rem)}
+.focus-check-disclosure.wc-shell{border-radius:16px;box-shadow:none;background:#fff}
+.focus-disclosure{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;padding:1.25rem 1.5rem;color:inherit}
+.focus-disclosure::-webkit-details-marker{display:none}
+.focus-disclosure strong,.focus-disclosure small{display:block}
+.focus-disclosure strong{font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.3;letter-spacing:-.02em;font-weight:680}
+.focus-disclosure small{font-size:.875rem;line-height:1.45;margin-top:.25rem;opacity:.86;font-weight:400}
+.focus-disclosure:focus-visible,.focus-roi-cta:focus-visible,.focus-reset:focus-visible{outline:2px solid #78a99a;outline-offset:3px}
+.focus-plus{font-size:1.5rem;font-weight:500;line-height:1;flex:none;width:2.1rem;height:2.1rem;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;transition:transform .2s ease}
+details[open]>.focus-disclosure .focus-plus{transform:rotate(45deg)}
+.focus-check-inner{border-top:1px solid #e0e6e3}
+.focus-check .wc-intro{padding:clamp(1.2rem,3vw,2.3rem)}
+.focus-check .wc-copy h3{margin:0 0 .65rem;font-size:clamp(1.45rem,3vw,2.25rem);line-height:1.1;letter-spacing:-.035em;font-weight:680}
+.focus-check .wc-report{padding-top:1rem}
+.focus-technical.wc-scores-block{padding:0;overflow:hidden}
+.focus-technical .focus-disclosure{padding:1.05rem 1.2rem}
+.focus-technical .wc-scores,.focus-technical .wc-technical-notes{margin:0;padding:0 1.2rem}
+.focus-technical .wc-fine{padding:0 1.2rem 1rem;margin-bottom:0}
+.focus-text-link{display:inline-block;margin-top:1rem;font-weight:650;text-decoration:underline;text-underline-offset:4px;color:#355c4f}
+.focus-roi{margin-top:1.25rem;background:#fff;border:1px solid #dfe4e4;border-radius:16px;color:#172335;overflow:hidden}
+.focus-roi-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem clamp(1.5rem,4vw,3rem);padding:1.5rem;border-top:1px solid #e1e6e3}
+.focus-roi-inputs{min-width:0}
+.focus-roi-inputs>p{color:#53616a;font-size:.95rem;line-height:1.5;margin:0 0 1.2rem}
+.focus-range{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-weight:650;font-size:.88rem;margin:.75rem 0 .35rem}
+.focus-range output{color:#356655;white-space:nowrap;min-width:4rem;text-align:right;font-variant-numeric:tabular-nums}
+.focus-roi-inputs input[type=range]{width:100%;margin:0 0 .5rem;accent-color:#356655;cursor:pointer;min-height:26px}
+.focus-reset{display:block;padding:.25rem 0;border:none;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:.8rem;color:#53616a;background:transparent;cursor:pointer}
+.focus-roi-result{background:#edf4f0;border-radius:12px;padding:1.3rem;color:#172335;min-width:0}
+.focus-result-label{font-size:.83rem;color:#416456;display:block;font-weight:700}
+.focus-roi-big{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.04em;line-height:1.2;display:block;margin:.35rem 0 1rem;font-variant-numeric:tabular-nums}
+.focus-roi-stat{display:flex;justify-content:space-between;align-items:center;gap:.75rem;font-size:.87rem;padding:.65rem 0;border-top:1px solid #cddcd4}
+.focus-roi-stat strong{white-space:nowrap;color:#234f42;font-variant-numeric:tabular-nums}
+.focus-roi-note{font-size:.8rem;line-height:1.45;color:#49645a;margin:.65rem 0 1rem}
+.focus-roi-cta{display:block;background:#172335;color:#fff;text-align:center;border-radius:8px;padding:.85rem;line-height:1.4;font-weight:670;font-size:.92rem;text-decoration:none}
+.focus-roi-cta:hover{background:#2d4d43}
+.focus-roi-fine{grid-column:1/-1;color:#58666d;font-size:.75rem;line-height:1.55;margin:0}
+@media(max-width:780px){
+.section-demos .section-head h2{max-width:18ch}.section-demos .demo-branch-links{grid-template-columns:1fr;gap:0}
+.focus-disclosure{padding:1rem}.focus-disclosure small{font-size:.82rem}
+.focus-roi-grid{grid-template-columns:1fr;padding:1rem;gap:1.1rem}
+.focus-roi-result{padding:1rem}
+#ablauf .flow-step{grid-template-columns:auto minmax(0,1fr);gap:1rem}
+.focus-technical .focus-disclosure{padding:1rem}
+}
+@media (prefers-reduced-motion: reduce){.focus-plus{transition:none}}

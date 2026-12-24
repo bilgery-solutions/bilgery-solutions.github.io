@@ -46,7 +46,7 @@ class Element {
   querySelector(s){return this.querySelectorAll(s)[0]||null;}
 }
 function parseAdvisor(){
-  const fragment=html.slice(html.indexOf('<section id="website-berater"'),html.indexOf('<section class="section section-demos"'));
+  const fragment=html.slice(html.indexOf('<section id="website-berater"'),html.indexOf('<section class="section" id="faq"'));
   const root=new Element('root');const stack=[root],voidTags=new Set(['input','img','br','hr','meta','link','wbr']);
   for(const match of fragment.matchAll(/<!--[^]*?-->|<\/?[a-zA-Z][^>]*>|[^<]+/g)){
     const tok=match[0];if(tok.startsWith('<!--'))continue;
