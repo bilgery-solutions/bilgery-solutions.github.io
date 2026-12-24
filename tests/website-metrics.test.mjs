@@ -57,7 +57,7 @@ test('AI source events reach the aggregate RPC, but raw URL and identifiers do n
   assert.deepEqual(calls.map(c=>JSON.parse(c.options.body)),['chatgpt','copilot','perplexity','gemini','claude'].map(name=>({event_key:'ai_referral_'+name})));
 });
 function browserV2({referrer='',href='https://bilgery-solutions.de/',aiOnly=false,nav={},winPrivacy={}}={}){
-  const code=fs.readFileSync(new URL('../assets/website-metrics-v2.js',import.meta.url),'utf8'),calls=[];
+  const code=fs.readFileSync(new URL('../assets/website-metrics-v3.js',import.meta.url),'utf8'),calls=[];
   const win={location:{href},...winPrivacy};
   vm.runInContext(code,vm.createContext({window:win,navigator:nav,URL,document:{currentScript:{dataset:{metricsScope:aiOnly?'ai-only':'home'}},referrer,querySelectorAll:()=>[]},fetch:async(url,options)=>{calls.push({url,options});return {ok:true};}}));
   return {calls,events:()=>calls.map(c=>JSON.parse(c.options.body).event),win};
@@ -83,3 +83,5 @@ test('branch pages count only recognizable AI sources, honor privacy signals',()
   for(const nav of [{globalPrivacyControl:true},{doNotTrack:'1'}])assert.deepEqual(browserV2({nav,referrer:'https://chatgpt.com/'}).events(),[]);
   assert.deepEqual(browserV2({winPrivacy:{doNotTrack:'1'},referrer:'https://chatgpt.com/'}).events(),[]);
 });
+
+test("V3: demo event names accepted, only aggregate keys transmitted, deduplicated and excluded on branch pages",async()=>{const {h,calls,req}=setup();const names=["live_demo_start","live_demo_complete","live_demo_concept_open","live_demo_contact_sent"];const b=browserV2();for(const event of names){assert.equal((await h(req({event}))).status,204);b.win.BilgeryMetrics.record(event);b.win.BilgeryMetrics.record(event);}assert.deepEqual(calls.map(c=>JSON.parse(c.options.body)),names.map(event_key=>({event_key})));assert.deepEqual(b.events(),["page_view",...names]);assert.equal((await h(req({event:names[3],company:"x"}))).status,400);const branch=browserV2({aiOnly:true});for(const event of names)branch.win.BilgeryMetrics.record(event);assert.deepEqual(branch.events(),[]);});

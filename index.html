@@ -2956,11 +2956,14 @@ dialog:focus{outline:none}
 </script>
 <link rel="stylesheet" href="/assets/website-advisor-chat-v6.css">
 <link rel="stylesheet" href="/assets/live-demo-v1.css">
+<link rel="stylesheet" href="/assets/live-demo-concept-v1.css">
 <script src="/assets/advisor-engine-inline-v2.js" defer></script>
-<script src="/assets/website-metrics-v2.js" defer></script>
+<script src="/assets/website-metrics-v3.js" defer></script>
 <script src="/assets/website-advisor-chat-v11.js" defer></script>
-<script src="/assets/live-demo-engine-v1.js" defer></script>
-<script src="/assets/live-demo-v1.js" defer></script>
+<script src="/assets/live-demo-engine-v2.js" defer></script>
+<script src="/assets/live-demo-concept-engine-v1.js" defer></script>
+<script src="/assets/live-demo-concept-v1.js" defer></script>
+<script src="/assets/live-demo-v2.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
@@ -3026,9 +3029,69 @@ dialog:focus{outline:none}
             <div class="ld-screen-foot"><span class="ld-small-dot"></span> Beispiel-Datensatz <span id="ld-field-count">0/2 Angaben</span></div>
           </div>
         </div>
-        <div class="ld-result"><div><strong id="ld-result-title">So wird aus einer Nachricht eine organisierte Anfrage.</strong><p id="ld-benefit"></p></div><a id="ld-plan" href="#website-berater">Für meine Website planen <span aria-hidden="true">→</span></a></div>
+        <div class="ld-result"><div><strong id="ld-result-title">So wird aus einer Nachricht eine organisierte Anfrage.</strong><p id="ld-benefit"></p></div><a id="ld-plan" href="#website-berater">Mein Lösungskonzept ansehen <span aria-hidden="true">→</span></a></div>
       </div>
     </div>
+<div id="ld-concept" class="lc" hidden aria-labelledby="lc-title" tabindex="-1">
+  <div class="lc-head">
+    <div><span class="lc-kicker" id="lc-industry"></span><h3 id="lc-title">Ihre Website. Ihr nächster Schritt.</h3><p id="lc-intro"></p></div>
+    <a class="lc-jump" href="#lc-request">Persönliches Angebot anfordern <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="lc-overview">
+    <div class="lc-scope">
+      <h4>Was Ihre Website übernehmen könnte</h4>
+      <ol id="lc-functions" class="lc-functions"></ol>
+      <div class="lc-outcome"><span>Für Ihren Betrieb</span><strong id="lc-benefit"></strong></div>
+      <small>Konzeptvorschlag aus der Demo. Der genaue Leistungsumfang wird individuell abgestimmt.</small>
+    </div>
+    <div class="lc-visual">
+      <div class="lc-visual-top"><div><h4>So könnte Ihre Website aussehen.</h4><p>Personalisierbare Designvorschau</p></div></div>
+      <label class="lc-company-label" for="lc-company">Ihr Firmenname <span>optional</span></label>
+      <input id="lc-company" maxlength="80" autocomplete="organization" placeholder="Ihr Firmenname">
+      <div class="lc-browser" aria-label="Illustrative Website-Designvorschau">
+        <div class="lc-browser-top"><span class="lc-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Ihre zukünftige Website</span><span class="lc-browser-mobile" aria-hidden="true">▯</span></div>
+        <div class="lc-mock" id="lc-mock" data-theme="craft">
+          <div class="lc-mock-header"><strong id="lc-mock-brand">Ihr Betrieb</strong><small>Leistungen &nbsp; Kontakt</small></div>
+          <div class="lc-mock-hero"><img id="lc-mock-image" alt="" hidden loading="lazy" decoding="async"><div class="lc-mock-copy"><span id="lc-mock-kicker">Handwerk & Service</span><strong id="lc-mock-headline"></strong><p id="lc-mock-sub"></p><span class="lc-mock-cta" id="lc-mock-cta"></span></div></div>
+          <div class="lc-mock-assistant"><span class="lc-mock-symbol" aria-hidden="true">✦</span><div><strong id="lc-mock-assistant-title"></strong><p id="lc-mock-question"></p></div><span aria-hidden="true">→</span></div>
+          <div class="lc-mock-footer"><span>Ihre Leistungen</span><span>Ihr digitales Anfrageerlebnis</span></div>
+        </div>
+      </div>
+      <p class="lc-note">Beispieldesign – kein fertiger Entwurf. Der Firmenname wird erst mit Ihrer Anfrage übermittelt.</p>
+    </div>
+  </div>
+  <div class="lc-value">
+    <div class="lc-value-controls">
+      <h4>Was könnte sich für Sie rechnen?</h4>
+      <p>Passen Sie die Beispielannahmen an Ihren Betrieb an. Sie sehen sofort, welcher Zeitwert entstehen könnte.</p>
+      <div class="lc-range-row"><label for="lc-volume">Anfragen oder Vorgänge pro Monat</label><output id="lc-volume-out" for="lc-volume">25</output></div><input id="lc-volume" type="range" min="0" max="200" step="5" value="25">
+      <div class="lc-range-row"><label for="lc-minutes">Zeitgewinn pro Vorgang</label><output id="lc-minutes-out" for="lc-minutes">15 Min.</output></div><input id="lc-minutes" type="range" min="0" max="60" step="5" value="15">
+      <div class="lc-range-row"><label for="lc-rate">Wert einer Arbeitsstunde</label><output id="lc-rate-out" for="lc-rate">60 €</output></div><input id="lc-rate" type="range" min="20" max="150" step="5" value="60">
+      <button type="button" class="lc-reset" id="lc-reset-calc">Beispielwerte zurücksetzen</button>
+    </div>
+    <div class="lc-value-result" aria-live="polite">
+      <span class="lc-result-kicker">Ihre Modellrechnung</span>
+      <div class="lc-value-numbers"><div><small>Zeitgewinn / Monat</small><strong id="lc-hours">6,25 Std.</strong></div><div><small>Zeitwert / Jahr</small><strong id="lc-annual">4.500 €</strong></div></div>
+      <div class="lc-value-scale"><div class="lc-scale-label"><span>Rechnerischer Zeitwert im 1. Jahr</span><strong id="lc-annual-bar-label">4.500 €</strong></div><div class="lc-scale-track"><span id="lc-value-bar"></span></div><div class="lc-scale-label"><span>Basispreis im 1. Jahr</span><strong>2.898 €</strong></div><div class="lc-scale-track"><span id="lc-cost-bar"></span></div></div>
+      <div class="lc-payback"><div><small>Rechnerische Amortisation</small><strong id="lc-payback"></strong></div><span id="lc-payback-icon" aria-hidden="true">↗</span></div>
+      <p class="lc-fineprint">Basisangebot Intelligente Website: 2.490 € einmalig + 34 €/Monat, netto. Zusatzleistungen oder externe Dienste können hinzukommen. Zeitwert ist keine garantierte Kosteneinsparung; der tatsächliche Nutzen hängt von Umfang und Nutzung ab.</p>
+    </div>
+  </div>
+  <div id="lc-request" class="lc-request" aria-labelledby="lc-request-title">
+    <div class="lc-request-copy"><h4 id="lc-request-title">Machen wir aus Ihrer Demo eine echte Website.</h4><p>Ich prüfe Ihr Konzept persönlich und melde mich mit den nächsten Schritten und einem passenden Preisrahmen.</p><div class="lc-request-owner"><span class="lc-owner-mark" aria-hidden="true">DB</span><div><strong>Dominik Bilgery</strong><small>Ihr direkter Ansprechpartner</small></div></div><a id="lc-advisor-link" href="#website-berater">Lieber erst eine detaillierte Kostenschätzung im Berater? →</a></div>
+    <div class="lc-request-main">
+      <form id="lc-form" novalidate>
+        <div class="lc-summary"><span>Wird mit Ihrer Anfrage übermittelt</span><strong id="lc-send-summary"></strong><small>Konzept, gewählte Beispielantworten, Vorschau-Firmenname (falls angegeben) und Rechenannahmen.</small></div>
+        <input type="checkbox" class="botcheck" name="botcheck" tabindex="-1" autocomplete="off">
+        <div class="lc-contact-fields"><div><label for="lc-name">Ihr Name</label><input id="lc-name" name="Name" autocomplete="name" maxlength="120" required></div><div><label for="lc-email">Ihre E-Mail</label><input id="lc-email" name="email" autocomplete="email" type="email" maxlength="254" required></div></div>
+        <button type="submit" class="lc-send" id="lc-submit">Mein persönliches Angebot anfordern <span aria-hidden="true">→</span></button>
+        <p class="lc-contact-privacy">Kostenlos und unverbindlich. Ihre Kontaktdaten und das Konzept werden erst mit Klick auf „Mein persönliches Angebot anfordern“ über Web3Forms an Bilgery Solutions gesendet, nicht an die KI. <a href="/datenschutz/">Datenschutzerklärung</a></p>
+        <p class="lc-contact-status" id="lc-status" role="status"></p>
+      </form>
+      <div class="lc-success" id="lc-success" role="status" hidden><span>✓</span><h4>Vielen Dank für Ihre Anfrage!</h4><p>Ihr Konzept ist bei uns eingegangen. Dominik Bilgery meldet sich persönlich bei Ihnen.</p></div>
+    </div>
+  </div>
+</div>
     <noscript><p>Für die interaktive Demo benötigen Sie JavaScript. <a href="#website-berater">Zur Website-Beratung</a> oder <a href="#kontakt">direkt Kontakt aufnehmen</a>.</p></noscript>
   </div>
 </section>
@@ -3708,7 +3771,7 @@ E-Mail: <a href="mailto:info@bilgery-solutions.de">info@bilgery-solutions.de</a>
 <p>Das Hintergrundbild im Kopfbereich wird derzeit technisch vom Bilddienst Unsplash geladen. Beim Abruf kann Ihre IP-Adresse an Unsplash, Inc., 1240 20 Ave SE, Suite 301, Calgary, AB T2G 1M8, Kanada, übermittelt werden. Unsplash beschreibt unter anderem die Verarbeitung von Geräte-, Standort- und Server-Log-Informationen. Rechtsgrundlage der Einbindung ist unser berechtigtes Interesse an einer ansprechenden und performanten Darstellung der Website gemäß Art. 6 Abs. 1 lit. f DSGVO. Für die finale Produktionsversion empfehlen wir, das Bild lokal auszuliefern, damit dieser externe Abruf entfällt.</p>
 
 <h3>5. Datensparsame Website-Statistik ohne Analyse-Cookies</h3>
-<p>Um die Website und den Anfrageprozess zu verbessern, verwenden wir eine eigene aggregierte Ereignisstatistik. Sie zählt pro Kalendertag Aufrufe der Hauptseite, Klicks auf die Demo-Links, Beginn und Abschluss einer Beratung, Öffnen des Anfrageformulars sowie erfolgreich abgeschickte Anfragen. Auf den öffentlichen Leistungsseiten ordnet der Browser außerdem erkennbare Zugriffe von ChatGPT, Copilot, Perplexity, Gemini oder Claude anhand bekannter Herkunftsdomains einer festen Quellenkategorie zu. Fehlt bei einem Aufruf die Herkunftsseite, prüft der Browser zusätzlich den von ChatGPT verwendeten Link-Parameter utm_source auf den festen Wert chatgpt.com. An die Statistikfunktion wird nur der Ereignistyp (bei solchen Zugriffen die Quellenkategorie) gesendet. Gespeichert werden ausschließlich Ereignistyp, Kalendertag und Anzahl. Wir übermitteln dafür keine vollständige Herkunftsseite, URL, Gesprächsinhalte, Kontaktangaben oder Besucherkennungen. Die Statistik setzt keine Cookies und liest keinen lokalen Browserspeicher aus; eine Wiedererkennung über Seitenaufrufe hinweg findet nicht statt.</p>
+<p>Um die Website und den Anfrageprozess zu verbessern, verwenden wir eine eigene aggregierte Ereignisstatistik. Sie zählt pro Kalendertag Aufrufe der Hauptseite, Klicks auf die Demo-Links, Beginn und Abschluss einer Beratung, Öffnen des Anfrageformulars sowie erfolgreich abgeschickte Anfragen. Für die Live-Demo zählen wir außerdem den Start, die abgeschlossene Beispieldemo, den Aufruf des Lösungskonzepts und den bestätigten Versand einer daraus entstandenen Anfrage jeweils als festen Ereignistyp. Auf den öffentlichen Leistungsseiten ordnet der Browser außerdem erkennbare Zugriffe von ChatGPT, Copilot, Perplexity, Gemini oder Claude anhand bekannter Herkunftsdomains einer festen Quellenkategorie zu. Fehlt bei einem Aufruf die Herkunftsseite, prüft der Browser zusätzlich den von ChatGPT verwendeten Link-Parameter utm_source auf den festen Wert chatgpt.com. An die Statistikfunktion wird nur der Ereignistyp (bei solchen Zugriffen die Quellenkategorie) gesendet. Gespeichert werden ausschließlich Ereignistyp, Kalendertag und Anzahl. Wir übermitteln dafür keine vollständige Herkunftsseite, URL, Gesprächsinhalte, Kontaktangaben oder Besucherkennungen. Die Statistik setzt keine Cookies und liest keinen lokalen Browserspeicher aus; eine Wiedererkennung über Seitenaufrufe hinweg findet nicht statt.</p>
 <p>Die Ereignisse werden an eine Funktion unseres Dienstleisters Supabase (Projektregion Frankfurt am Main) gesendet. Beim technisch notwendigen Verbindungsaufbau können IP-Adresse und technische Verbindungsinformationen durch beteiligte Infrastrukturdienste verarbeitet und in deren technischen Protokollen erfasst werden. Unsere Statistikdatenbank speichert keine IP-Adressen oder individuellen technischen Protokolle. Zweck ist die aggregierte Auswertung und Verbesserung des Anfrageprozesses; hinsichtlich einer etwaigen personenbezogenen technischen Verarbeitung stützen wir uns auf unser berechtigtes Interesse an einer datensparsamen Website-Optimierung (Art. 6 Abs. 1 lit. f DSGVO). Die aggregierten Zähler werden bei der nächsten Nutzung nach Ablauf von 365 Kalendertagen gelöscht. Erkennt das Statistikscript Do Not Track oder Global Privacy Control im Browser, sendet es keine Ereignisse. Übermittelte Do-Not-Track- oder Global-Privacy-Control-Signale werden zusätzlich serverseitig berücksichtigt. Ihre Widerspruchsmöglichkeiten finden Sie unter „Ihre Rechte“.</p>
 
 <h3>6. Speicherdauer</h3>
@@ -3726,7 +3789,7 @@ E-Mail: <a href="mailto:info@bilgery-solutions.de">info@bilgery-solutions.de</a>
 <p>Wenn Sie die KI-Beratung ausdrücklich aktivieren, verarbeiten wir Ihre Projektbeschreibung und Antworten zur Ermittlung geeigneter Website-Funktionen und zur Vorbereitung einer unverbindlichen Kostenschätzung. Rechtsgrundlage der optionalen KI-Verarbeitung ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Eine Beratung ohne KI steht alternativ zur Verfügung. Sie können die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie keine weiteren KI-Abfragen auslösen oder „KI deaktivieren“ wählen. Die Rechtmäßigkeit bereits erfolgter Verarbeitung bleibt unberührt.</p>
 <p>Die Eingaben werden über eine serverseitige Funktion unseres Dienstleisters Supabase (Projektregion Frankfurt am Main) an die OpenAI-API (bei EWR-Kunden OpenAI Ireland Ltd.) zur Textauswertung übermittelt. Wir speichern die Beratungstexte nicht in unserer Supabase-Datenbank. Kontaktangaben aus dem anschließenden Anfrageformular werden nicht an das KI-Modell gesendet. Bitte geben Sie keine Namen, Adressen, Kontaktdaten, besonderen Kategorien personenbezogener Daten oder vertraulichen Informationen in die KI-Beratung ein.</p>
 <p>OpenAI erhält die Texte zur Verarbeitung. Die Speicherung von API-Antwortobjekten ist technisch deaktiviert (store: false). Unabhängig davon können nach den Angaben des Anbieters Sicherheits- und Missbrauchsprotokolle auch Eingaben und Ausgaben enthalten und grundsätzlich bis zu 30 Tage aufbewahrt werden, bei rechtlichen oder sicherheitsbezogenen Erfordernissen länger. API-Eingaben werden standardmäßig nicht zum Modelltraining verwendet, sofern keine gesonderte Freigabe zur Datennutzung erteilt wurde. Technische Verbindungsdaten können beim Betrieb von Supabase verarbeitet werden. Auch eine Verarbeitung außerhalb des EWR ist möglich. Weitere Informationen: <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI – Datenverarbeitung und Aufbewahrung</a>, <a href="https://openai.com/policies/data-processing-addendum/">OpenAI – Auftragsverarbeitung und Übermittlungsgrundlagen</a> und <a href="https://supabase.com/privacy">Supabase – Datenschutz</a>.</p>
-<p>Die optionale personalisierte Live-Demo verarbeitet nach Ihrer ausdrücklichen Einwilligung ausschließlich Ihre allgemeine Branchen- und Aufgabenbeschreibung zur Erstellung eines fiktiven Beispiels über Supabase und die OpenAI-API. Auch hierfür gilt die vorstehend beschriebene Datenverarbeitung und Kostenbegrenzung. Die anschließenden Auswahlen innerhalb des Beispiels werden nur im Browser verarbeitet, nicht an das Modell übermittelt oder in unserer Datenbank gespeichert. Die Demo kann ohne KI genutzt werden; sie löst keine echte Kundenanfrage und keine Auftragsannahme aus. Bei Übernahme in die Website-Beratung wird der Text lediglich als Entwurf eingefügt und erst nach separater Aktivierung der KI-Beratung übermittelt.</p>
+<p>Die optionale personalisierte Live-Demo verarbeitet nach Ihrer ausdrücklichen Einwilligung ausschließlich Ihre allgemeine Branchen- und Aufgabenbeschreibung zur Erstellung eines fiktiven Beispiels über Supabase und die OpenAI-API. Auch hierfür gilt die vorstehend beschriebene Datenverarbeitung und Kostenbegrenzung. Die anschließenden Auswahlen innerhalb des Beispiels werden im Browser verarbeitet und nicht an das Modell übermittelt oder in unserer Datenbank gespeichert. Die Demo kann ohne KI genutzt werden; sie löst selbst keine echte Kundenanfrage und keine Auftragsannahme aus. Die Designvorschau und die Wirtschaftlichkeitsrechnung der Live-Demo erfolgen lokal im Browser. Der optional eingegebene Firmenname wird nicht an das KI-Modell gesendet. Wenn Sie ausdrücklich die persönliche Angebotsanfrage versenden, werden Ihre Kontaktdaten, der optionale Firmenname, das Konzept einschließlich gewählter fiktiver Beispielantworten sowie die eingegebenen Rechenannahmen als Bestandteil Ihrer Anfrage über Web3Forms an uns übermittelt; es gelten die Hinweise zu Kontakt- und Angebotsformularen in Abschnitt 3. Bei Übernahme in die Website-Beratung wird der Text lediglich als Entwurf eingefügt und erst nach separater Aktivierung der KI-Beratung übermittelt.</p>
 <p>Zur Kosten- und Missbrauchsbegrenzung speichern wir ausschließlich technische Zähler für Modellaufrufe je Minute, Tag und Monat, ohne Zuordnung zu Personen, IP-Adressen oder Projekten. Die KI gibt unverbindliche Funktionsvorschläge; die Kostenschätzung erfolgt nach festen Preisregeln. Eine verbindliche Angebotserstellung oder Auftragsannahme erfolgt nicht automatisiert. Bei einer anschließenden, von Ihnen aktiv versendeten Anfrage gelten die Hinweise zu Kontakt- und Angebotsformularen in Abschnitt 3.</p>
 </div>
     <div class="legal-dialog-foot"><a href="/datenschutz/">Datenschutzerklärung als eigene Seite öffnen ↗</a></div>

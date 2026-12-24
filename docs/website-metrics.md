@@ -53,3 +53,13 @@ ORDER BY event;
 - 33 automatisierte Tests bestanden (inklusive Berater-Regressionen, Quellenerkennung, Referrer-/UTM-Minimierung und GPC/DNT).
 - Datenbankmigration angewendet, RLS und RPC-Rechte unverändert verifiziert. Alle fünf erlaubten Quellen wurden per SQL in einer zurückgerollten Subtransaktion geprüft; keine künstlichen Besucherzahlen bleiben zurück.
 - Edge Function website-metrics Version 2 aktiv, JWT-Prüfung beibehalten.
+
+## Live-Demo Konzept (V3, 24.12.2026)
+Nur vorab definierte Ereignistypen; keine Zuordnung zu Personen, Texten, Rechenwerten oder Kontaktangaben.
+| Ereignis | Bedeutung |
+| --- | --- |
+| live_demo_start | Erste Interaktion mit dem Beispiel (Antwort, personalisierte Demo geladen oder direkter Konzeptaufruf) |
+| live_demo_complete | Beispiel-Datensatz übergeben |
+| live_demo_concept_open | Lösungskonzept erstmals geöffnet |
+| live_demo_contact_sent | Web3Forms bestätigt eine direkte Angebotsanfrage aus dem Konzept |
+Die direkte Demo-Anfrage zählt ausschließlich als live_demo_contact_sent, nicht zusätzlich als contact_form_sent. Die Anzahl tatsächlicher Anfragen ergibt sich aus den bestätigten Kontaktereignissen der drei Zugänge. Die Ereignisse sind weiterhin aggregiert und maximal einmal pro Dokument und Typ; ein Nutzer kann das Konzept auch ohne vollständige Demo aufrufen. Deshalb sind Relationen nur eine Orientierung, kein personenbezogener oder zwingend sequenzieller Funnel.

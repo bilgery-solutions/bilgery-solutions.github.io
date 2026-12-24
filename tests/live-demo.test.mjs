@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {createRequire} from "node:module";
 import {createHandler,parseInput,normalizeModel} from "../supabase/functions/website-live-demo/demo.mjs";
-const require=createRequire(import.meta.url),engine=require("../assets/live-demo-engine-v1.js");
+const require=createRequire(import.meta.url),engine=require("../assets/live-demo-engine-v2.js");
 const env=k=>({OPENAI_API_KEY:"fake-key",SUPABASE_SERVICE_ROLE_KEY:"fake-role",SUPABASE_URL:"https://test.invalid",ADVISOR_MODEL:"test-model"})[k];
 const req=(data={industry:"Malerbetrieb",task:"Angebote vorbereiten"},origin="https://bilgery-solutions.de")=>new Request("https://test.invalid",{method:"POST",headers:{origin,"content-type":"application/json"},body:JSON.stringify(data)});
 test("local examples make two distinct choices and useful handovers",()=>{for(const [i,t] of [["Maler","Angebote"],["Immobilienmakler","Anfragen"],["Hausverwaltung","Schadensmeldung"],["Friseur","Termine"],["Restaurant","Service"],["Beratung","Angebote"]])assert.ok(engine.verify(engine.local(i,t)));assert.notEqual(engine.local("Maler","Angebote").title,engine.local("Immobilienmakler","Anfragen").title);});
@@ -12,3 +12,5 @@ test("quota failure fails closed; no OpenAI call",async()=>{for(const value of [
 test("successful model call reserves an atomic quota and disables storage",async()=>{let calls=0;const demo=engine.local("Immobilienmakler","Anfragen");const h=createHandler({env,fetcher:async(url,init)=>{calls++;if(calls===1){assert.ok(url.endsWith("advisor_reserve_call"));return new Response("true");}assert.equal(url,"https://api.openai.com/v1/responses");const b=JSON.parse(init.body);assert.equal(b.store,false);assert.equal(b.model,"test-model");assert.equal(b.max_output_tokens,1600);assert.deepEqual(JSON.parse(b.input),{industry:"Malerbetrieb",task:"Angebote vorbereiten"});return new Response(JSON.stringify({status:"completed",output:[{content:[{type:"output_text",text:JSON.stringify(demo)}]}]}));}});const r=await h(req());assert.equal(r.status,200);assert.equal(calls,2);assert.deepEqual((await r.json()).demo,demo);});
 test("invalid result fails safely",()=>{const d=engine.local("Maler","Angebote");assert.throws(()=>normalizeModel({...d,questions:[]}));assert.throws(()=>normalizeModel({...d,customer_message:"<script>"}));assert.throws(()=>normalizeModel({...d,questions:[d.questions[0],d.questions[0]]}));});
 test("explicit kill switch disables before quota reservation",async()=>{let calls=0;const h=createHandler({env:k=>k==="LIVE_DEMO_ENABLED"?"false":env(k),fetcher:async()=>{calls++;throw Error()}});assert.equal((await h(req())).status,503);assert.equal(calls,0);});
+
+test("local metalwork fallback matches a project for metal fabrication, not painting",()=>{const d=engine.local("Metallbau","Angebote vorbereiten");assert.ok(engine.verify(d));assert.match(d.title,/Metallbau/);assert.match(d.questions[0].options[0],/geländer/i);});
