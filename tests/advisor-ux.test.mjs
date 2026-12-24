@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const engine=require('../assets/advisor-engine-inline-v2.js');
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const script=fs.readFileSync(new URL('../assets/website-advisor-chat-v10.js',import.meta.url),'utf8');
+const script=fs.readFileSync(new URL('../assets/website-advisor-chat-v11.js',import.meta.url),'utf8');
 
 // Deliberately small DOM adapter for controller integration. It exercises logic against
 // actual HTML identifiers, but does not claim to test browser rendering or CSS.
@@ -28,6 +28,7 @@ class Element {
   setAttribute(k,v){this.attrs[k]=String(v);}
   removeAttribute(k){delete this.attrs[k];}
   addEventListener(type,fn){(this.handlers[type]||=[]).push(fn);}
+  dispatchEvent(event){return this.fire(event.type);}
   async fire(type){for(const fn of this.handlers[type]||[])await fn({target:this,preventDefault(){}});}
   focus(){} scrollIntoView(){}
   getBoundingClientRect(){return {top:20};}
@@ -64,17 +65,17 @@ class MockFormData extends Map{
 }
 const sample={industry:'craft',project:'relaunch',pages:'3',features:['qualify','quote'],custom:[],goals:['Telefonaufwand reduzieren'],summary:'Eine geführte Renovierungsanfrage erfasst notwendige Eckdaten.',question:'',options:[],feature_notes:[{feature:'qualify',detail:'Flächen und gewünschte Malerarbeiten erfassen.'},{feature:'quote',detail:'Ersten Kostenrahmen nach Preisregeln vorbereiten.'}]};
 function setup(responses=[],search=""){
-  const root=parseAdvisor(),calls=[],submits=[],metrics=[];
+  const root=parseAdvisor(),calls=[],submits=[],metrics=[],documentHandlers={};
   const $=id=>root.querySelector('#'+id);
   const win={location:{search},BilgeryMetrics:{record:event=>metrics.push(event)},BilgeryAdvisorEngine:engine,innerHeight:900,matchMedia:()=>({matches:true}),submitWeb3Forms:async(_form,data)=>{submits.push(data);}};
-  const ctx=vm.createContext({window:win,document:{getElementById:$,querySelectorAll:s=>root.querySelectorAll(s),createElement:t=>new Element(t),createTextNode:t=>new Element('#text',{},t)},console,AbortController,URLSearchParams,setTimeout,clearTimeout,FormData:MockFormData,
+  const ctx=vm.createContext({window:win,document:{getElementById:$,querySelectorAll:s=>root.querySelectorAll(s),createElement:t=>new Element(t),createTextNode:t=>new Element('#text',{},t),addEventListener:(type,fn)=>{documentHandlers[type]=fn;}},Event:class{constructor(type){this.type=type;}},console,AbortController,URLSearchParams,setTimeout,clearTimeout,FormData:MockFormData,
     fetch:async(_url,opt)=>{calls.push(JSON.parse(opt.body));const response=responses.shift();if(!response)throw Error('unexpected network request');return {ok:!response.status,status:response.status||200,json:async()=>({analysis:response})};}});
   vm.runInContext(script,ctx);
   async function fill(id,value){$(id).value=value;await $(id).fire('input');}
   async function click(id){await $(id).fire('click');await settle();}
   async function change(id,value){const el=$(id);if(el.attrs.type==='checkbox')el.checked=value;else el.value=value;await el.fire('change');}
   async function start(text='Wir sind ein Malerbetrieb in Stuttgart und möchten mehr passende Anfragen.',agree=true){await fill('advisorDescription',text);await change('advisorAiConsent',agree);await click('advisorNext');}
-  return {$,calls,submits,metrics,fill,click,change,start,root};
+  return {$,calls,submits,metrics,fill,click,change,start,root,prefill:description=>documentHandlers['bilgery:live-demo-plan']({detail:{description}})};
 }
 async function settle(){await new Promise(r=>setImmediate(r));await new Promise(r=>setImmediate(r));}
 function actualStage(app,index){assert.equal(app.$('advisorStageCount').textContent,index+' / 3');assert.equal(app.root.querySelectorAll('[data-advisor-step]').filter(x=>!x.hidden).length,1);}
@@ -229,3 +230,5 @@ test('real-estate landing page opens an editable draft with no automatic consent
   await a.click('advisorCancelConsent');
   assert.equal(a.calls.length,0);
 });
+
+test('live demo transfers an editable draft without consenting or sending, preserves existing input',async()=>{const a=setup();a.prefill('Ich plane eine intelligente Website für Handwerk.');assert.equal(a.$('advisorDescription').value,'Ich plane eine intelligente Website für Handwerk.');assert.equal(a.calls.length,0);assert.equal(a.$('advisorAiConsent').checked,false);a.prefill('Anderer Entwurf');assert.equal(a.$('advisorDescription').value,'Ich plane eine intelligente Website für Handwerk.');});

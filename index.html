@@ -2955,20 +2955,83 @@ dialog:focus{outline:none}
 }
 </script>
 <link rel="stylesheet" href="/assets/website-advisor-chat-v6.css">
+<link rel="stylesheet" href="/assets/live-demo-v1.css">
 <script src="/assets/advisor-engine-inline-v2.js" defer></script>
 <script src="/assets/website-metrics-v2.js" defer></script>
-<script src="/assets/website-advisor-chat-v10.js" defer></script>
+<script src="/assets/website-advisor-chat-v11.js" defer></script>
+<script src="/assets/live-demo-engine-v1.js" defer></script>
+<script src="/assets/live-demo-v1.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
 <main id="top">
   <span id="main-content" tabindex="-1"></span>
 <section class="hero"><div class="hero-shell"><div class="hero-stage reveal"><header class="hero-nav"><a class="brand" href="#top" aria-label="Bilgery Solutions"><strong>BILGERY</strong><span>SOLUTIONS</span></a><nav class="nav-links" aria-label="Hauptnavigation">
-      <a href="#demos">Demos</a>
+      <a href="#live-demo">Live-Demo</a>
       <a href="#ablauf">Ablauf & Leistungen</a>
       <a href="#angebot">Angebot</a>
       <a class="nav-cta" href="#kontakt">Projekt starten ↗</a>
-    </nav></header><div class="hero-content"><div class="hero-copy"><div class="hero-kicker">Professionelle Websites · Stuttgart</div><h1><span class="hero-line">Websites, die</span><span class="hero-line">neue Kunden</span><span class="hero-line">gewinnen.</span></h1><p>Wir entwickeln hochwertige Unternehmenswebsites, die Ihr Unternehmen überzeugend präsentieren, Ihr Angebot klar vermitteln und Interessenten gezielt zur Kontaktaufnahme führen.</p><div class="hero-actions"><a class="hero-btn" href="#website-berater">Website planen <span aria-hidden="true">→</span></a><a class="hero-link" href="#demos">Demos ausprobieren <span aria-hidden="true">↗</span></a></div><p class="hero-advisor-note">Individuelle Website-Empfehlung und Kosteneinschätzung – unverbindlich, ohne Kontaktdaten.</p></div></div></div></div></section>
+    </nav></header><div class="hero-content"><div class="hero-copy"><div class="hero-kicker">Professionelle Websites · Stuttgart</div><h1><span class="hero-line">Websites, die</span><span class="hero-line">neue Kunden</span><span class="hero-line">gewinnen.</span></h1><p>Wir entwickeln hochwertige Unternehmenswebsites, die Ihr Unternehmen überzeugend präsentieren, Ihr Angebot klar vermitteln und Interessenten gezielt zur Kontaktaufnahme führen.</p><div class="hero-actions"><a class="hero-btn" href="#website-berater">Website planen <span aria-hidden="true">→</span></a><a class="hero-link" href="#live-demo">Live-Demo ausprobieren <span aria-hidden="true">↗</span></a></div><p class="hero-advisor-note">Individuelle Website-Empfehlung und Kosteneinschätzung – unverbindlich, ohne Kontaktdaten.</p></div></div></div></div></section>
+
+<section id="live-demo" class="section ld-section" aria-labelledby="ld-title">
+  <div class="wrap">
+    <div class="ld-intro">
+      <div><h2 id="ld-title">Was wäre, wenn Ihre Website<br class="ld-desktop-break"> mitarbeitet?</h2><p>Erleben Sie in einer Minute, wie Ihre Website Anfragen vorbereitet, Rückfragen klärt und Arbeit für Ihr Unternehmen übernimmt.</p></div>
+      <span class="ld-intro-tag"><span></span> Interaktive Live-Demo</span>
+    </div>
+    <div class="ld-studio">
+      <div class="ld-config">
+        <h3>Ihre Website. Ihr Arbeitsablauf.</h3>
+        <p>Wählen Sie Ihre Branche und eine Aufgabe, die Sie abgeben möchten.</p>
+        <form id="ld-form" novalidate>
+          <label for="ld-industry">Ihre Branche</label>
+          <input id="ld-industry" maxlength="80" value="Malerbetrieb" autocomplete="off" placeholder="z. B. Metallbau, Immobilienmakler">
+          <div class="ld-chips" aria-label="Branchenbeispiele">
+            <button type="button" data-ld-industry="Malerbetrieb" data-ld-task="angebot">Handwerk</button>
+            <button type="button" data-ld-industry="Immobilienmakler" data-ld-task="anfrage">Immobilien</button>
+            <button type="button" data-ld-industry="Dienstleistungsbetrieb" data-ld-task="termin">Dienstleistung</button>
+          </div>
+          <label for="ld-task">Was soll Ihre Website übernehmen?</label>
+          <select id="ld-task"><option value="angebot">Angebote vorbereiten</option><option value="anfrage">Kundenanfragen qualifizieren</option><option value="termin">Termine vorbereiten</option><option value="service">Serviceanfragen bearbeiten</option><option value="custom">Andere Aufgabe …</option></select>
+          <div id="ld-custom-wrap" hidden><label for="ld-custom">Ihre Aufgabe</label><textarea id="ld-custom" maxlength="160" rows="2" placeholder="z. B. Anfragen für individuelle Treppengeländer vorqualifizieren"></textarea></div>
+          <button type="submit" class="ld-primary" id="ld-generate">Demo mit KI personalisieren <span aria-hidden="true">↗</span></button>
+          <div class="ld-consent" id="ld-consent" hidden>
+            <label><input id="ld-agree" type="checkbox"><span>Ich willige ein, dass meine Branchen- und Aufgabenbeschreibung über Supabase an OpenAI übermittelt wird. Keine persönlichen oder vertraulichen Angaben. <a href="/datenschutz/">Datenschutz</a></span></label>
+            <button type="button" class="ld-primary" id="ld-confirm">Jetzt Demo erstellen <span aria-hidden="true">→</span></button>
+          </div>
+          <button type="button" class="ld-plain" id="ld-local">Ohne KI ausprobieren</button>
+          <p id="ld-config-status" role="status" class="ld-config-status"></p>
+        </form>
+        <div class="ld-privacy">Keine Kontaktdaten erforderlich. Keine echte Anfrage.</div>
+      </div>
+      <div class="ld-preview" id="ld-preview" aria-label="Interaktive Simulation">
+        <div class="ld-preview-head"><div class="ld-preview-title"><span class="ld-signal"></span><strong id="ld-scenario-title">Projektanfragen vorbereiten</strong></div><span class="ld-example" id="ld-source">Beispieldemo</span></div>
+        <div class="ld-progress" aria-hidden="true"><span id="ld-progress-bar"></span></div>
+        <div class="ld-screens">
+          <div class="ld-screen ld-customer">
+            <div class="ld-screen-head"><span class="ld-screen-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><div><strong>Ihre Kunden</strong><small>Auf Ihrer Website</small></div></div>
+            <div class="ld-conversation" id="ld-conversation" aria-live="polite"></div>
+            <div class="ld-actions" id="ld-actions"></div>
+            <div class="ld-screen-foot"><span class="ld-small-dot"></span> Digitaler Assistent <span id="ld-step-count">1 von 2</span></div>
+          </div>
+          <div class="ld-connector" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></div>
+          <div class="ld-screen ld-office">
+            <div class="ld-screen-head"><span class="ld-screen-icon ld-office-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h7M7 17h4"/></svg></span><div><strong>Ihr Unternehmen</strong><small>Automatisch aufbereitet</small></div></div>
+            <div class="ld-record">
+              <div class="ld-record-status" id="ld-record-status"><span></span> Wird vorbereitet</div>
+              <h4 id="ld-record-title">Vorbereitete Projektanfrage</h4>
+              <dl class="ld-fields" id="ld-fields"></dl>
+              <div class="ld-next"><span>Nächster Schritt</span><p id="ld-next-text"></p></div>
+            </div>
+            <div class="ld-screen-foot"><span class="ld-small-dot"></span> Beispiel-Datensatz <span id="ld-field-count">0/2 Angaben</span></div>
+          </div>
+        </div>
+        <div class="ld-result"><div><strong id="ld-result-title">So wird aus einer Nachricht eine organisierte Anfrage.</strong><p id="ld-benefit"></p></div><a id="ld-plan" href="#website-berater">Für meine Website planen <span aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+    <noscript><p>Für die interaktive Demo benötigen Sie JavaScript. <a href="#website-berater">Zur Website-Beratung</a> oder <a href="#kontakt">direkt Kontakt aufnehmen</a>.</p></noscript>
+  </div>
+</section>
 
 <section id="website-berater" class="section advisor-section" aria-labelledby="advisorTitle">
   <div class="wrap advisor-layout">
@@ -3663,6 +3726,7 @@ E-Mail: <a href="mailto:info@bilgery-solutions.de">info@bilgery-solutions.de</a>
 <p>Wenn Sie die KI-Beratung ausdrücklich aktivieren, verarbeiten wir Ihre Projektbeschreibung und Antworten zur Ermittlung geeigneter Website-Funktionen und zur Vorbereitung einer unverbindlichen Kostenschätzung. Rechtsgrundlage der optionalen KI-Verarbeitung ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Eine Beratung ohne KI steht alternativ zur Verfügung. Sie können die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie keine weiteren KI-Abfragen auslösen oder „KI deaktivieren“ wählen. Die Rechtmäßigkeit bereits erfolgter Verarbeitung bleibt unberührt.</p>
 <p>Die Eingaben werden über eine serverseitige Funktion unseres Dienstleisters Supabase (Projektregion Frankfurt am Main) an die OpenAI-API (bei EWR-Kunden OpenAI Ireland Ltd.) zur Textauswertung übermittelt. Wir speichern die Beratungstexte nicht in unserer Supabase-Datenbank. Kontaktangaben aus dem anschließenden Anfrageformular werden nicht an das KI-Modell gesendet. Bitte geben Sie keine Namen, Adressen, Kontaktdaten, besonderen Kategorien personenbezogener Daten oder vertraulichen Informationen in die KI-Beratung ein.</p>
 <p>OpenAI erhält die Texte zur Verarbeitung. Die Speicherung von API-Antwortobjekten ist technisch deaktiviert (store: false). Unabhängig davon können nach den Angaben des Anbieters Sicherheits- und Missbrauchsprotokolle auch Eingaben und Ausgaben enthalten und grundsätzlich bis zu 30 Tage aufbewahrt werden, bei rechtlichen oder sicherheitsbezogenen Erfordernissen länger. API-Eingaben werden standardmäßig nicht zum Modelltraining verwendet, sofern keine gesonderte Freigabe zur Datennutzung erteilt wurde. Technische Verbindungsdaten können beim Betrieb von Supabase verarbeitet werden. Auch eine Verarbeitung außerhalb des EWR ist möglich. Weitere Informationen: <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI – Datenverarbeitung und Aufbewahrung</a>, <a href="https://openai.com/policies/data-processing-addendum/">OpenAI – Auftragsverarbeitung und Übermittlungsgrundlagen</a> und <a href="https://supabase.com/privacy">Supabase – Datenschutz</a>.</p>
+<p>Die optionale personalisierte Live-Demo verarbeitet nach Ihrer ausdrücklichen Einwilligung ausschließlich Ihre allgemeine Branchen- und Aufgabenbeschreibung zur Erstellung eines fiktiven Beispiels über Supabase und die OpenAI-API. Auch hierfür gilt die vorstehend beschriebene Datenverarbeitung und Kostenbegrenzung. Die anschließenden Auswahlen innerhalb des Beispiels werden nur im Browser verarbeitet, nicht an das Modell übermittelt oder in unserer Datenbank gespeichert. Die Demo kann ohne KI genutzt werden; sie löst keine echte Kundenanfrage und keine Auftragsannahme aus. Bei Übernahme in die Website-Beratung wird der Text lediglich als Entwurf eingefügt und erst nach separater Aktivierung der KI-Beratung übermittelt.</p>
 <p>Zur Kosten- und Missbrauchsbegrenzung speichern wir ausschließlich technische Zähler für Modellaufrufe je Minute, Tag und Monat, ohne Zuordnung zu Personen, IP-Adressen oder Projekten. Die KI gibt unverbindliche Funktionsvorschläge; die Kostenschätzung erfolgt nach festen Preisregeln. Eine verbindliche Angebotserstellung oder Auftragsannahme erfolgt nicht automatisiert. Bei einer anschließenden, von Ihnen aktiv versendeten Anfrage gelten die Hinweise zu Kontakt- und Angebotsformularen in Abschnitt 3.</p>
 </div>
     <div class="legal-dialog-foot"><a href="/datenschutz/">Datenschutzerklärung als eigene Seite öffnen ↗</a></div>
