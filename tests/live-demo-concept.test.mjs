@@ -1,10 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createRequire} from "node:module";
-const require=createRequire(import.meta.url),e=require("../assets/live-demo-concept-engine-v1.js"),demo=require("../assets/live-demo-engine-v2.js");
+const require=createRequire(import.meta.url),e=require("../assets/live-demo-concept-engine-v2.js"),demo=require("../assets/live-demo-engine-v2.js");
 test("default ROI: time value, first-year costs and payback include monthly fee",()=>{const r=e.calculate();assert.equal(r.hours,6.25);assert.equal(r.monthlyValue,375);assert.equal(r.annual,4500);assert.equal(r.annualCost,2898);assert.equal(r.payback,8);});
 test("no amortization with no positive ongoing benefit",()=>{assert.equal(e.calculate({volume:0,minutes:15,rate:60}).payback,null);assert.equal(e.calculate({volume:5,minutes:5,rate:20}).payback,null);});
 test("range bounds and NaN fail safe",()=>{const r=e.calculate({volume:100000,minutes:-5,rate:"bad"});assert.equal(r.volume,200);assert.equal(r.minutes,0);assert.equal(r.rate,60);});
 test("different design themes and branch-specific image assets",()=>{assert.equal(e.template("Immobilienmakler","Anfrage").theme,"property");assert.equal(e.template("Metallbau","Angebote").theme,"metal");assert.equal(e.template("Malerbetrieb","Angebote").theme,"paint");assert.equal(e.template("Friseur","Termine").cta,"Termin anfragen");});
 test("concept derives fields from selected actual scenario, not invented features or answers",()=>{const d=demo.local("Malerbetrieb","Angebote");const c=e.concept({industry:"Malerbetrieb",task:"Angebote"},d,[d.questions[0].options[0],"nicht gewählt"],true);assert.equal(c.steps[0].title,d.title);assert.equal(c.fields[0].answer,d.questions[0].options[0]);assert.equal(c.fields[1].answer,"");assert.equal(c.next,d.business_summary);assert.equal(c.benefit,d.benefit);});
 test("lead summary labels fictional sample data and assumptions",()=>{const d=demo.local("Immobilienmakler","Anfragen");const c=e.concept({industry:"Immobilienmakler",task:"Anfragen"},d,[d.questions[0].options[0]]);const message=e.requestMessage(c,e.calculate(),"Mit KI erstellt","Demo-GmbH");assert.match(message,/Demo-GmbH/);assert.match(message,/fiktiv/);assert.match(message,/keine Zusage/);assert.match(message,/nicht ausgewählt/);assert.match(message,/4\.500 €/);});
+
+test("break-even savings makes conservative whole-minute threshold explicit",()=>{assert.equal(e.breakEvenMinutes(e.calculate()),10);assert.equal(e.breakEvenMinutes(e.calculate({volume:0,minutes:15,rate:60})),null);assert.ok(e.breakEvenMinutes(e.calculate({volume:5,minutes:5,rate:20}))>60);});

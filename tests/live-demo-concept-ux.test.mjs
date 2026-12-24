@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import {createRequire} from "node:module";
-const require=createRequire(import.meta.url),engine=require("../assets/live-demo-concept-engine-v1.js"),demoEngine=require("../assets/live-demo-engine-v2.js");
-const script=fs.readFileSync(new URL("../assets/live-demo-concept-v1.js",import.meta.url),"utf8"),html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const require=createRequire(import.meta.url),engine=require("../assets/live-demo-concept-engine-v2.js"),demoEngine=require("../assets/live-demo-engine-v2.js");
+const script=fs.readFileSync(new URL("../assets/live-demo-concept-v2.js",import.meta.url),"utf8"),html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
 class El {
  constructor(tag="div"){this.tag=tag;this.textContent="";this.children=[];this.handlers={};this.style={};this.dataset={};this.attrs={};this.value="";this.hidden=false;this.disabled=false;}
  addEventListener(type,fn){this.handlers[type]=fn;}
@@ -40,3 +40,5 @@ test("concept and company preview remain local until explicit valid form submiss
 });
 test("failed contact submission retains draft and never records success",async()=>{const a=setup(async()=>{throw Error("mock failure");});a.open();a.$("lc-name").value="Test";a.$("lc-email").value="test@example.invalid";await a.$("lc-form").fire("submit");assert.equal(a.$("lc-success").hidden,true);assert.equal(a.$("lc-form").hidden,false);assert.equal(a.$("lc-submit").disabled,false);assert.equal(a.$("lc-email").value,"test@example.invalid");assert.ok(!a.events.includes("live_demo_contact_sent"));});
 test("new scenario hides old concept and updates contact context on next open",()=>{const a=setup();a.open();a.handlers["bilgery:live-demo-reset"]({});assert.equal(a.$("ld-concept").hidden,true);const spec={industry:"Malerbetrieb",task:"Angebote vorbereiten"};a.handlers["bilgery:live-demo-concept"]({detail:{spec,demo:demoEngine.local(spec.industry,spec.task),answers:[],source:"Beispieldemo"}});assert.equal(a.$("lc-mock-brand").textContent,"Malerbetrieb");assert.match(a.$("lc-send-summary").textContent,/Malerbetrieb/);});
+
+test("proof shows exact selected example answers and never invents missing values",()=>{const a=setup();a.open();assert.equal(a.$("lc-before-message").textContent,"„"+a.detail.demo.customer_message+"“");const fields=a.$("lc-after-fields").children;assert.equal(fields[0].children[1].textContent,a.detail.answers[0]);assert.equal(fields[1].children[1].textContent,"Wird im Dialog abgefragt");assert.match(a.$("lc-break-even").textContent,/10 Min\./);});
