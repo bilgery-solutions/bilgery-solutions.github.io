@@ -232,3 +232,42 @@ test('real-estate landing page opens an editable draft with no automatic consent
 });
 
 test('live demo transfers an editable draft without consenting or sending, preserves existing input',async()=>{const a=setup();a.prefill('Ich plane eine intelligente Website für Handwerk.');assert.equal(a.$('advisorDescription').value,'Ich plane eine intelligente Website für Handwerk.');assert.equal(a.calls.length,0);assert.equal(a.$('advisorAiConsent').checked,false);a.prefill('Anderer Entwurf');assert.equal(a.$('advisorDescription').value,'Ich plane eine intelligente Website für Handwerk.');});
+
+test('Malerwerk arrival offers a relevant editable draft, with no automatic model call, consent or metrics',async()=>{
+  const a=setup([],'?beratung=malerwerk');
+  assert.match(a.$('advisorStep1').textContent,/eigene intelligente Website/);
+  assert.match(a.$('advisorWelcomeCopy').textContent,/Malerwerk-Demo/);
+  assert.match(a.$('advisorDescription').value,/Handwerksbetrieb.*Kostenschätzungen.*Angebotsentwürfe/);
+  assert.equal(a.$('advisorStarterExamples').hidden,true);
+  assert.equal(a.$('advisorAiConsent').checked,false);
+  assert.deepEqual(a.calls,[]);
+  assert.deepEqual(a.metrics,[]);
+  await a.click('advisorSendDescription');
+  assert.equal(a.calls.length,0);
+  assert.equal(a.$('advisorConsentPanel').hidden,false);
+  await a.click('advisorCancelConsent');
+  assert.equal(a.calls.length,0);
+  await a.fill('advisorDescription','Wir sind ein Malerbetrieb und möchten Kundenanfragen qualifizieren und Angebote vorbereiten.');
+  await a.click('advisorManual');
+  actualStage(a,2);
+  await a.click('advisorNext');
+  actualStage(a,3);
+  await a.fill('advisorName','Testperson');
+  await a.fill('advisorEmail','test@example.invalid');
+  await a.click('advisorNext');
+  assert.equal(a.submits.length,1);
+  assert.equal(a.submits[0].get('Quelle'),'Website-Berater – Einstieg über Malerwerk-Demo');
+  assert.match(a.submits[0].get('Projektbeschreibung'),/Malerbetrieb/);
+  assert.equal(a.calls.length,0);
+  await a.click('advisorNewChat');
+  assert.match(a.$('advisorStep1').textContent,/Hallo/);
+  assert.equal(a.$('advisorDescription').value,'');
+  assert.equal(a.$('advisorStarterExamples').hidden,false);
+});
+
+test('Malerwerk route accepts only its fixed public context, not arbitrary prefills from URL',()=>{
+  const a=setup([],'?beratung=other&description=untrusted');
+  assert.equal(a.$('advisorDescription').value,'');
+  assert.doesNotMatch(a.$('advisorWelcomeCopy').textContent,/Malerwerk/);
+  assert.deepEqual(a.calls,[]);
+});

@@ -7,6 +7,9 @@
   const card=$('advisorCard'),steps=[...form.querySelectorAll('[data-advisor-step]')],success=form.querySelector('[data-advisor-success]');
   const fields=[...form.querySelectorAll('[data-advisor-feature]')],next=$('advisorNext'),back=$('advisorBack'),actions=$('advisorActions'),description=$('advisorDescription'),error=$('advisorError');
   const inputPane=$('advisorInputPane'),conversation=$('advisorConversation'),questionPanel=$('advisorAiQuestionPanel'),answer=$('advisorAiAnswer'),aiStatus=$('advisorAiStatus'),consent=$('advisorAiConsent'),customize=$('advisorCustomize');
+  const landingContext=new URLSearchParams(window.location?.search||'').get('beratung');
+  const fromMalerwerk=landingContext==='malerwerk';
+  const welcomeTitle=$('advisorStep1').textContent,welcomeCopy=$('advisorWelcomeCopy').textContent;
   const stageNames=['Ihr Vorhaben','Ihr Vorschlag','Ihre Anfrage'];
   const actionNames=['Individuellen Vorschlag erstellen','Konzept persönlich besprechen','Unverbindliche Anfrage senden'];
   const examples={
@@ -64,7 +67,7 @@
     inputPane.hidden=completed||step!==0||aiBusy||question;
     answerComposer.hidden=completed||!question||aiBusy;
     $('advisorRevisionPanel').hidden=completed||!canRevise||aiBusy;
-    starter.hidden=completed||step!==0||aiBusy||question||messages.length>0;
+    starter.hidden=completed||step!==0||aiBusy||question||messages.length>0||(fromMalerwerk&&!!description.value.trim());
     dock.hidden=completed||step===2||(step===1&&!canRevise&&!aiBusy);
     $('advisorLoadingComposer').hidden=!aiBusy;
     $('advisorDockMeta').hidden=completed||step===2||aiBusy;
@@ -272,7 +275,7 @@
     data.set('Kosteneinschätzung',b.price+' zzgl. gesetzlicher Umsatzsteuer');
     data.set('Individueller Angebotsentwurf (intern, unverbindlich)',b.scope+(analysis?.summary?'\n\nKI-Auswertung (fachlich prüfen): '+modelText(analysis.summary)+'\nProjektbezogene Vorschläge: '+notes.join('; ')+'\nWeitere Anforderungen: '+(input.custom?analysis.custom.map(x=>modelText(x)).filter(Boolean).join('; '):'Nicht ausgewählt'):''));
     data.set('Vorbereitete Rückmeldung (intern)',b.reply);
-    data.set('Quelle','Integrierter digitaler Website-Berater');
+    data.set('Quelle',fromMalerwerk?'Website-Berater – Einstieg über Malerwerk-Demo':'Integrierter digitaler Website-Berater');
     return data;
   }
   async function advance(){
@@ -311,7 +314,7 @@
     revisionMessage=text;description.value=combined;history=[];analysis=null;aiAnalysis=null;answer.value='';revision.value='';analyzedText='';step=0;
     setText('advisorCharCount',combined.length+' / 1500');render(false);await askAI();
   }
-  function restart(){if(aiBusy||sending)return;form.reset();invalidate();step=0;preferred='';customize.open=false;$('advisorCostDetails').open=false;setText('advisorCharCount','0 / 1500');render();}
+  function restart(){if(aiBusy||sending)return;form.reset();setText('advisorStep1',welcomeTitle);setText('advisorWelcomeCopy',welcomeCopy);invalidate();step=0;preferred='';customize.open=false;$('advisorCostDetails').open=false;setText('advisorCharCount','0 / 1500');render();}
   next.addEventListener('click',advance);
   $('advisorSendDescription').addEventListener('click',advance);
   $('advisorConfirmConsent').addEventListener('click',advance);
@@ -342,8 +345,15 @@
     preferred='intelligent';description.value=draft;
     description.dispatchEvent(new Event('input',{bubbles:true}));
   });
-  if(window.location?.search&&new URLSearchParams(window.location.search).get('beratung')==='immobilienmakler'&&!description.value.trim()){
+  if(landingContext==='immobilienmakler'&&!description.value.trim()){
     description.value='Ich bin Immobilienmakler und möchte eine Website, die Eigentümer überzeugt und mir qualifizierte Verkaufsanfragen ermöglicht.';
+    setText('advisorCharCount',description.value.length+' / 1500');
+  }
+  if(fromMalerwerk&&!description.value.trim()){
+    preferred='intelligent';
+    setText('advisorStep1','Planen wir Ihre eigene intelligente Website.');
+    setText('advisorWelcomeCopy','Sie haben die Malerwerk-Demo entdeckt. Lassen Sie uns herausfinden, wie eine solche Website in Ihrem Betrieb Zeit sparen und Anfragen besser vorbereiten kann. Ergänzen Sie gerne Ihr Gewerk und was Ihnen besonders wichtig ist.');
+    description.value='Ich möchte für meinen Handwerksbetrieb eine intelligente Website, die Kundenanfragen erfasst und erste Kostenschätzungen sowie Angebotsentwürfe vorbereitet – wie in der Malerwerk-Demo.';
     setText('advisorCharCount',description.value.length+' / 1500');
   }
   render(false);

@@ -57,3 +57,14 @@
   .owner-actions .button .ui-icon{width:16px;height:16px;flex-basis:16px}
 }
 @media(prefers-reduced-motion:reduce){.button,.arrow{transition:none}}
+
+/* The conversion step belongs to the real provider, not the fictional customer. */
+.demo-handover{margin-top:24px;padding:24px;background:#22231f;color:#fff;border-radius:6px;display:grid;grid-template-columns:minmax(0,1fr);gap:17px}
+.demo-handover-brand{display:block;color:#e8a47f;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px}
+.demo-handover h3{font-size:clamp(23px,2.2vw,29px);line-height:1.13;letter-spacing:-.035em;margin-bottom:9px}
+.demo-handover p{font-size:14px;color:#d4d5cd;max-width:50ch}
+.demo-handover-action{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.demo-handover-action .button{white-space:normal;text-align:left;justify-content:space-between}
+.demo-handover-action>span{font-size:11px;color:#d4d5cd}
+@media(min-width:1200px){.demo-handover{grid-template-columns:minmax(0,1fr) minmax(0,245px);align-items:center;gap:22px}.demo-handover-action .button{width:100%}}
+@media(max-width:460px){.demo-handover{padding:18px;margin-top:18px}.demo-handover-action,.demo-handover-action .button{width:100%}.demo-handover-action .button{padding:12px 14px;min-height:50px}}
